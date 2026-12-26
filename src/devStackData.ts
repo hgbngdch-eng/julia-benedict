@@ -1180,39 +1180,153 @@ export const ALL_DEV_STACKS: DevStack[] = [
 export interface Recommendation {
   type: string;
   stack: string;
+  stackId?: string;
   example: string;
   metrics: { label: string; value: string }[];
 }
 
 export const RECOMMENDATIONS: Recommendation[] = [
-  { 
-    type: 'Startup / MVP Web rápido', 
-    stack: 'Next.js + TypeScript + NestJS/FastAPI',
-    example: 'Lançamento de um SaaS de agendamento em 2 semanas com integração total de arquivos, autenticação via Google e dashboard administrativo.',
+  {
+    type: 'Startup / MVP Web Rápido',
+    stack: 'Next.js Full-Stack (App Router + Tailwind + Prisma)',
+    stackId: 'nextjs-fullstack',
+    example: 'Lançamento de SaaS de agendamento ou catálogo B2B em poucas semanas com SSR, Server Actions, auth e painel administrativo integrado.',
     metrics: [
       { label: 'Time-to-Market', value: '98/100' },
       { label: 'Custo Dev', value: 'Baixo' },
       { label: 'Escalabilidade', value: 'Alta' }
     ]
   },
-  { 
-    type: 'App Mobile com foco em mídias', 
-    stack: 'Flutter ou Expo',
-    example: 'App de edição de vídeo social com filtros em tempo real, upload em background resiliente e sincronização entre dispositivos.',
+  {
+    type: 'SaaS B2B Type-Safe End-to-End',
+    stack: 'T3 Stack (Next.js + tRPC + Drizzle + Zod)',
+    stackId: 't3-trpc-fullstack',
+    example: 'Plataforma multi-tenant de gestão com contratos Zod compartilhados e autocomplete imediato entre backend e frontend.',
     metrics: [
-      { label: 'FPS', value: '120' },
-      { label: 'Consistência UI', value: '95/100' },
-      { label: 'Nativo', value: 'Sim' }
+      { label: 'Type-Safety', value: '100% E2E' },
+      { label: 'Produtividade TS', value: '99/100' },
+      { label: 'Refatoração', value: 'Instantânea' }
     ]
   },
-  { 
-    type: 'Alta performance e muitos uploads simultâneos', 
-    stack: 'Bun + Elysia / Go / Rust Axum',
-    example: 'Sistema de backup corporativo lidando com 10.000+ uploads simultâneos, compressão on-the-fly e deduplicação de dados.',
+  {
+    type: 'APIs Ultra-Rápidas & BFF TypeScript',
+    stack: 'Bun + ElysiaJS + Drizzle + PostgreSQL',
+    stackId: 'bun-elysia-drizzle',
+    example: 'Backend financeiro ou gateway WebSocket com Eden Treaty tipado e compilação para binário executável único.',
     metrics: [
-      { label: 'Concorrência', value: 'Massiva' },
-      { label: 'Latência', value: '< 5ms' },
-      { label: 'Uso CPU', value: 'Otimizado' }
+      { label: 'Throughput', value: '65.000+ req/s' },
+      { label: 'Latência', value: '< 3ms' },
+      { label: 'Cold Start', value: 'Quase Zero' }
+    ]
+  },
+  {
+    type: 'Edge Global & Baixo Custo Multi-Região',
+    stack: 'Hono + Drizzle + Cloudflare D1 / Turso',
+    stackId: 'hono-edge-d1',
+    example: 'Encurtador, auth gateway ou analytics distribuído em 300+ PoPs globais com SQLite replicado na borda e bundle < 14KB.',
+    metrics: [
+      { label: 'Bundle Size', value: '< 14 KB' },
+      { label: 'Latência Edge', value: '1.5–12ms' },
+      { label: 'Portabilidade', value: 'Workers/Bun/Node' }
+    ]
+  },
+  {
+    type: 'Portal SEO, Documentação & E-Commerce Headless',
+    stack: 'Astro 5 Islands + React/Svelte + Turso',
+    stackId: 'astro-islands-turso',
+    example: 'Marketplace com páginas estáticas cacheadas no CDN (zero JS por padrão) e apenas carrinho/checkout hidratados via Server Islands.',
+    metrics: [
+      { label: 'Lighthouse / SEO', value: '100/100' },
+      { label: 'TTFB', value: '2–8ms' },
+      { label: 'Hidratação', value: 'Seletiva' }
+    ]
+  },
+  {
+    type: 'Indie Hacker / Setup Zero Servidor',
+    stack: 'SvelteKit + Supabase (Auth, RLS & Storage)',
+    stackId: 'sveltekit-supabase',
+    example: 'Aplicativo colaborativo ou painel de votação com login pronto, Postgres protegido por Row Level Security e realtime nativo.',
+    metrics: [
+      { label: 'Setup Inicial', value: '100/100' },
+      { label: 'Custo Ops', value: 'Mínimo' },
+      { label: 'Bundle UI', value: 'Ultraleve' }
+    ]
+  },
+  {
+    type: 'SaaS Bootstrapped / Zero Complexidade SPA',
+    stack: 'Laravel + Inertia.js (ou Rails + Hotwire / Django + HTMX)',
+    stackId: 'laravel-vue',
+    example: 'Plataforma de assinaturas, CRM ou painel de homelab entregue por time enxuto sem gerenciar APIs REST duplicadas.',
+    metrics: [
+      { label: 'Velocidade Entrega', value: '98–100/100' },
+      { label: 'Auth & Filas', value: 'Nativas' },
+      { label: 'Manutenção', value: 'Baixíssima' }
+    ]
+  },
+  {
+    type: 'Backend de Dados, Ciência & APIs Python',
+    stack: 'FastAPI + React/Next.js + PostgreSQL',
+    stackId: 'fastapi-react',
+    example: 'Plataforma de análise assíncrona de arquivos e feeds com Swagger automático, Celery/Redis e streaming SSE para dashboard React.',
+    metrics: [
+      { label: 'Vazão Python', value: '8.000+ req/s' },
+      { label: 'Docs API', value: 'OpenAPI Auto' },
+      { label: 'Integração ML', value: 'Nativa' }
+    ]
+  },
+  {
+    type: 'App Mobile Offline-First & Mídia',
+    stack: 'Expo (React Native) + PowerSync / Flutter',
+    stackId: 'expo-react-native-supabase',
+    example: 'App de inspeção em campo sem internet com SQLite local ou editor de vídeo social a 120 FPS com OTA updates.',
+    metrics: [
+      { label: 'FPS', value: '60–120 FPS' },
+      { label: 'Offline Sync', value: 'SQLite Local' },
+      { label: 'Codebase', value: 'iOS + Android' }
+    ]
+  },
+  {
+    type: 'Tempo Real Massivo, IoT & WebSockets',
+    stack: 'Elixir Phoenix + LiveView (ou MERN)',
+    stackId: 'phoenix-liveview',
+    example: 'Rastreamento GPS simultâneo de 10.000+ dispositivos, chats corporativos e dashboards ao vivo com uso mínimo de RAM.',
+    metrics: [
+      { label: 'Concorrência WS', value: '50.000+ req/s' },
+      { label: 'Latência', value: '< 3ms' },
+      { label: 'Erlang VM', value: 'Fault-Tolerant' }
+    ]
+  },
+  {
+    type: 'Enterprise Corporativo, Fintech & Compliance',
+    stack: 'Spring Boot + Angular / NestJS / ASP.NET Core',
+    stackId: 'springboot-angular',
+    example: 'Sistema bancário, ERP hospitalar ou varejo nacional exigindo auditoria rigorosa, DI estruturada e tipagem forte para grandes times.',
+    metrics: [
+      { label: 'Segurança', value: '100/100' },
+      { label: 'Governança', value: 'Enterprise' },
+      { label: 'Escala Cluster', value: '15.000+ req/s' }
+    ]
+  },
+  {
+    type: 'Homelab / VPS 1GB Enxuta & Binário Único',
+    stack: 'Go + Templ + HTMX + SQLite WAL (Litestream) / Rust Axum',
+    stackId: 'go-templ-htmx-sqlite',
+    example: 'CRM ou painel interno rodando em binário de ~15MB sem node_modules, com replicação contínua do SQLite direto para S3/MinIO.',
+    metrics: [
+      { label: 'Consumo RAM', value: '< 30 MB' },
+      { label: 'Deploy', value: 'Binário Único' },
+      { label: 'Backup S3', value: 'Tempo Real' }
+    ]
+  },
+  {
+    type: 'App Desktop Nativo Seguro & Offline',
+    stack: 'Tauri + Rust + React/Svelte',
+    stackId: 'tauri-react',
+    example: 'Cliente desktop de sincronização criptografada de pastas locais consumindo ~8MB de RAM vs centenas de MB do Electron.',
+    metrics: [
+      { label: 'RAM Desktop', value: '~5–10 MB' },
+      { label: 'Startup', value: '0.1–0.5s' },
+      { label: 'Acesso SO', value: 'Rust Seguro' }
     ]
   }
 ];
@@ -1220,8 +1334,9 @@ export const RECOMMENDATIONS: Recommendation[] = [
 export const AI_RECOMMENDATIONS: Recommendation[] = [
   {
     type: 'RAG Privado 100% Local (Homelab / Empresa)',
-    stack: 'Ollama + Open WebUI + PgVector / Qdrant',
-    example: 'Portal interno de documentos confidenciais rodando em GPU local sem enviar um único byte para APIs externas.',
+    stack: 'Ollama / llama.cpp + Open WebUI + SearXNG',
+    stackId: 'local-rag-ollama-stack',
+    example: 'Portal interno para ler contratos PDF confidenciais e pesquisar via SearXNG em GPU local sem enviar um único byte à nuvem.',
     metrics: [
       { label: 'Privacidade', value: '100% Air-Gap' },
       { label: 'Custo API', value: 'Zero' },
@@ -1229,23 +1344,102 @@ export const AI_RECOMMENDATIONS: Recommendation[] = [
     ]
   },
   {
-    type: 'Produto SaaS Web com Streaming & Tools',
-    stack: 'Next.js + Vercel AI SDK + PgVector + Langfuse',
-    example: 'Copilot em produção com Generative UI, busca híbrida no mesmo Postgres relacional e rastreamento de custos por usuário.',
+    type: 'Produto SaaS Web com Streaming & Generative UI',
+    stack: 'Next.js + Vercel AI SDK + PgVector',
+    stackId: 'vercel-ai-pgvector',
+    example: 'Copilot financeiro em produção renderizando componentes React em streaming e consultando embeddings + SQL na mesma transação Postgres.',
     metrics: [
-      { label: 'Time-to-Market', value: '98/100' },
+      { label: 'Time-to-Market', value: '99/100' },
       { label: 'Type-Safety', value: 'Total (Zod)' },
-      { label: 'Observabilidade', value: 'Langfuse' }
+      { label: 'Busca HNSW', value: '< 12ms' }
     ]
   },
   {
-    type: 'Agentes Autônomos & Ferramentas Padronizadas',
-    stack: 'LangGraph / Pydantic AI + MCP + LiteLLM',
-    example: 'Agentes multi-etapa com aprovação humana (HITL), acesso seguro a bancos/APIs via servidores MCP e fallback automático entre modelos.',
+    type: 'Agentes Autônomos Stateful & Human-in-the-Loop',
+    stack: 'LangGraph + MCP + PostgreSQL Checkpointer',
+    stackId: 'langgraph-mcp-postgres',
+    example: 'Agente de operações multi-etapa que consulta sistemas via MCP, pausa aguardando aprovação humana e retoma do último checkpoint SQL.',
     metrics: [
-      { label: 'Determinismo', value: 'Alto' },
+      { label: 'Estado', value: 'Checkpoints SQL' },
       { label: 'Padrão Tools', value: 'MCP Universal' },
-      { label: 'Resiliência', value: 'Checkpoints SQL' }
+      { label: 'Auditoria', value: 'Time-Travel' }
+    ]
+  },
+  {
+    type: 'Backends Python Tipados & Extração JSON Confiável',
+    stack: 'Pydantic AI + FastAPI + MCP + OpenTelemetry',
+    stackId: 'pydantic-ai-logfire',
+    example: 'Pipeline de extração de notas fiscais com validação estrita em Pydantic v2, retry automático de schema e tracing OTLP.',
+    metrics: [
+      { label: 'Schema JSON', value: '100% Validado' },
+      { label: 'Validação Rust', value: '2–5ms' },
+      { label: 'Observabilidade', value: 'OTel Nativo' }
+    ]
+  },
+  {
+    type: 'Workflows Agênticos Full-Stack em TypeScript',
+    stack: 'Mastra + TypeScript + LibSQL / PgVector',
+    stackId: 'mastra-ts-agents',
+    example: 'Time Next.js/Node criando workflows duráveis, memória semântica, RAG e evals automatizados no Playground local sem migrar para Python.',
+    metrics: [
+      { label: 'Stack Unificada', value: '100% TS' },
+      { label: 'Evals', value: 'Integrados' },
+      { label: 'Playground', value: 'Local :4111' }
+    ]
+  },
+  {
+    type: 'RAG Corporativo em Escala & Parsing PDF Complexo',
+    stack: 'FastAPI + vLLM + Qdrant (ou Haystack + Docling + Ragas)',
+    stackId: 'fastapi-vllm-qdrant',
+    example: 'Motor de busca jurídica/engenharia indexando milhões de chunks com busca híbrida BM25+vetorial, Cross-Encoder Reranker e métricas Ragas.',
+    metrics: [
+      { label: 'Precisão RAG', value: '99/100' },
+      { label: 'Busca Híbrida', value: 'Densa + BM25' },
+      { label: 'Escala', value: 'Milhões Docs' }
+    ]
+  },
+  {
+    type: 'Especialização de Modelos (Fine-Tuning QLoRA / GRPO)',
+    stack: 'Unsloth + Axolotl + llama.cpp (GGUF)',
+    stackId: 'unsloth-axolotl-finetune',
+    example: 'Treinar Qwen 2.5 14B com dados internos em uma única RTX 4090 (24GB) economizando 70% de VRAM e exportando direto para GGUF.',
+    metrics: [
+      { label: 'Economia VRAM', value: '-70%' },
+      { label: 'Velocidade', value: '2x–5x Faster' },
+      { label: 'Export', value: 'GGUF 1-Clique' }
+    ]
+  },
+  {
+    type: 'Cluster Multi-GPU & Alto Volume de Tokens',
+    stack: 'SGLang (RadixAttention) / vLLM + Ray Serve + K8s',
+    stackId: 'ray-sglang-k8s-serving',
+    example: 'Cluster multi-GPU servindo modelos 70B+ com Tensor Parallelism, reuso de KV-Cache para agentes multi-turn e autoscaling KubeRay.',
+    metrics: [
+      { label: 'Prefix Cache', value: 'Até 5x Speedup' },
+      { label: 'Vazão Cluster', value: '1.000+ tok/s' },
+      { label: 'Alta Disp.', value: 'KubeRay HA' }
+    ]
+  },
+  {
+    type: 'Governança Multi-LLM, Cache Semântico & Guardrails',
+    stack: 'LiteLLM Proxy + Langfuse + Microsoft Presidio',
+    stackId: 'litellm-langfuse-llmops',
+    example: 'Gateway corporativo unificado para Ollama, vLLM e APIs externas com cotas por equipe, mascaramento PII de CPF/chaves e tracing de custos.',
+    metrics: [
+      { label: 'Fallbacks', value: '100+ LLMs' },
+      { label: 'Segurança PII', value: 'Presidio' },
+      { label: 'Tracing', value: 'Langfuse OTel' }
+    ]
+  },
+  {
+    type: 'Assistentes de Voz Tempo Real & Pipelines de Mídia',
+    stack: 'LiveKit Agents + Whisper/Kokoro (ou ComfyUI Headless)',
+    stackId: 'livekit-voice-agents',
+    example: 'Atendimento WebRTC/SIP com interrupção natural (< 450ms) ou estúdio assíncrono Flux/Wan2.1 headless via fila Redis + MinIO.',
+    metrics: [
+      { label: 'Latência Voz', value: '< 300–450ms' },
+      { label: 'Controle', value: 'VAD + Barge-in' },
+      { label: 'Mídia API', value: 'JSON Queue' }
     ]
   }
 ];

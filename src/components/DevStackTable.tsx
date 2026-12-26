@@ -5,6 +5,7 @@ import {
   DEV_STACKS,
   MODERN_ALTERNATIVES,
   AI_DEV_STACKS,
+  ALL_DEV_STACKS,
   RECOMMENDATIONS,
   AI_RECOMMENDATIONS,
   IMPORTANT_TIPS,
@@ -34,11 +35,19 @@ import {
   ExternalLink,
   List,
   BookOpen,
-  Bot
+  Bot,
+  HardDrive,
+  PackageCheck,
+  Loader2,
+  UploadCloud
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useServerFleet } from './ServerFleetContext';
+import { useToast } from './Toast';
 
 export const DevStackTable: React.FC = () => {
+  const { getVaultItem, downloadToVault, downloadingItemId } = useServerFleet();
+  const { showToast } = useToast();
   const [activeDomain, setActiveDomain] = useState<DevStackDomain>('dev');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [search, setSearch] = useState('');
@@ -349,40 +358,67 @@ export const DevStackTable: React.FC = () => {
 
             {/* Recommendations */}
             <section className="space-y-6">
-              <h3 className="text-xl font-bold flex items-center gap-2">
-                <Rocket className="w-5 h-5 text-emerald-500" />
-                {activeDomain === 'dev'
-                  ? 'Recomendações por Tipo de Projeto (Dev)'
-                  : 'Arquiteturas de Referência para IA'}
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {activeRecommendations.map((rec, i) => (
-                  <div key={i} className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-6 relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 blur-3xl -mr-12 -mt-12 group-hover:bg-emerald-500/10 transition-all" />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h3 className="text-xl font-bold flex items-center gap-2">
+                  <Rocket className="w-5 h-5 text-emerald-500" />
+                  {activeDomain === 'dev'
+                    ? `Recomendações por Tipo de Projeto (${activeRecommendations.length} cenários)`
+                    : `Arquiteturas de Referência para IA (${activeRecommendations.length} cenários)`}
+                </h3>
+                <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">
+                  Clique em qualquer cenário para abrir a stack
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {activeRecommendations.map((rec, i) => {
+                  const targetStack = rec.stackId
+                    ? ALL_DEV_STACKS.find((s) => s.id === rec.stackId)
+                    : undefined;
+                  return (
+                    <div
+                      key={i}
+                      onClick={() => targetStack && setSelectedStack(targetStack)}
+                      className={`p-6 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-5 relative overflow-hidden group flex flex-col justify-between transition-all ${
+                        targetStack
+                          ? `cursor-pointer ${activeDomain === 'ai' ? 'hover:border-purple-500/50' : 'hover:border-emerald-500/50'} hover:bg-zinc-900/90`
+                          : ''
+                      }`}
+                    >
+                      <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 blur-3xl -mr-12 -mt-12 group-hover:bg-emerald-500/10 transition-all" />
 
-                    <div className="space-y-2 relative">
-                      <div className={`text-[10px] font-black uppercase tracking-widest ${activeDomain === 'ai' ? 'text-purple-400' : 'text-emerald-500'}`}>
-                        {rec.type}
+                      <div className="space-y-2 relative">
+                        <div className={`text-[10px] font-black uppercase tracking-widest ${activeDomain === 'ai' ? 'text-purple-400' : 'text-emerald-500'}`}>
+                          {rec.type}
+                        </div>
+                        <div className="text-base font-bold text-zinc-100 leading-tight group-hover:text-emerald-400 transition-colors">
+                          {rec.stack}
+                        </div>
                       </div>
-                      <div className="text-lg font-bold text-zinc-100 leading-tight">{rec.stack}</div>
-                    </div>
 
-                    <div className="space-y-4 relative">
-                      <div className="p-3 rounded-xl bg-black/30 border border-zinc-800/50 text-xs text-zinc-400 italic leading-relaxed">
-                        "{rec.example}"
-                      </div>
+                      <div className="space-y-4 relative">
+                        <div className="p-3 rounded-xl bg-black/30 border border-zinc-800/50 text-xs text-zinc-400 italic leading-relaxed">
+                          "{rec.example}"
+                        </div>
 
-                      <div className="grid grid-cols-2 gap-4">
-                        {rec.metrics.map((m, j) => (
-                          <div key={j} className="space-y-1">
-                            <div className="text-[9px] font-black uppercase tracking-widest text-zinc-500">{m.label}</div>
-                            <div className="text-xs font-bold text-emerald-500">{m.value}</div>
+                        <div className="grid grid-cols-3 gap-3">
+                          {rec.metrics.map((m, j) => (
+                            <div key={j} className="space-y-1">
+                              <div className="text-[9px] font-black uppercase tracking-widest text-zinc-500 truncate">{m.label}</div>
+                              <div className={`text-xs font-bold ${activeDomain === 'ai' ? 'text-purple-400' : 'text-emerald-500'}`}>{m.value}</div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {targetStack && (
+                          <div className="pt-2 border-t border-zinc-800/60 flex items-center justify-between text-[11px] font-bold text-zinc-400 group-hover:text-emerald-400 transition-colors">
+                            <span>Abrir guia & simulador da stack</span>
+                            <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </div>
-                        ))}
+                        )}
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
 
@@ -582,6 +618,58 @@ export const DevStackTable: React.FC = () => {
                     </div>
                   </div>
                 )}
+
+                {/* Chimera Offline Vault Persistence Card */}
+                <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="text-xs font-bold text-zinc-100 flex items-center gap-2">
+                      <HardDrive className="w-4 h-4 text-emerald-400" />
+                      Cofre Offline da Quimera (HD Local)
+                    </div>
+                    {getVaultItem(selectedStack.id) ? (
+                      <p className="text-xs text-emerald-400">
+                        Esta pilha já está baixada e setorizada em <code>{getVaultItem(selectedStack.id)!.relativePath}</code> ({(getVaultItem(selectedStack.id)!.sizeBytes / 1024).toFixed(1)} KB), pronta para upload SFTP em servidores remotos.
+                      </p>
+                    ) : (
+                      <p className="text-xs text-zinc-400">
+                        Salve o repositório e receita desta stack dentro do HD da Quimera para aplicar em servidores mesmo sem acesso externo.
+                      </p>
+                    )}
+                  </div>
+
+                  {getVaultItem(selectedStack.id) ? (
+                    <button
+                      onClick={() => window.dispatchEvent(new CustomEvent('chimera:navigate', { detail: { tab: 'vault' } }))}
+                      className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 rounded-xl text-xs font-black flex items-center gap-1.5 shrink-0"
+                    >
+                      <UploadCloud className="w-4 h-4" /> Enviar do Cofre / Abrir HD
+                    </button>
+                  ) : (
+                    <button
+                      disabled={downloadingItemId === selectedStack.id}
+                      onClick={async () => {
+                        try {
+                          const saved = await downloadToVault({
+                            itemId: selectedStack.id,
+                            itemName: selectedStack.name,
+                            sector: 'stacks',
+                            downloadUrl: selectedStack.downloadUrl,
+                            repoUrl: selectedStack.githubUrl,
+                            installCommand: selectedStack.commands?.[0]?.cmd,
+                            technologies: selectedStack.technologies,
+                          });
+                          showToast('Salvo no Cofre Quimera', `${saved.itemName} armazenado em ${saved.relativePath}`, 'success');
+                        } catch (err: any) {
+                          showToast('Erro no Download', err?.message || 'Não foi possível salvar no cofre.', 'error');
+                        }
+                      }}
+                      className="px-4 py-2.5 bg-blue-500 hover:bg-blue-400 text-zinc-950 rounded-xl text-xs font-black flex items-center gap-1.5 shrink-0 disabled:opacity-50"
+                    >
+                      {downloadingItemId === selectedStack.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <PackageCheck className="w-4 h-4" />}
+                      {downloadingItemId === selectedStack.id ? 'Baixando...' : 'Baixar p/ Cofre Local'}
+                    </button>
+                  )}
+                </div>
               </div>
 
               {/* Right Column: Hardware Simulator */}

@@ -5,6 +5,8 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   AUTH_USER: z.string().default("garuda69"),
   AUTH_PASS: z.string().default("589916b2"),
+  GEMINI_API_KEY: z.string().optional(),
+  CHIMERA_VAULT_DIR: z.string().optional(),
 });
 
 export const validateEnv = () => {

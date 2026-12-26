@@ -1,0 +1,19 @@
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="16" y1="12" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="55%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="#050505" />
+  <path d="M60 11L102 31V66C102 87 83 102 60 110C37 102 18 87 18 66V31L60 11Z" fill="#09090b" stroke="url(#g)" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M24 45L42 37L46 53L30 57L24 45Z" fill="#10b981" fill-opacity="0.32" />
+  <path d="M96 45L78 37L74 53L90 57L96 45Z" fill="#22d3ee" fill-opacity="0.32" />
+  <path d="M43 24L49 37L60 29L71 37L77 24L83 41L74 56L78 68L60 81L42 68L46 56L37 41L43 24Z" fill="#0f172a" stroke="url(#g)" stroke-width="3.4" stroke-linejoin="round" />
+  <path d="M47 49L55 52L49 56Z" fill="#34d399" />
+  <path d="M73 49L65 52L71 56Z" fill="#22d3ee" />
+  <path d="M60 56L65 65L60 72L55 65L60 56Z" fill="url(#g)" />
+  <path d="M37 82C44 91 52 95 60 95C68 95 76 91 83 82" stroke="url(#g)" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="85" cy="80" r="3.5" fill="#34d399" />
+</svg>

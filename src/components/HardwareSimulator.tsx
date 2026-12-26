@@ -6,6 +6,7 @@ import { DISTRO_PLATFORMS } from '../distroData';
 import { AI_OS_PLATFORMS } from '../aiOsData';
 import { APP_HOSTS_PLATFORMS } from '../appHostsData';
 import { AGENT_PLATFORMS } from '../agentsData';
+import { OSINT_PLATFORMS } from '../osintData';
 import { parseHardwareString, calculateCompatibility } from '../lib/utils';
 import {
   Cpu,
@@ -21,10 +22,19 @@ import {
   ShieldCheck,
   Sparkles,
   Bot,
-  Layers
+  Layers,
+  RefreshCw,
+  Loader2,
+  Plus,
+  KeyRound,
+  GitCompare,
+  ArrowRight,
+  Radio,
+  X
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useToast } from './Toast';
+import { useServerFleet, DetectedHardwareSnapshot } from './ServerFleetContext';
 
 interface HardwareSimulatorProps {
   initialPlatformId?: string | null;
@@ -55,17 +65,26 @@ export function HardwareSimulator({ initialPlatformId, hidePlatformSelector = fa
   const [searchTerm, setSearchTerm] = useState('');
   const [catalogMode, setCatalogMode] = useState<'infra' | 'ai'>(propIsLLM ? 'ai' : 'infra');
 
-  const allPlatforms = useMemo(() => [
-    ...PLATFORMS,
-    ...WHITE_LABEL_PLATFORMS,
-    ...LLM_PLATFORMS,
-    ...STACK_PLATFORMS,
-    ...VIRTUALIZATION_PLATFORMS,
-    ...DISTRO_PLATFORMS,
-    ...AI_OS_PLATFORMS,
-    ...APP_HOSTS_PLATFORMS,
-    ...AGENT_PLATFORMS
-  ], []);
+  const allPlatforms = useMemo(() => {
+    const raw = [
+      ...PLATFORMS,
+      ...WHITE_LABEL_PLATFORMS,
+      ...LLM_PLATFORMS,
+      ...STACK_PLATFORMS,
+      ...VIRTUALIZATION_PLATFORMS,
+      ...DISTRO_PLATFORMS,
+      ...AI_OS_PLATFORMS,
+      ...APP_HOSTS_PLATFORMS,
+      ...AGENT_PLATFORMS,
+      ...OSINT_PLATFORMS
+    ];
+    const seen = new Set<string>();
+    return raw.filter(p => {
+      if (seen.has(p.id)) return false;
+      seen.add(p.id);
+      return true;
+    });
+  }, []);
 
   const selectedPlatform = useMemo(() =>
     allPlatforms.find(p => p.id === selectedPlatformId),
@@ -158,6 +177,131 @@ export function HardwareSimulator({ initialPlatformId, hidePlatformSelector = fa
     setSelectedGpuId(preset.gpuId);
   };
 
+  const {
+    servers,
+    activeServerId,
+    setActiveServerId,
+    probingServerId,
+    addRemoteServer,
+    setSessionCredentials,
+    hasSessionCredentials,
+    probeLocalHardware,
+    probeRemoteHardware,
+  } = useServerFleet();
+
+  const [showRemoteForm, setShowRemoteForm] = useState(false);
+  const [hwRemoteName, setHwRemoteName] = useState('');
+  const [hwRemoteHost, setHwRemoteHost] = useState('');
+  const [hwRemotePort, setHwRemotePort] = useState('22');
+  const [hwRemoteUser, setHwRemoteUser] = useState('root');
+  const [hwRemotePass, setHwRemotePass] = useState('');
+  const [credPromptId, setCredPromptId] = useState<string | null>(null);
+  const [credPass, setCredPass] = useState('');
+
+  const applySnapshotToSimulator = (snap: DetectedHardwareSnapshot) => {
+    const isArm = snap.arch.toLowerCase().includes('arm') || snap.arch.toLowerCase().includes('aarch64');
+    const candidateCpus = availableCpus.filter(c => (isArm ? c.architecture === 'ARM' : c.architecture !== 'ARM'));
+    const pool = candidateCpus.length > 0 ? candidateCpus : availableCpus;
+    const closestCpu = pool.reduce((best, curr) => (
+      Math.abs(curr.cores - snap.cpuCores) < Math.abs(best.cores - snap.cpuCores) ? curr : best
+    ), pool[0]);
+
+    if (closestCpu) setSelectedCpuId(closestCpu.id);
+    setRamCapacity(Math.max(1, Math.round(snap.ramTotalGb)));
+    setStorageCapacity(Math.max(16, snap.diskTotalGb || 128));
+
+    if (!snap.gpuName || snap.gpuVramGb <= 0) {
+      setSelectedGpuId('none');
+    } else {
+      const closestGpu = GPU_VRAM_OPTIONS.filter(g => g.vramGb > 0).reduce((best, curr) => (
+        Math.abs(curr.vramGb - snap.gpuVramGb) < Math.abs(best.vramGb - snap.gpuVramGb) ? curr : best
+      ), GPU_VRAM_OPTIONS[1]);
+      setSelectedGpuId(closestGpu.id);
+    }
+
+    showToast(
+      'Hardware Aplicado ao Simulador',
+      `${snap.hostname} (${snap.cpuCores} vCPUs, ${snap.ramTotalGb}GB RAM, ${snap.diskTotalGb}GB disco)`,
+      'success'
+    );
+  };
+
+  const evaluateServerForSelectedStack = (snap: DetectedHardwareSnapshot) => {
+    if (!selectedPlatform) return null;
+    const min = parseHardwareString(selectedPlatform.hardwareMin);
+    const rec = parseHardwareString(selectedPlatform.hardwareRec);
+    const score = calculateCompatibility(
+      {
+        cpuScore: snap.cpuCores * 2200,
+        cpuCores: snap.cpuCores,
+        ram: snap.ramTotalGb,
+        ramSpeed: 3200,
+        storage: snap.diskFreeGb || snap.diskTotalGb || 64,
+        storageType: 'NVMe',
+        isServerCpu: snap.cpuCores >= 8,
+        isEccRam: false,
+        cpuArchitecture: snap.arch.toLowerCase().includes('arm') ? 'ARM' : 'x86',
+      },
+      min,
+      rec
+    );
+    return {
+      score,
+      min,
+      rec,
+      ramOk: snap.ramTotalGb >= min.ram,
+      cpuOk: snap.cpuCores >= min.cpuCores,
+      diskOk: (snap.diskFreeGb || snap.diskTotalGb) >= min.storage,
+      label: score >= 80 ? 'Ideal / Folga' : score >= 50 ? 'Compatível' : 'Gargalo Crítico',
+    };
+  };
+
+  const handleQuickProbe = async (serverId: string) => {
+    const srv = servers.find(s => s.id === serverId);
+    if (!srv) return;
+    try {
+      if (srv.mode === 'local') {
+        const snap = await probeLocalHardware();
+        applySnapshotToSimulator(snap);
+      } else {
+        if (!hasSessionCredentials(srv.id)) {
+          setCredPromptId(srv.id);
+          return;
+        }
+        const snap = await probeRemoteHardware(srv.id);
+        applySnapshotToSimulator(snap);
+      }
+    } catch (err: any) {
+      showToast('Erro na Detecção', err?.message || 'Não foi possível sondar o servidor.', 'error');
+    }
+  };
+
+  const handleAddRemoteFromHub = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!hwRemoteHost.trim() || !hwRemoteUser.trim()) return;
+    const id = addRemoteServer(
+      {
+        name: hwRemoteName.trim() || hwRemoteHost.trim(),
+        host: hwRemoteHost.trim(),
+        port: parseInt(hwRemotePort) || 22,
+        username: hwRemoteUser.trim(),
+      },
+      hwRemotePass ? { password: hwRemotePass } : undefined
+    );
+    setShowRemoteForm(false);
+    setHwRemoteName('');
+    setHwRemoteHost('');
+    setHwRemotePass('');
+    if (hwRemotePass) {
+      try {
+        const snap = await probeRemoteHardware(id, { password: hwRemotePass });
+        applySnapshotToSimulator(snap);
+      } catch (err: any) {
+        showToast('Servidor Salvo', `Aviso da sonda: ${err?.message || 'verifique conectividade SSH'}`, 'info');
+      }
+    }
+  };
+
   const handleSaveHardware = () => {
     try {
       localStorage.setItem('chimera_hw_cpu', selectedCpuId);
@@ -237,9 +381,274 @@ export function HardwareSimulator({ initialPlatformId, hidePlatformSelector = fa
     };
   }, [selectedPlatform, userCpu, ramCapacity, userRamType, storageCapacity, userStorageType, isLLM, userGpu]);
 
+  const localServer = servers.find(s => s.id === 'local-chimera');
+  const remoteServers = servers.filter(s => s.mode === 'remote');
+  const selectedTargetServer = servers.find(s => s.id === activeServerId) || localServer;
+  const activeRemoteServer = remoteServers.find(s => s.id === activeServerId) || remoteServers[0];
+
   return (
-    <div className={`grid grid-cols-1 ${hidePlatformSelector ? '' : 'lg:grid-cols-12'} gap-8`}>
-      {/* Hardware Configurator */}
+    <div className="space-y-8">
+      {/* Real Server Telemetry & Balance Panel */}
+      {!hidePlatformSelector && (
+        <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-[10px] font-black uppercase tracking-widest text-emerald-400 flex items-center gap-2">
+                <Radio className="w-3.5 h-3.5 animate-pulse" /> Motorização Real de Servidores (Local Quimera & Remoto SSH)
+              </div>
+              <h3 className="text-xl font-bold text-zinc-100">
+                Detecção de Hardware & Balanço Comparativo de Carga
+              </h3>
+              <p className="text-xs text-zinc-400">
+                Sonde o hardware real deste servidor onde a Quimera está instalada ou conecte-se via SSH a um servidor remoto para preencher o simulador e comparar gargalos antes do deploy.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => handleQuickProbe('local-chimera')}
+                disabled={probingServerId === 'local-chimera'}
+                className="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all disabled:opacity-50"
+              >
+                {probingServerId === 'local-chimera' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
+                Detectar Host Quimera
+              </button>
+
+              <button
+                onClick={() => setShowRemoteForm(v => !v)}
+                className="px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 rounded-xl text-xs font-bold flex items-center gap-1.5"
+              >
+                <Plus className="w-3.5 h-3.5 text-blue-400" /> Sondar Servidor Remoto
+              </button>
+
+              <button
+                onClick={() => window.dispatchEvent(new CustomEvent('chimera:navigate', { detail: { tab: 'archadvisor' } }))}
+                className="px-3.5 py-2 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 rounded-xl text-xs font-bold flex items-center gap-1.5"
+              >
+                <Bot className="w-3.5 h-3.5" /> Implantar via Advisor Chat <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {showRemoteForm && (
+            <form onSubmit={handleAddRemoteFromHub} className="bg-black/60 border border-zinc-800 rounded-2xl p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-zinc-200">Adicionar & Detectar Servidor Remoto (SSH)</span>
+                <button type="button" onClick={() => setShowRemoteForm(false)} className="text-zinc-500 hover:text-zinc-200">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+                <input
+                  type="text"
+                  placeholder="Nome (ex: VPS Produção)"
+                  value={hwRemoteName}
+                  onChange={e => setHwRemoteName(e.target.value)}
+                  className="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200"
+                  required
+                />
+                <input
+                  type="text"
+                  placeholder="Host / IP"
+                  value={hwRemoteHost}
+                  onChange={e => setHwRemoteHost(e.target.value)}
+                  className="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 font-mono"
+                  required
+                />
+                <input
+                  type="text"
+                  placeholder="Porta (22)"
+                  value={hwRemotePort}
+                  onChange={e => setHwRemotePort(e.target.value)}
+                  className="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 font-mono"
+                />
+                <input
+                  type="text"
+                  placeholder="Usuário"
+                  value={hwRemoteUser}
+                  onChange={e => setHwRemoteUser(e.target.value)}
+                  className="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200 font-mono"
+                  required
+                />
+                <input
+                  type="password"
+                  placeholder="Senha SSH (sessão)"
+                  value={hwRemotePass}
+                  onChange={e => setHwRemotePass(e.target.value)}
+                  className="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200"
+                />
+              </div>
+              <div className="flex justify-end">
+                <button type="submit" className="px-4 py-2 bg-blue-500 hover:bg-blue-400 text-zinc-950 rounded-xl text-xs font-black">
+                  Conectar & Medir Hardware
+                </button>
+              </div>
+            </form>
+          )}
+
+          {credPromptId && (
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const id = credPromptId;
+                setSessionCredentials(id, { password: credPass });
+                setCredPromptId(null);
+                setCredPass('');
+                try {
+                  const snap = await probeRemoteHardware(id, { password: credPass });
+                  applySnapshotToSimulator(snap);
+                } catch (err: any) {
+                  showToast('Falha SSH', err?.message || 'Erro ao conectar.', 'error');
+                }
+              }}
+              className="bg-amber-500/5 border border-amber-500/30 rounded-2xl p-4 flex flex-wrap items-center gap-3"
+            >
+              <KeyRound className="w-4 h-4 text-amber-400" />
+              <span className="text-xs text-amber-200 font-bold">
+                Senha SSH para {servers.find(s => s.id === credPromptId)?.name}:
+              </span>
+              <input
+                type="password"
+                value={credPass}
+                onChange={e => setCredPass(e.target.value)}
+                placeholder="Senha SSH da sessão"
+                className="flex-1 min-w-[200px] bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-200"
+                required
+              />
+              <button type="submit" className="px-4 py-2 bg-amber-500 text-zinc-950 rounded-xl text-xs font-black">
+                Sondar Agora
+              </button>
+              <button type="button" onClick={() => setCredPromptId(null)} className="text-xs text-zinc-400 hover:text-zinc-200">
+                Cancelar
+              </button>
+            </form>
+          )}
+
+          {/* Side-by-side Balance: Local Chimera Host vs Remote Target */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {[localServer, activeRemoteServer].filter(Boolean).map((srv) => {
+              if (!srv) return null;
+              const hw = srv.detectedHardware;
+              const fit = hw ? evaluateServerForSelectedStack(hw) : null;
+              const isActive = srv.id === selectedTargetServer?.id;
+              return (
+                <div
+                  key={srv.id}
+                  onClick={() => setActiveServerId(srv.id)}
+                  className={`p-4 rounded-2xl border cursor-pointer transition-all space-y-3 ${
+                    isActive ? 'bg-zinc-900/80 border-emerald-500/40' : 'bg-black/40 border-zinc-800 hover:border-zinc-700'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Server className={`w-4 h-4 ${srv.mode === 'local' ? 'text-emerald-400' : 'text-blue-400'}`} />
+                      <div>
+                        <div className="text-xs font-bold text-zinc-100">{srv.name}</div>
+                        <div className="text-[10px] font-mono text-zinc-500">
+                          {srv.mode === 'local' ? 'Host Local da Quimera' : `${srv.username}@${srv.host}:${srv.port}`}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {hw && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            applySnapshotToSimulator(hw);
+                          }}
+                          className="px-2.5 py-1 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 rounded-lg text-[10px] font-bold"
+                        >
+                          Carregar no Simulador
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleQuickProbe(srv.id);
+                        }}
+                        className="px-2.5 py-1 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 rounded-lg text-[10px] font-bold flex items-center gap-1"
+                      >
+                        <RefreshCw className={`w-3 h-3 ${probingServerId === srv.id ? 'animate-spin' : ''}`} /> Sondar
+                      </button>
+                    </div>
+                  </div>
+
+                  {hw ? (
+                    <div className="space-y-2.5">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                        <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2">
+                          <div className="text-[9px] text-zinc-500 uppercase font-bold">Distro / Arch</div>
+                          <div className="text-[11px] font-bold text-zinc-200 truncate">{hw.distroId} ({hw.arch})</div>
+                        </div>
+                        <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2">
+                          <div className="text-[9px] text-zinc-500 uppercase font-bold">CPU</div>
+                          <div className="text-[11px] font-bold text-emerald-400">{hw.cpuCores} Cores</div>
+                        </div>
+                        <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2">
+                          <div className="text-[9px] text-zinc-500 uppercase font-bold">RAM</div>
+                          <div className="text-[11px] font-bold text-blue-400">{hw.ramTotalGb} GB ({hw.ramFreeGb} livre)</div>
+                        </div>
+                        <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2">
+                          <div className="text-[9px] text-zinc-500 uppercase font-bold">Disco / GPU</div>
+                          <div className="text-[11px] font-bold text-purple-400">
+                            {hw.diskFreeGb}GB {hw.gpuVramGb > 0 ? `• ${hw.gpuVramGb}GB VRAM` : ''}
+                          </div>
+                        </div>
+                      </div>
+
+                      {fit && selectedPlatform && (
+                        <div className="flex flex-wrap items-center justify-between gap-2 bg-black/50 border border-zinc-800/80 rounded-xl px-3 py-2 text-[11px]">
+                          <div className="flex items-center gap-2">
+                            <GitCompare className="w-3.5 h-3.5 text-emerald-400" />
+                            <span className="text-zinc-400">Balanço p/ <strong className="text-zinc-200">{selectedPlatform.name}</strong>:</span>
+                          </div>
+                          <div className="flex items-center gap-2 font-bold">
+                            <span className={fit.ramOk ? 'text-emerald-400' : 'text-red-400'}>RAM {fit.ramOk ? 'OK' : 'Baixa'}</span>
+                            <span className={fit.cpuOk ? 'text-emerald-400' : 'text-red-400'}>CPU {fit.cpuOk ? 'OK' : 'Baixa'}</span>
+                            <span className={fit.diskOk ? 'text-emerald-400' : 'text-amber-400'}>Disco {fit.diskOk ? 'OK' : 'Justo'}</span>
+                            <span className={`px-2 py-0.5 rounded text-[10px] ${
+                              fit.score >= 80 ? 'bg-emerald-500/20 text-emerald-300' : fit.score >= 50 ? 'bg-blue-500/20 text-blue-300' : 'bg-red-500/20 text-red-300'
+                            }`}>
+                              {fit.score}% • {fit.label}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="text-[11px] text-zinc-500 bg-black/30 border border-dashed border-zinc-800 rounded-xl p-3">
+                      Clique em <strong>Sondar</strong> para detectar OS/Distro, vCPUs, RAM, Disco livre, Docker e GPU NVIDIA deste servidor.
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {!activeRemoteServer && (
+              <div className="p-4 rounded-2xl border border-dashed border-zinc-800 bg-black/30 flex flex-col items-center justify-center text-center space-y-2">
+                <Server className="w-6 h-6 text-zinc-600" />
+                <div className="text-xs font-bold text-zinc-300">Nenhum servidor remoto adicionado</div>
+                <p className="text-[11px] text-zinc-500 max-w-sm">
+                  Adicione um servidor remoto SSH para comparar o balanço de CPU, RAM, Disco e VRAM lado a lado com o Host Local da Quimera.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowRemoteForm(true)}
+                  className="px-3.5 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-xl text-[11px] font-bold text-blue-400"
+                >
+                  + Conectar Servidor Remoto
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className={`grid grid-cols-1 ${hidePlatformSelector ? '' : 'lg:grid-cols-12'} gap-8`}>
+        {/* Hardware Configurator */}
       <div className={`${hidePlatformSelector ? '' : 'lg:col-span-5'} space-y-5 bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800`}>
         <div className="flex items-center gap-2">
           <Cpu className="text-emerald-500 w-5 h-5" />
@@ -663,6 +1072,7 @@ export function HardwareSimulator({ initialPlatformId, hidePlatformSelector = fa
           )}
         </AnimatePresence>
       </div>
+    </div>
     </div>
   );
 }

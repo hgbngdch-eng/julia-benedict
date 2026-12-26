@@ -17,6 +17,7 @@ import {
   BookOpen,
   Download,
   Github,
+  Mic,
 } from 'lucide-react';
 
 type AgentFilterKey = 'all' | AgentCategory;
@@ -42,10 +43,18 @@ const AGENT_CATEGORIES: CategoryMeta[] = [
   {
     key: 'ui',
     label: 'Interfaces Agênticas & UIs',
-    description: 'Workspaces Web, apps Desktop e painéis visuais para operar agentes, MCP, RAG privado e Computer-Use (LibreChat, Open WebUI, AnythingLLM, Cherry Studio, LobeChat, UI-TARS, OpenClaw, LangGraph Studio, Browser-Use WebUI).',
+    description: 'Workspaces Web, apps Desktop, Agentic OS e estúdios visuais (Brahma AI Evo, Locally Uncensored, Nod, ElizaOS, Goose Desktop, OpenCode, AnythingLLM, Coze Studio, Onyx, Khoj, CopilotKit, Open WebUI, LibreChat, LobeChat, Chatbox, SillyTavern).',
     icon: Layout,
     accentClass: 'text-cyan-400',
     activeBtnClass: 'bg-cyan-500 text-zinc-950 border-cyan-400 shadow-lg shadow-cyan-500/20',
+  },
+  {
+    key: 'jarvis',
+    label: 'JARVIS & Voz Pessoal',
+    description: 'Assistentes pessoais estilo JARVIS, Voice OS e companions multimodais de alto respaldo (Hermes Agent ~275k★, Project AIRI ~52k★, Eigent ~16k★, Leon AI ~16k★, 01 OS, Open-LLM-VTuber, Pipecat, LiveKit Agents, OpenVoiceOS, AILIS, Fullstack Agent, Piper TTS).',
+    icon: Mic,
+    accentClass: 'text-teal-400',
+    activeBtnClass: 'bg-teal-500 text-zinc-950 border-teal-400 shadow-lg shadow-teal-500/20',
   },
   {
     key: 'multiagent',
@@ -58,7 +67,7 @@ const AGENT_CATEGORIES: CategoryMeta[] = [
   {
     key: 'coding',
     label: 'Coding CLI & IDE Agents',
-    description: 'Agentes de terminal e extensões de IDE com diffs supervisionados, LSP e MCP (Claude Code, Codex CLI, Gemini CLI, Roo Code, Kilo Code, Cline, Goose, Aider, OpenCode, Continue, Zed AI, OpenHands).',
+    description: 'Agentes de terminal e extensões de IDE com diffs supervisionados, LSP e MCP (Claude Code, Codex CLI, Gemini CLI, Roo Code, Kilo Code, Cline, Goose, Aider, OpenCode, SWE-agent, Plandex, OpenHands).',
     icon: Code2,
     accentClass: 'text-amber-400',
     activeBtnClass: 'bg-amber-500 text-zinc-950 border-amber-400 shadow-lg shadow-amber-500/20',
@@ -66,7 +75,7 @@ const AGENT_CATEGORIES: CategoryMeta[] = [
   {
     key: 'toolrag',
     label: 'Tool Calling, MCP & RAG',
-    description: 'Protocolos universais, SDKs tipados e pipelines de RAG com ferramentas (MCP, Agno/Phidata, PydanticAI, LlamaIndex, Haystack, Langflow, Strands, Semantic Kernel, n8n AI).',
+    description: 'Protocolos universais, SDKs tipados e pipelines de RAG com ferramentas (MCP, Agno/Phidata, PydanticAI, Haystack, Strands, Semantic Kernel, n8n AI).',
     icon: Wrench,
     accentClass: 'text-sky-400',
     activeBtnClass: 'bg-sky-500 text-zinc-950 border-sky-400 shadow-lg shadow-sky-500/20',
@@ -74,7 +83,7 @@ const AGENT_CATEGORIES: CategoryMeta[] = [
   {
     key: 'browser',
     label: 'Browser & Computer-Use',
-    description: 'Motores de navegação autônoma via DOM, Playwright, CDP e visão computacional para agentes web e GUI (Browser-Use, Skyvern, Stagehand, Nanobrowser).',
+    description: 'Motores de navegação web e operação autônoma de SO via DOM, Playwright, UIA e visão computacional (Browser-Use, Skyvern, Stagehand, Nanobrowser, Agent S, Microsoft UFO², Cua, OmniParser v2).',
     icon: Globe,
     accentClass: 'text-rose-400',
     activeBtnClass: 'bg-rose-500 text-zinc-950 border-rose-400 shadow-lg shadow-rose-500/20',
@@ -89,8 +98,8 @@ const AGENT_CATEGORIES: CategoryMeta[] = [
   },
   {
     key: 'autonomous',
-    label: 'Agentes Autônomos',
-    description: 'Loops de execução autônoma em sandbox e planejamento contínuo orientado a metas (AutoGPT, SuperAGI, Agent Zero).',
+    label: 'Agentes Autônomos & Deep Research',
+    description: 'Agentes autônomos generalistas, executores locais e pesquisadores profundos em sandbox (OpenManus, Kortix Suna, OWL CAMEL, AgenticSeek, II-Agent, GPT-Researcher, Open Deep Research, Tongyi DeepResearch, LocalAGI, SuperAGI, Open Interpreter, Agent Zero, AutoGPT).',
     icon: Cpu,
     accentClass: 'text-orange-400',
     activeBtnClass: 'bg-orange-500 text-zinc-950 border-orange-400 shadow-lg shadow-orange-500/20',
@@ -111,6 +120,7 @@ export const AgentsCatalogView: React.FC<AgentsCatalogViewProps> = ({ platforms,
     const map: Record<AgentFilterKey, number> = {
       all: platforms.length,
       ui: 0,
+      jarvis: 0,
       multiagent: 0,
       coding: 0,
       toolrag: 0,
@@ -119,9 +129,17 @@ export const AgentsCatalogView: React.FC<AgentsCatalogViewProps> = ({ platforms,
       autonomous: 0,
     };
     for (const p of platforms) {
-      const cat = AGENT_META[p.id]?.category;
+      const meta = AGENT_META[p.id];
+      const cat = meta?.category;
       if (cat && map[cat] !== undefined) {
         map[cat]++;
+      }
+      if (meta?.secondaryCategories) {
+        for (const sec of meta.secondaryCategories) {
+          if (sec !== cat && map[sec] !== undefined) {
+            map[sec]++;
+          }
+        }
       }
     }
     return map;
@@ -133,7 +151,10 @@ export const AgentsCatalogView: React.FC<AgentsCatalogViewProps> = ({ platforms,
   const filteredPlatforms = useMemo(() => {
     return platforms.filter((p) => {
       const meta = AGENT_META[p.id];
-      const matchesCat = selectedCategory === 'all' || meta?.category === selectedCategory;
+      const matchesCat =
+        selectedCategory === 'all' ||
+        meta?.category === selectedCategory ||
+        Boolean(meta?.secondaryCategories?.includes(selectedCategory));
       const q = searchQuery.trim().toLowerCase();
       const matchesSearch =
         !q ||

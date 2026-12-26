@@ -8,6 +8,7 @@ import { AI_OS_PLATFORMS } from '../aiOsData';
 import { APP_HOSTS_PLATFORMS } from '../appHostsData';
 import { NO_CODE_PLATFORMS } from '../noCodeData';
 import { AGENT_PLATFORMS } from '../agentsData';
+import { OSINT_PLATFORMS } from '../osintData';
 import { LLM_MODELS_LIST } from '../llmData';
 import { LLM_GLOSSARY_TERMS, LLM_MANUFACTURERS } from '../llmGlossaryData';
 import { UNCENSORED_MODELS } from '../uncensoredModelsData';
@@ -37,6 +38,7 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ onNavigate }) => {
       ...APP_HOSTS_PLATFORMS.map(p => ({ ...p, tab: 'apphosts' as const, type: 'Host Integrado' })),
       ...NO_CODE_PLATFORMS.map(p => ({ ...p, tab: 'nocode' as const, type: 'No-Code' })),
       ...AGENT_PLATFORMS.map(p => ({ ...p, tab: 'agents' as const, type: 'Agente AI' })),
+      ...OSINT_PLATFORMS.map(p => ({ ...p, tab: 'osint' as const, type: 'OSINT' })),
       ...ALL_DEV_STACKS.map(s => ({ id: s.id, name: s.name, focus: `${s.category} • ${s.technologies}`, tab: 'devstacks' as const, type: s.stackDomain === 'ai' ? 'Stack IA' : 'Stack Dev' })),
       ...LLM_MODELS_LIST.map(m => ({ id: m.id, name: m.name, focus: `${m.creator} • ${m.size} • ${m.focus}`, tab: 'llmglossary' as const, type: 'Modelo LLM' })),
       ...UNCENSORED_MODELS.map(u => ({ id: u.id, name: u.name, focus: `${u.publisher} • ${u.category} • ${u.vramQ4} • ${u.description}`, tab: 'uncensored' as const, type: 'Sem Censura' })),
@@ -70,7 +72,7 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ onNavigate }) => {
   const handleSelect = (item: any) => {
     setQuery('');
     setIsOpen(false);
-    if (item.tab === 'llm' || item.tab === 'stack' || item.tab === 'virtualization' || item.tab === 'distros' || item.tab === 'aios' || item.tab === 'apphosts' || item.tab === 'agents' || item.tab === 'llmglossary' || item.tab === 'uncensored') {
+    if (item.tab === 'llm' || item.tab === 'stack' || item.tab === 'virtualization' || item.tab === 'distros' || item.tab === 'aios' || item.tab === 'apphosts' || item.tab === 'agents' || item.tab === 'osint' || item.tab === 'llmglossary' || item.tab === 'uncensored') {
       onNavigate(item.tab, item);
     } else {
       onNavigate(item.tab, null);

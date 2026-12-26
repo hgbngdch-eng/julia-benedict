@@ -2005,13 +2005,1834 @@ export const AGENT_PLATFORMS: Platform[] = [
     deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
     applicabilityMetrics: { enterpriseReady: 90, researchFocus: 75, personalUse: 90, edgeComputing: 50 },
     implementationGuide: 'Ideal para diagnosticar rapidamente por que agentes entram em loop ou quanto cada papel em uma equipe multi-agente está custando.'
+  },
+  // ==========================================================
+  // AGENTES AUTÔNOMOS, DEEP RESEARCH & COMPUTER-USE (VERIFICADOS)
+  // ==========================================================
+  {
+    id: 'openmanus',
+    position: 51,
+    name: 'OpenManus',
+    focus: 'Alternativa open-source modular ao Manus para execução autônoma geral com planejamento, terminal, código Python e navegação web',
+    advantages: [
+      { tag: 'Execução Autônoma Geral', explanation: 'Decompõe tarefas complexas em subtarefas executáveis usando browser, shell e editor de arquivos.' },
+      { tag: 'Suporte MCP & Multi-LLM', explanation: 'Compatível com APIs OpenAI, Anthropic, Ollama e servidores MCP externos.' },
+      { tag: 'Arquitetura Modular Python', explanation: 'Permite estender ferramentas e fluxos (ManusAgent, DataAnalysis, PlanningFlow) facilmente.' }
+    ],
+    examples: 'Automação de pesquisas web com entrega de relatórios, análise de planilhas e scripts autônomos',
+    detailedExamples: [
+      { title: 'Pesquisa e Compilação Autônoma', description: 'Recebe um objetivo complexo, navega na web, extrai dados, gera gráficos em Python e entrega o arquivo final.' }
+    ],
+    hardwareMin: 'Python 3.12 / 4 GB RAM',
+    hardwareRec: '8–16 GB RAM (ou GPU local via Ollama/vLLM)',
+    difficulty: 'Médio',
+    targetAudience: 'Pesquisadores, Desenvolvedores e Power Users de Automação',
+    subcategories: ['Autonomous Agent', 'Open Manus', 'Planning', 'MCP'],
+    repoUrl: 'https://github.com/FoundationAgents/OpenManus',
+    downloadUrl: 'https://github.com/FoundationAgents/OpenManus/releases',
+    docsUrl: 'https://openmanus.github.io/',
+    installCommand: 'git clone https://github.com/FoundationAgents/OpenManus.git && pip install -r requirements.txt',
+    commands: [
+      { title: 'Executar OpenManus', description: 'Inicia o loop agêntico interativo', command: 'python main.py' },
+      { title: 'Executar com MCP', description: 'Modo conectado a servidores MCP locais', command: 'python run_mcp.py' }
+    ],
+    installationSteps: [
+      { title: 'Clonar & Ambiente', description: 'Clone `FoundationAgents/OpenManus` e crie um ambiente virtual Python 3.12.' },
+      { title: 'Configurar `config.toml`', description: 'Defina seu modelo (OpenAI, Claude ou Ollama local) em `config/config.toml` e rode `python main.py`.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows (Python / Docker)', command: 'python main.py' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 72, researchFocus: 92, personalUse: 94, edgeComputing: 35 }
+  },
+  {
+    id: 'kortix-suna',
+    position: 52,
+    name: 'Kortix / Suna',
+    focus: 'Plataforma open-source de agente generalista autônomo com sandbox isolado, navegador completo, sistema de arquivos e interface web',
+    advantages: [
+      { tag: 'Sandbox Isolado Completo', explanation: 'Cada tarefa roda em ambiente containerizado seguro com shell, Python e browser dedicado.' },
+      { tag: 'Interface Web Estilo SaaS', explanation: 'Painel moderno em Next.js mostrando arquivos gerados, histórico de ações e navegador em tempo real.' },
+      { tag: 'Self-Hosted via Docker', explanation: 'Implantação completa em infraestrutura própria com controle total de modelos e credenciais.' }
+    ],
+    examples: 'Agente generalista corporativo para pesquisa de mercado, geração de documentos e automação browser',
+    detailedExamples: [
+      { title: 'Pesquisa Competitiva Automatizada', description: 'Suna navega em sites públicos, consolida preços em CSV e gera relatório formatado dentro do sandbox.' }
+    ],
+    hardwareMin: '8 GB RAM / Docker + Supabase/Postgres',
+    hardwareRec: '16 GB RAM / VPS Linux com Docker',
+    difficulty: 'Médio',
+    targetAudience: 'Equipes de Produto, Analistas e Homelabers Avançados',
+    subcategories: ['Generalist Agent', 'Docker Sandbox', 'Browser', 'Self-Hosted'],
+    repoUrl: 'https://github.com/kortix-ai/suna',
+    downloadUrl: 'https://github.com/kortix-ai/suna/releases',
+    docsUrl: 'https://github.com/kortix-ai/suna#readme',
+    installCommand: 'git clone https://github.com/kortix-ai/suna.git && python setup.py',
+    commands: [
+      { title: 'Wizard de Setup', description: 'Configura backend, frontend e sandbox', command: 'python setup.py' }
+    ],
+    installationSteps: [
+      { title: 'Clonar e Rodar Setup', description: 'Clone `kortix-ai/suna` e execute `python setup.py` para configurar variáveis e containers.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS (Docker)', command: 'docker compose up -d' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 84, researchFocus: 85, personalUse: 92, edgeComputing: 20 }
+  },
+  {
+    id: 'owl-camel',
+    position: 53,
+    name: 'OWL (CAMEL-AI)',
+    focus: 'Optimized Workforce Learning: sistema multi-agente autônomo open-source líder no benchmark GAIA para tarefas reais com browser, código e mídia',
+    advantages: [
+      { tag: 'Top Performance GAIA', explanation: 'Arquitetura cooperativa planejador + executor otimizada para resolver tarefas multi-domínio complexas.' },
+      { tag: 'Toolkits Multimodais Nativos', explanation: 'Inclui leitura de PDFs, áudio, vídeo, busca web, Excel/Docs e automação Playwright.' },
+      { tag: 'Compatível com Modelos Locais', explanation: 'Roda com Qwen, DeepSeek, Ollama, vLLM além de APIs comerciais.' }
+    ],
+    examples: 'Resolução autônoma de tarefas analíticas complexas cruzando web, planilhas e código',
+    detailedExamples: [
+      { title: 'Workflow Analítico GAIA', description: 'Um agente planeja e coordena sub-agentes especializados para pesquisar fontes, extrair vídeos e consolidar dados.' }
+    ],
+    hardwareMin: 'Python 3.10+ / 8 GB RAM',
+    hardwareRec: '16 GB RAM (ou GPU para modelos locais)',
+    difficulty: 'Médio',
+    targetAudience: 'Pesquisadores de IA e Engenheiros de Agentes Autônomos',
+    subcategories: ['GAIA Benchmark', 'Workforce', 'Multimodal', 'CAMEL'],
+    repoUrl: 'https://github.com/camel-ai/owl',
+    downloadUrl: 'https://github.com/camel-ai/owl/releases',
+    docsUrl: 'https://docs.camel-ai.org/',
+    installCommand: 'git clone https://github.com/camel-ai/owl.git && pip install -e .',
+    commands: [
+      { title: 'Subir Web UI OWL', description: 'Inicia interface web do OWL', command: 'python owl/webapp.py' }
+    ],
+    installationSteps: [
+      { title: 'Instalar Dependências', description: 'Clone `camel-ai/owl`, instale via `uv` ou `pip install -e .` e inicie `owl/webapp.py`.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows', command: 'python owl/webapp.py' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 78, researchFocus: 96, personalUse: 88, edgeComputing: 25 }
+  },
+  {
+    id: 'agenticseek',
+    position: 54,
+    name: 'AgenticSeek',
+    focus: 'Alternativa 100% local e privada ao Manus com navegação web autônoma, execução de código, roteamento inteligente e suporte a voz',
+    advantages: [
+      { tag: 'Privacidade 100% Local', explanation: 'Projetado desde o início para rodar com Ollama/LM Studio/vLLM e SearXNG local sem enviar dados para fora.' },
+      { tag: 'Roteador Inteligente de Agentes', explanation: 'Escolhe automaticamente entre agente de código, navegador web, planejador ou conversacional.' },
+      { tag: 'Zero Custos de API', explanation: 'Executa tarefas longas em loop autônomo usando apenas sua GPU ou servidor local.' }
+    ],
+    examples: 'Assistente pessoal autônomo air-gapped para programar, pesquisar e preencher tarefas na web',
+    detailedExamples: [
+      { title: 'Busca & Código Offline', description: 'Consulta SearXNG local via Ollama, escreve scripts em Python/C/Go e valida saídas no sandbox.' }
+    ],
+    hardwareMin: '16 GB RAM / Docker + Ollama',
+    hardwareRec: '24 GB VRAM (RTX 3090/4090 para modelos 14B–32B)',
+    difficulty: 'Médio',
+    targetAudience: 'Entusiastas de IA Local, Privacy Advocates e Homelabers',
+    subcategories: ['100% Local', 'SearXNG', 'Browser + Code', 'Voice'],
+    repoUrl: 'https://github.com/Fosowl/agenticSeek',
+    downloadUrl: 'https://github.com/Fosowl/agenticSeek/releases',
+    docsUrl: 'https://github.com/Fosowl/agenticSeek#readme',
+    installCommand: 'git clone https://github.com/Fosowl/agenticSeek.git && docker compose up -d',
+    commands: [
+      { title: 'Iniciar Serviços', description: 'Sobe SearXNG, backend e interface', command: './start_services.sh full' }
+    ],
+    installationSteps: [
+      { title: 'Configurar `config.ini`', description: 'Aponte o provedor para `ollama` ou `lm-studio` e inicie os containers de busca e navegador.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows (Docker)', command: 'docker compose up -d' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 68, researchFocus: 84, personalUse: 97, edgeComputing: 35 }
+  },
+  {
+    id: 'ii-agent',
+    position: 55,
+    name: 'II-Agent (Intelligent Internet)',
+    focus: 'Agente autônomo open-source full-stack para pesquisa profunda, engenharia de software, geração de apresentações e automação multimodal',
+    advantages: [
+      { tag: 'Multimodal & Documentos', explanation: 'Gera código, planilhas, apresentações HTML/PDF e realiza buscas profundas estruturadas.' },
+      { tag: 'Frontend React + Backend WebSocket', explanation: 'Streaming em tempo real das ações de terminal, arquivos e raciocínio do agente.' },
+      { tag: 'Execução Isolada', explanation: 'Suporta ambientes locais ou sandboxes cloud E2B/Docker com controle de workspace.' }
+    ],
+    examples: 'Workspace autônomo para analistas, pesquisadores e criação automatizada de entregáveis',
+    detailedExamples: [
+      { title: 'Relatório + App Interativo', description: 'II-Agent coleta fontes na web, analisa dados em Python e publica dashboard interativo no workspace.' }
+    ],
+    hardwareMin: '8 GB RAM / Python 3.10+ / Node.js',
+    hardwareRec: '16 GB RAM / Docker',
+    difficulty: 'Médio',
+    targetAudience: 'Pesquisadores, Engenheiros de Produto e Times de Dados',
+    subcategories: ['General Autonomous', 'Research & Coding', 'WebSocket UI', 'Sandbox'],
+    repoUrl: 'https://github.com/Intelligent-Internet/ii-agent',
+    downloadUrl: 'https://github.com/Intelligent-Internet/ii-agent/releases',
+    docsUrl: 'https://github.com/Intelligent-Internet/ii-agent#readme',
+    installCommand: 'git clone https://github.com/Intelligent-Internet/ii-agent.git',
+    commands: [
+      { title: 'Subir Backend WebSocket', description: 'Inicia servidor do agente na porta 8000', command: 'python ws_server.py' }
+    ],
+    installationSteps: [
+      { title: 'Instalar Backend & Frontend', description: 'Instale dependências Python via `uv sync` e suba o painel React na pasta `frontend/`.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Docker', command: 'docker compose up' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 80, researchFocus: 92, personalUse: 90, edgeComputing: 20 }
+  },
+  {
+    id: 'gpt-researcher',
+    position: 56,
+    name: 'GPT-Researcher',
+    focus: 'Agente autônomo líder para Deep Research na web e documentos locais, produzindo relatórios longos verificados com citações',
+    advantages: [
+      { tag: 'Pesquisa Paralela Profunda', explanation: 'Planeja sub-perguntas, dispara dezenas de buscas paralelas (Tavily/SearXNG/DuckDuckGo) e sintetiza sem alucinações.' },
+      { tag: 'Pesquisa Híbrida Local + Web', explanation: 'Cruza documentos internos (PDF, DOCX, Markdown) com dados atualizados da internet.' },
+      { tag: 'Exportação Multi-Formato', explanation: 'Gera relatórios completos em Markdown, PDF e DOCX com referências bibliográficas.' }
+    ],
+    examples: 'Due diligence de mercado, síntese acadêmica, inteligência competitiva automatizada',
+    detailedExamples: [
+      { title: 'Relatório Técnico com 40+ Fontes', description: 'Recebe um tópico técnico, pesquisa 40+ páginas relevantes e compila um relatório estruturado de 2.500 palavras.' }
+    ],
+    hardwareMin: 'Python 3.11+ / 2 GB RAM',
+    hardwareRec: '4–8 GB RAM (Docker)',
+    difficulty: 'Fácil',
+    targetAudience: 'Pesquisadores, Consultores, Analistas e Desenvolvedores',
+    subcategories: ['Deep Research', 'Web Scraping', 'Citations', 'Python / Docker'],
+    repoUrl: 'https://github.com/assafelovic/gpt-researcher',
+    downloadUrl: 'https://github.com/assafelovic/gpt-researcher/releases',
+    docsUrl: 'https://docs.gptr.dev/',
+    installCommand: 'pip install gpt-researcher',
+    commands: [
+      { title: 'Instalar Pacote', description: 'Instala biblioteca Python GPT-Researcher', command: 'pip install gpt-researcher' },
+      { title: 'Subir via Docker', description: 'Inicia UI e servidor FastAPI', command: 'docker compose up -d' }
+    ],
+    installationSteps: [
+      { title: 'Configurar Provedor & Buscador', description: 'Defina LLM (OpenAI, Gemini, Ollama) e buscador (Tavily ou SearXNG local) e rode via FastAPI/Docker.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows / Docker', command: 'pip install gpt-researcher' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 88, researchFocus: 99, personalUse: 95, edgeComputing: 40 }
+  },
+  {
+    id: 'open-deep-research',
+    position: 57,
+    name: 'Open Deep Research (LangChain)',
+    focus: 'Implementação open-source configurável de pesquisa autônoma profunda baseada em grafos LangGraph e suporte a servidores MCP',
+    advantages: [
+      { tag: 'Arquitetura Supervisor + Researchers', explanation: 'Um supervisor coordena pesquisadores paralelos para cobrir tópicos amplos em profundidade.' },
+      { tag: 'Compatível com Qualquer LLM & MCP', explanation: 'Funciona com modelos locais, APIs de frontier e ferramentas conectadas via MCP.' },
+      { tag: 'Transparente e Auditável', explanation: 'Inspecionável diretamente no LangGraph Studio para ajustar prompts e critérios de qualidade.' }
+    ],
+    examples: 'Alternativa self-hosted ao OpenAI/Gemini Deep Research dentro da sua própria infraestrutura',
+    detailedExamples: [
+      { title: 'Analista Corporativo Interno', description: 'Integra MCP do Notion/Confluence + busca web para produzir dossiês internos automatizados.' }
+    ],
+    hardwareMin: 'Python 3.11+ / 4 GB RAM',
+    hardwareRec: '8 GB RAM / LangGraph Server',
+    difficulty: 'Médio',
+    targetAudience: 'Engenheiros LangGraph, Times de Pesquisa e Analistas',
+    subcategories: ['Deep Research', 'LangGraph', 'MCP', 'Parallel Agents'],
+    repoUrl: 'https://github.com/langchain-ai/open_deep_research',
+    downloadUrl: 'https://github.com/langchain-ai/open_deep_research/releases',
+    docsUrl: 'https://github.com/langchain-ai/open_deep_research#readme',
+    installCommand: 'git clone https://github.com/langchain-ai/open_deep_research.git && uvx --from "langgraph-cli[inmem]" langgraph dev',
+    commands: [
+      { title: 'Rodar no LangGraph Studio', description: 'Inicia servidor local com interface visual', command: 'langgraph dev' }
+    ],
+    installationSteps: [
+      { title: 'Clonar e Iniciar Studio', description: 'Clone o repositório, configure `.env` e execute `langgraph dev`.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows', command: 'langgraph dev' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 88, researchFocus: 98, personalUse: 86, edgeComputing: 25 }
+  },
+  {
+    id: 'tongyi-deepresearch',
+    position: 58,
+    name: 'Tongyi DeepResearch (Alibaba)',
+    focus: 'Agente open-source de pesquisa profunda da Alibaba NLP com loops ReAct/IterResearch, sandbox Python e suporte a modelos open-weights',
+    advantages: [
+      { tag: 'Modelo & Agentic Harness Open-Weights', explanation: 'Otimizado especificamente para pesquisa autônoma de longo horizonte com raciocínio iterativo.' },
+      { tag: 'Execução de Ferramentas ReAct', explanation: 'Combina busca web, leitura de páginas extensas e código Python para verificação factual.' },
+      { tag: 'Reprodutível em Infra Própria', explanation: 'Permite rodar modelos open-source (30B MoE) localmente via vLLM/SGLang sem depender de nuvem fechada.' }
+    ],
+    examples: 'Pesquisa científica, verificação avançada de fatos, síntese técnica multi-etapas offline/privada',
+    detailedExamples: [
+      { title: 'Pipeline ReAct Auto-Hospedado', description: 'Serve o modelo via vLLM e executa scripts de inferência para responder questões investigativas complexas.' }
+    ],
+    hardwareMin: '16 GB RAM (ou GPU 24GB+ para modelo local)',
+    hardwareRec: '24–48 GB VRAM (vLLM / SGLang)',
+    difficulty: 'Difícil',
+    targetAudience: 'Pesquisadores de IA, Laboratórios e Times de Busca Avançada',
+    subcategories: ['Deep Research', 'Open Weights', 'ReAct', 'vLLM'],
+    repoUrl: 'https://github.com/Alibaba-NLP/DeepResearch',
+    downloadUrl: 'https://github.com/Alibaba-NLP/DeepResearch/releases',
+    docsUrl: 'https://github.com/Alibaba-NLP/DeepResearch#readme',
+    installCommand: 'git clone https://github.com/Alibaba-NLP/DeepResearch.git && pip install -r requirements.txt',
+    commands: [
+      { title: 'Rodar Inferência', description: 'Executa o pipeline de pesquisa', command: 'bash inference/run_react_infer.sh' }
+    ],
+    installationSteps: [
+      { title: 'Preparar Ambiente & vLLM', description: 'Suba os pesos via vLLM/SGLang ou configure endpoint OpenAI-compatible e execute os scripts de inferência.' }
+    ],
+    supportedDistros: [{ name: 'Linux (CUDA / Docker)', command: 'pip install -r requirements.txt' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 76, researchFocus: 99, personalUse: 72, edgeComputing: 15 }
+  },
+  {
+    id: 'localagi',
+    position: 59,
+    name: 'LocalAGI (Mudler)',
+    focus: 'Plataforma self-hosted completa para criar e rodar agentes autônomos persistentes 100% locais com memória, ações, triggers e UI web',
+    advantages: [
+      { tag: 'Agentes Persistentes 24/7', explanation: 'Agentes com memória própria, agendamento periódico, webhooks e conectores Discord/Slack/Telegram.' },
+      { tag: 'Ecossistema LocalAI Nativo', explanation: 'Construído em Go para rodar leve em containers ao lado de LocalAI, Ollama ou llama.cpp.' },
+      { tag: 'Zero Dependência Cloud', explanation: 'UI web self-hosted para gerenciar múltiplos agentes autônomos trabalhando em segundo plano.' }
+    ],
+    examples: 'Agentes de monitoramento contínuo no homelab, bots autônomos conectados a webhooks e automação pessoal',
+    detailedExamples: [
+      { title: 'Agente Monitor de Homelab', description: 'Agente autônomo verifica feeds/logs em intervalo agendado, resume anomalias e notifica no Telegram local.' }
+    ],
+    hardwareMin: '2 GB RAM / Docker (conecta a Ollama/LocalAI)',
+    hardwareRec: '8 GB RAM + GPU local',
+    difficulty: 'Fácil',
+    targetAudience: 'Homelabers, Enthusiasts de LocalAI e Automação Privada',
+    subcategories: ['Self-Hosted', 'Persistent Agents', 'Go', 'Local-First'],
+    repoUrl: 'https://github.com/mudler/LocalAGI',
+    downloadUrl: 'https://github.com/mudler/LocalAGI/releases',
+    docsUrl: 'https://github.com/mudler/LocalAGI#readme',
+    installCommand: 'docker run -p 3000:3000 ghcr.io/mudler/localagi:latest',
+    commands: [
+      { title: 'Subir Container LocalAGI', description: 'Inicia UI e runtime autônomo na porta 3000', command: 'docker compose up -d' }
+    ],
+    installationSteps: [
+      { title: 'Subir Docker Compose', description: 'Configure a URL do seu servidor LocalAI/Ollama/llama.cpp no `.env` e suba via Docker Compose.' }
+    ],
+    supportedDistros: [{ name: 'Linux / Docker', command: 'docker compose up -d' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 76, researchFocus: 80, personalUse: 96, edgeComputing: 55 }
+  },
+  {
+    id: 'superagi',
+    position: 60,
+    name: 'SuperAGI',
+    focus: 'Framework open-source dev-first para provisionar, gerenciar, executar e monitorar múltiplos agentes autônomos concorrentes via GUI',
+    advantages: [
+      { tag: 'Gerenciamento Multi-Agente Visual', explanation: 'Interface completa para criar agentes, acompanhar telemetria de tokens e pausar execuções.' },
+      { tag: 'Marketplace de Ferramentas', explanation: 'Conectores prontos para GitHub, Jira, Slack, Google Search, bancos vetoriais e e-mail.' },
+      { tag: 'Memória Vetorial Integrada', explanation: 'Suporta Pinecone, Weaviate, Qdrant e Postgres para memória contínua entre execuções.' }
+    ],
+    examples: 'Orquestração centralizada de fluxos autônomos recorrentes de marketing, suporte e análise',
+    detailedExamples: [
+      { title: 'Frota de Agentes de Conteúdo', description: 'Múltiplos agentes concorrentes monitoram RSS/GitHub e geram rascunhos técnicos com auditoria no painel.' }
+    ],
+    hardwareMin: '8 GB RAM / Docker Compose (Postgres + Redis)',
+    hardwareRec: '16 GB RAM',
+    difficulty: 'Médio',
+    targetAudience: 'Equipes de Produto, Automação Corporativa e Devs',
+    subcategories: ['Agent Platform', 'Telemetry GUI', 'Vector Memory', 'Docker'],
+    repoUrl: 'https://github.com/TransformerOptimus/SuperAGI',
+    downloadUrl: 'https://github.com/TransformerOptimus/SuperAGI/releases',
+    docsUrl: 'https://superagi.com/docs/',
+    installCommand: 'git clone https://github.com/TransformerOptimus/SuperAGI.git && docker compose up --build',
+    commands: [
+      { title: 'Subir Stack SuperAGI', description: 'Sobe Postgres, Redis, Backend e UI', command: 'docker compose -f docker-compose.yaml up --build' }
+    ],
+    installationSteps: [
+      { title: 'Clonar e Subir Docker', description: 'Configure `config.yaml` com seu provedor LLM e rode `docker compose up --build`.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows (Docker)', command: 'docker compose up' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 82, researchFocus: 78, personalUse: 84, edgeComputing: 20 }
+  },
+  {
+    id: 'open-interpreter',
+    position: 61,
+    name: 'Open Interpreter',
+    focus: 'Agente local open-source que permite a LLMs executar Python, Bash, JavaScript e AppleScript diretamente no sistema operacional',
+    advantages: [
+      { tag: 'Code Interpreter Local Real', explanation: 'Manipula arquivos, edita vídeos com FFmpeg, analisa CSVs gigantes e automatiza seu PC sem limites de nuvem.' },
+      { tag: 'Modo OS / Computer-Use', explanation: 'Com `--os`, enxerga a tela, move mouse e controla apps visuais via teclado.' },
+      { tag: 'Compatível com Modelos Locais', explanation: 'Funciona nativamente com Ollama, llama.cpp e LM Studio (`interpreter --local`).' }
+    ],
+    examples: 'Automação local de desktop, análise instantânea de datasets locais, manipulação em lote de arquivos',
+    detailedExamples: [
+      { title: 'Análise de CSV + Gráficos Offline', description: 'Execute `interpreter --local` e peça para limpar uma planilha de 500MB e gerar gráficos PNG na pasta local.' }
+    ],
+    hardwareMin: 'Python 3.10+ / 2 GB RAM',
+    hardwareRec: '8–16 GB RAM',
+    difficulty: 'Fácil',
+    targetAudience: 'Analistas de Dados, Power Users e Desenvolvedores',
+    subcategories: ['Local Execution', 'OS Mode', 'Code Interpreter', 'CLI'],
+    repoUrl: 'https://github.com/OpenInterpreter/open-interpreter',
+    downloadUrl: 'https://github.com/OpenInterpreter/open-interpreter/releases',
+    docsUrl: 'https://docs.openinterpreter.com/',
+    installCommand: 'pip install open-interpreter',
+    commands: [
+      { title: 'Iniciar com Modelo Local', description: 'Usa Ollama/LM Studio automaticamente', command: 'interpreter --local' },
+      { title: 'Modo Controle de Tela', description: 'Ativa visão + mouse/teclado', command: 'interpreter --os' }
+    ],
+    installationSteps: [
+      { title: 'Instalar via pip', description: 'Execute `pip install open-interpreter` e inicie com `interpreter` ou `interpreter --local`.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows', command: 'pip install open-interpreter' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 65, researchFocus: 85, personalUse: 98, edgeComputing: 55 }
+  },
+  {
+    id: 'self-operating-computer',
+    position: 62,
+    name: 'Self-Operating Computer',
+    focus: 'Framework open-source que permite a modelos multimodais ver a tela e operar mouse e teclado de forma autônoma em qualquer desktop',
+    advantages: [
+      { tag: 'Visão Direta da Tela', explanation: 'Opera qualquer aplicação visual (navegador, planilhas, terminal) usando apenas capturas de tela e coordenadas.' },
+      { tag: 'Multi-Provedor Multimodal', explanation: 'Suporta modelos de visão comerciais e locais (Ollama LLaVA / Qwen-VL).' },
+      { tag: 'Leve e Extensível', explanation: 'Base em Python enxuta ideal para experimentar agentes GUI e automação visual.' }
+    ],
+    examples: 'Automação de softwares legados sem API, testes visuais de desktop e protótipos de computer-use',
+    detailedExamples: [
+      { title: 'Operação Autônoma Multi-App', description: 'Lê informação do navegador, abre editor de texto local e preenche relatório automaticamente.' }
+    ],
+    hardwareMin: 'Python 3.10+ / 4 GB RAM',
+    hardwareRec: '8 GB RAM + API/Modelo VLM',
+    difficulty: 'Fácil',
+    targetAudience: 'Pesquisadores de Computer-Use e Desenvolvedores de Automação',
+    subcategories: ['Computer-Use', 'VLM', 'GUI Automation', 'Desktop'],
+    repoUrl: 'https://github.com/OthersideAI/self-operating-computer',
+    downloadUrl: 'https://github.com/OthersideAI/self-operating-computer/releases',
+    docsUrl: 'https://github.com/OthersideAI/self-operating-computer#readme',
+    installCommand: 'pip install self-operating-computer',
+    commands: [
+      { title: 'Iniciar Agente Visual', description: 'Abre prompt para comandar a tela', command: 'operate' }
+    ],
+    installationSteps: [
+      { title: 'Instalar & Conceder Permissões', description: 'Instale via `pip install self-operating-computer`, conceda permissão de gravação de tela/acessibilidade e rode `operate`.' }
+    ],
+    supportedDistros: [{ name: 'macOS / Windows / Linux X11', command: 'pip install self-operating-computer' }],
+    deployMethods: { dragNDrop: false, autoDeploy: false, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 55, researchFocus: 88, personalUse: 90, edgeComputing: 35 }
+  },
+  {
+    id: 'swe-agent',
+    position: 63,
+    name: 'SWE-agent (Princeton NLP)',
+    focus: 'Agente autônomo de engenharia de software projetado com Agent-Computer Interface (ACI) para resolver issues reais do GitHub em sandbox Docker',
+    advantages: [
+      { tag: 'Referência no SWE-bench', explanation: 'Desenvolvido em Princeton com ferramentas ACI sob medida para navegar, editar com linter e validar patches.' },
+      { tag: 'Mini-SWE-Agent Ultraleve', explanation: 'Inclui modo minimalista sem dependências complexas para rodar testes e patches rapidamente.' },
+      { tag: 'Execução 100% Sandbox', explanation: 'Cada issue roda isolada em container Docker garantindo reprodutibilidade total.' }
+    ],
+    examples: 'Correção autônoma de bugs em issues GitHub, geração de patches com testes e benchmarks acadêmicos',
+    detailedExamples: [
+      { title: 'Resolver Issue GitHub Automaticamente', description: 'Passe a URL de uma issue para o SWE-agent clonar o repo no Docker, reproduzir o bug e abrir PR com o fix.' }
+    ],
+    hardwareMin: 'Docker / Python 3.10+ / 8 GB RAM',
+    hardwareRec: '16 GB RAM',
+    difficulty: 'Médio',
+    targetAudience: 'Engenheiros de Software, Times de QA e Pesquisadores de IA',
+    subcategories: ['SWE-bench', 'Bug Fixing', 'Docker Sandbox', 'Princeton'],
+    repoUrl: 'https://github.com/princeton-nlp/SWE-agent',
+    downloadUrl: 'https://github.com/princeton-nlp/SWE-agent/releases',
+    docsUrl: 'https://swe-agent.com/',
+    installCommand: 'pip install sweagent',
+    commands: [
+      { title: 'Rodar em Issue GitHub', description: 'Executa correção autônoma em container', command: 'sweagent run --agent.model.name=claude-sonnet-4-20250514 --env.repo.github_url=REPO --problem_statement.github_url=ISSUE' }
+    ],
+    installationSteps: [
+      { title: 'Instalar com Docker Ativo', description: 'Instale `pip install sweagent` com Docker rodando e execute `sweagent run` contra o repositório.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS (Docker)', command: 'pip install sweagent' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 82, researchFocus: 99, personalUse: 80, edgeComputing: 20 }
+  },
+  {
+    id: 'plandex',
+    position: 64,
+    name: 'Plandex',
+    focus: 'Agente autônomo de terminal em Go para grandes repositórios, com planejamento multi-etapas, sandbox de diffs e controle estrito de contexto',
+    advantages: [
+      { tag: 'Contexto Gigante & Tree-Sitter', explanation: 'Indexa bases de código enormes usando mapa AST com Tree-Sitter sem estourar a janela de tokens.' },
+      { tag: 'Sandbox Acumulativo de Mudanças', explanation: 'Gera mudanças em área isolada para você revisar, ajustar e aplicar somente quando aprovar.' },
+      { tag: 'Rollback & Versionamento de Planos', explanation: 'Cada passo do plano possui histórico revertível independente do Git.' }
+    ],
+    examples: 'Refatorações arquiteturais amplas, migração de bibliotecas entre dezenas de arquivos, features completas via CLI',
+    detailedExamples: [
+      { title: 'Migração Multi-Arquivo Supervisionada', description: 'Carregue 40 arquivos no contexto do Plandex, deixe ele planejar e aplicar diffs revisáveis em fila.' }
+    ],
+    hardwareMin: 'CLI Binário Go (< 50 MB RAM)',
+    hardwareRec: 'Docker (para servidor local self-hosted)',
+    difficulty: 'Fácil',
+    targetAudience: 'Desenvolvedores Sêniores e Times com Monorepos Grandes',
+    subcategories: ['Large Codebase', 'CLI Agent', 'Go', 'Diff Sandbox'],
+    repoUrl: 'https://github.com/plandex-ai/plandex',
+    downloadUrl: 'https://github.com/plandex-ai/plandex/releases',
+    docsUrl: 'https://docs.plandex.ai/',
+    installCommand: 'curl -sL https://plandex.ai/install.sh | bash',
+    commands: [
+      { title: 'Iniciar Plano', description: 'Abre REPL interativo do Plandex', command: 'plandex' },
+      { title: 'Carregar Diretório', description: 'Adiciona arquivos ao contexto', command: 'plandex load src/ -r' }
+    ],
+    installationSteps: [
+      { title: 'Instalar Binário CLI', description: 'Instale via script oficial ou Docker self-hosted e rode `plandex` dentro do seu repo Git.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / WSL / Docker', command: 'curl -sL https://plandex.ai/install.sh | bash' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 88, researchFocus: 70, personalUse: 94, edgeComputing: 80 }
+  },
+  {
+    id: 'agent-s',
+    position: 65,
+    name: 'Agent S (OSWorld / Simular)',
+    focus: 'Framework autônomo de Computer-Use hierárquico com planejamento guiado por experiência e grounding multimodal para operar desktops completos',
+    advantages: [
+      { tag: 'Memória Experiencial de Interface', explanation: 'Aprende fluxos de aplicativos desktop a partir de execuções anteriores e conhecimento web.' },
+      { tag: 'Arquitetura Manager + Worker', explanation: 'Separa planejamento hierárquico de alto nível da execução precisa de cliques/teclas (ACI).' },
+      { tag: 'Compatível com macOS, Linux & Windows', explanation: 'SDK `gui-agents` pronto para usar com VLMs e modelos de grounding dedicados.' }
+    ],
+    examples: 'Automação complexa entre múltiplos aplicativos desktop, benchmarking OSWorld, agentes assistivos',
+    detailedExamples: [
+      { title: 'Fluxo Multi-App OSWorld', description: 'Executa tarefa combinando navegador, LibreOffice Calc e terminal Linux de forma autônoma.' }
+    ],
+    hardwareMin: 'Python 3.10+ / 8 GB RAM',
+    hardwareRec: '16 GB RAM + Endpoint VLM/Grounding',
+    difficulty: 'Médio',
+    targetAudience: 'Pesquisadores de Computer-Use e Times de Automação GUI',
+    subcategories: ['OSWorld', 'Computer-Use', 'Hierarchical Planning', 'GUI'],
+    repoUrl: 'https://github.com/simular-ai/Agent-S',
+    downloadUrl: 'https://github.com/simular-ai/Agent-S/releases',
+    docsUrl: 'https://github.com/simular-ai/Agent-S#readme',
+    installCommand: 'pip install gui-agents',
+    commands: [
+      { title: 'Executar Agent S', description: 'Inicia agente de desktop com modelo configurado', command: 'agent_s --provider openai --model gpt-4o' }
+    ],
+    installationSteps: [
+      { title: 'Instalar `gui-agents`', description: 'Execute `pip install gui-agents` e configure o modelo principal e o modelo de grounding visual.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows', command: 'pip install gui-agents' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 74, researchFocus: 97, personalUse: 82, edgeComputing: 20 }
+  },
+  {
+    id: 'microsoft-ufo',
+    position: 66,
+    name: 'Microsoft UFO² (AgentOS)',
+    focus: 'Sistema agêntico da Microsoft para Windows OS com arquitetura dual-agent (HostAgent + AppAgents) combinando APIs nativas UIA e visão GUI',
+    advantages: [
+      { tag: 'Híbrido GUI + API (Windows UIA)', explanation: 'Muito mais rápido e confiável que cliques cegos por usar a árvore nativa de acessibilidade do Windows.' },
+      { tag: 'Picture-in-Picture Sandbox', explanation: 'Permite executar o agente em área de trabalho isolada no Windows sem travar o mouse do usuário.' },
+      { tag: 'Orquestração Cross-Device (UFO³)', explanation: 'Suporte a grafos de tarefas distribuídos entre múltiplos nós.' }
+    ],
+    examples: 'Automação RPA inteligente para Excel, Word, PowerPoint, Outlook e apps corporativos Windows',
+    detailedExamples: [
+      { title: 'Automação Office + ERP Windows', description: 'AppAgents dedicados leem relatórios no Excel e preenchem sistemas corporativos sem scripts frágeis.' }
+    ],
+    hardwareMin: 'Windows 10/11 / Python 3.10+',
+    hardwareRec: '16 GB RAM / Windows 11',
+    difficulty: 'Médio',
+    targetAudience: 'Empresas Windows-First, Times de RPA e Pesquisadores',
+    subcategories: ['Windows AgentOS', 'UIA + GUI', 'Microsoft', 'RPA'],
+    repoUrl: 'https://github.com/microsoft/UFO',
+    downloadUrl: 'https://github.com/microsoft/UFO/releases',
+    docsUrl: 'https://microsoft.github.io/UFO/',
+    installCommand: 'git clone https://github.com/microsoft/UFO.git && pip install -r requirements.txt',
+    commands: [
+      { title: 'Iniciar UFO', description: 'Executa o agente interativo no Windows', command: 'python -m ufo --task "Seu objetivo"' }
+    ],
+    installationSteps: [
+      { title: 'Configurar Chaves & Executar', description: 'Clone `microsoft/UFO` no Windows, configure `config.yaml` e execute `python -m ufo`.' }
+    ],
+    supportedDistros: [{ name: 'Windows 10 / 11', command: 'python -m ufo' }],
+    deployMethods: { dragNDrop: false, autoDeploy: false, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 88, researchFocus: 95, personalUse: 80, edgeComputing: 20 }
+  },
+  {
+    id: 'trycua',
+    position: 67,
+    name: 'Cua (trycua)',
+    focus: 'Infraestrutura open-source completa (VMs macOS/Linux em sandbox, SDK `cua-agent` e servidor MCP) para construir e rodar Computer-Use Agents',
+    advantages: [
+      { tag: 'Sandboxes Desktop Isolados', explanation: 'Roda VMs leves de macOS (Lume/Apple Silicon) e containers Linux desktop isolados para agentes.' },
+      { tag: 'SDK Universal & MCP Server', explanation: 'Separa claramente o driver de computador (`cua-computer`) do raciocínio de qualquer modelo/framework.' },
+      { tag: 'Avaliação HUD/OSWorld', explanation: 'Pronto para benchmarks de computer-use e automação segura em produção.' }
+    ],
+    examples: 'Fábrica de sandboxes seguros para agentes operarem navegadores e apps desktop sem risco ao host',
+    detailedExamples: [
+      { title: 'Agente em Container Linux Isolado', description: 'Sobe container desktop com VNC web e conecta via `cua-agent` usando Claude, OpenAI ou Qwen-VL.' }
+    ],
+    hardwareMin: '8 GB RAM / Docker ou macOS Apple Silicon',
+    hardwareRec: '16–32 GB RAM',
+    difficulty: 'Médio',
+    targetAudience: 'Engenheiros de Infraestrutura Agêntica e Plataformas CUA',
+    subcategories: ['CUA Infrastructure', 'VM Sandbox', 'MCP Server', 'Computer-Use'],
+    repoUrl: 'https://github.com/trycua/cua',
+    downloadUrl: 'https://github.com/trycua/cua/releases',
+    docsUrl: 'https://docs.trycua.com/',
+    installCommand: 'pip install cua-agent cua-computer',
+    commands: [
+      { title: 'Instalar SDKs Cua', description: 'Instala runtime do agente e driver de computador', command: 'pip install cua-agent cua-computer' }
+    ],
+    installationSteps: [
+      { title: 'Subir Sandbox & SDK', description: 'Instale `cua-computer` e `cua-agent`, conecte a um container Docker Linux ou VM Lume no macOS.' }
+    ],
+    supportedDistros: [{ name: 'macOS Apple Silicon / Linux Docker', command: 'pip install cua-agent cua-computer' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 90, researchFocus: 92, personalUse: 85, edgeComputing: 30 }
+  },
+  {
+    id: 'omniparser',
+    position: 68,
+    name: 'Microsoft OmniParser v2',
+    focus: 'Motor de grounding visual open-source que converte qualquer screenshot de tela em elementos clicáveis estruturados (bounding boxes + descrições) para agentes',
+    advantages: [
+      { tag: 'Precisão Cirúrgica de Cliques', explanation: 'Transforma telas complexas em mapas estruturados de ícones e botões, multiplicando a taxa de acerto de qualquer LLM.' },
+      { tag: 'Agnóstico a Sistema Operacional', explanation: 'Funciona em Windows, macOS, Linux, apps web e emuladores mobile usando apenas visão.' },
+      { tag: 'Leve para Rodar Localmente', explanation: 'Modelos compactos de detecção + captioning rodam rápido em GPU local como microserviço.' }
+    ],
+    examples: 'Camada de visão computacional acoplada a agentes CUA, RPA inteligente e testes UI automatizados',
+    detailedExamples: [
+      { title: 'Microserviço de Grounding UI', description: 'Recebe screenshot via API REST e devolve coordenadas exatas + legenda semântica de cada botão na tela.' }
+    ],
+    hardwareMin: 'Python 3.12 / 8 GB RAM / GPU 6GB+ recomendada',
+    hardwareRec: 'GPU 8–12 GB VRAM',
+    difficulty: 'Médio',
+    targetAudience: 'Construtores de Agentes GUI, QA Automation e Pesquisadores VLM',
+    subcategories: ['UI Grounding', 'Vision Parser', 'Computer-Use', 'Microsoft'],
+    repoUrl: 'https://github.com/microsoft/OmniParser',
+    downloadUrl: 'https://github.com/microsoft/OmniParser/releases',
+    docsUrl: 'https://microsoft.github.io/OmniParser/',
+    installCommand: 'git clone https://github.com/microsoft/OmniParser.git && pip install -r requirements.txt',
+    commands: [
+      { title: 'Iniciar Demo Gradio', description: 'Abre interface de teste visual do OmniParser v2', command: 'python gradio_demo.py' }
+    ],
+    installationSteps: [
+      { title: 'Baixar Pesos & Rodar', description: 'Clone `microsoft/OmniParser`, baixe os pesos v2 do Hugging Face e suba a API ou demo Gradio.' }
+    ],
+    supportedDistros: [{ name: 'Linux / Windows (PyTorch CUDA)', command: 'python gradio_demo.py' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 84, researchFocus: 96, personalUse: 80, edgeComputing: 30 }
+  },
+  {
+    id: 'brahma-ai-evo',
+    position: 69,
+    name: 'Brahma AI Evo',
+    focus: 'Assistente pessoal desktop open-source estilo JARVIS com UI PyQt6/Electron, visão computacional screen-aware, voz bidirecional e integração MCP',
+    advantages: [
+      { tag: 'Interface Multimodal Screen-Aware', explanation: 'Enxerga o conteúdo da tela e combina automação de desktop com interface gráfica dedicada.' },
+      { tag: 'Voz Bidirecional + MCP', explanation: 'Suporta comandos por voz em tempo real e extensibilidade via Model Context Protocol.' },
+      { tag: 'Execução Local First', explanation: 'Projetado para operar diretamente no computador do usuário sem depender exclusivamente da nuvem.' }
+    ],
+    examples: 'Copiloto pessoal de desktop, automação assistida por voz e tela, integração local com ferramentas MCP',
+    detailedExamples: [
+      { title: 'Assistente Desktop JARVIS com MCP', description: 'Execute o app PyQt6/Electron localmente para interagir por voz ou chat enquanto o agente lê contexto da tela e aciona servidores MCP.' }
+    ],
+    hardwareMin: '8 GB RAM / 4 vCPU / 10 GB SSD',
+    hardwareRec: '16 GB RAM / GPU 8GB+ VRAM / 25 GB NVMe',
+    difficulty: 'Médio',
+    targetAudience: 'Entusiastas de IA Local, Power Users Windows/Linux e Makers',
+    audiences: [
+      { title: 'Entusiastas de Assistentes Estilo JARVIS', description: 'Interface PyQt6/Electron com voz bidirecional e leitura contextual da tela.' },
+      { title: 'Usuários MCP & IA Local', description: 'Conecta servidores MCP e modelos locais diretamente no desktop.' }
+    ],
+    subcategories: ['Desktop UI', 'JARVIS', 'Voz & Visão', 'MCP'],
+    repoUrl: 'https://github.com/titechprabhasolutions/Brahma-Ai-Evo',
+    downloadUrl: 'https://github.com/titechprabhasolutions/Brahma-Ai-Evo/releases',
+    docsUrl: 'https://github.com/titechprabhasolutions/Brahma-Ai-Evo#readme',
+    installCommand: 'git clone https://github.com/titechprabhasolutions/Brahma-Ai-Evo.git',
+    commands: [
+      { title: 'Clonar Repositório', description: 'Baixa o código-fonte do Brahma AI Evo', command: 'git clone https://github.com/titechprabhasolutions/Brahma-Ai-Evo.git' }
+    ],
+    supportedStacks: [
+      { name: 'PyQt6 / Electron + Python', description: 'Interface desktop multiplataforma com captura de tela e áudio.' },
+      { name: 'Model Context Protocol (MCP) + Voz Bidirecional', description: 'Execução local de ferramentas via servidores MCP e pipeline STT/TTS.' }
+    ],
+    installationSteps: [
+      { title: 'Clonar e Configurar Ambiente', description: 'Clone o repositório oficial e instale as dependências Python/Electron descritas no README.', command: 'git clone https://github.com/titechprabhasolutions/Brahma-Ai-Evo.git' }
+    ],
+    supportedDistros: [{ name: 'Windows / Linux Desktop', command: 'git clone https://github.com/titechprabhasolutions/Brahma-Ai-Evo.git' }],
+    deployMethods: { dragNDrop: false, autoDeploy: false, ftp: false, upload: false, cli: true },
+    metrics: { tokensPerSec: 'Conforme motor LLM/visão local', vramUsage: 'Leve a moderado (com VLM local)', latency: 'Baixa', efficiency: 'Boa integração desktop', scores: { 'JARVIS UX': 9, 'MCP': 8, 'Local-First': 9 } },
+    applicabilityMetrics: { enterpriseReady: 55, researchFocus: 80, personalUse: 95, edgeComputing: 75 },
+    implementationGuide: 'Configure seu provedor local (Ollama/LM Studio) e registre os servidores MCP desejados antes de ativar a escuta contínua por voz.'
+  },
+  {
+    id: 'locally-uncensored',
+    position: 70,
+    name: 'Locally Uncensored',
+    focus: 'Estúdio desktop all-in-one 100% offline (Windows e Linux) sem Docker ou terminal, reunindo LLMs locais, geração de imagem/vídeo e agentes de código',
+    advantages: [
+      { tag: 'Zero Docker & Zero Terminal', explanation: 'Instalador desktop unificado voltado a rodar modelos sem censura e ferramentas criativas fora da caixa.' },
+      { tag: 'Multi-Modalidade Local', explanation: 'Centraliza chat com LLMs GGUF, geração de imagens/vídeo e coding agents em uma única UI.' },
+      { tag: 'Privacidade Absoluta', explanation: 'Sem telemetria, sem chaves de nuvem obrigatórias e operação totalmente desconectada.' }
+    ],
+    examples: 'Estação pessoal offline com modelos sem censura, geração multimodal local e suporte a código',
+    detailedExamples: [
+      { title: 'Workspace Offline Unificado', description: 'Instale o pacote desktop, selecione modelos GGUF locais e alterne entre chat, imagem e agentes sem configurar containers.' }
+    ],
+    hardwareMin: '16 GB RAM / 4 vCPU / 30 GB SSD',
+    hardwareRec: '32 GB RAM / GPU 12–24GB VRAM / 80 GB NVMe',
+    difficulty: 'Muito fácil',
+    targetAudience: 'Criadores, Entusiastas de IA Offline e Usuários de Privacidade',
+    audiences: [
+      { title: 'Criadores Sem Terminal ou Docker', description: 'Experiência plug-and-play para modelos GGUF, geração visual e assistentes de código.' },
+      { title: 'Usuários de Privacidade Absoluta', description: 'Operação air-gapped 100% desconectada sem telemetria.' }
+    ],
+    subcategories: ['Desktop UI', 'Offline-First', 'Sem Censura', 'All-in-One'],
+    repoUrl: 'https://github.com/PurpleDoubleD/locally-uncensored',
+    downloadUrl: 'https://github.com/PurpleDoubleD/locally-uncensored/releases',
+    docsUrl: 'https://github.com/PurpleDoubleD/locally-uncensored#readme',
+    installCommand: 'git clone https://github.com/PurpleDoubleD/locally-uncensored.git',
+    commands: [
+      { title: 'Clonar Projeto', description: 'Obtém o estúdio desktop Locally Uncensored', command: 'git clone https://github.com/PurpleDoubleD/locally-uncensored.git' }
+    ],
+    supportedStacks: [
+      { name: 'GGUF / llama.cpp Local Engine', description: 'Inferência offline de modelos abertos e sem recusa sem Docker.' },
+      { name: 'Geração Imagem/Vídeo + Coding Studio', description: 'Módulos criativos e de código unificados na mesma janela desktop.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar Release Desktop', description: 'Baixe o instalador em Releases no GitHub ou execute a partir do repositório.', command: 'git clone https://github.com/PurpleDoubleD/locally-uncensored.git' }
+    ],
+    supportedDistros: [{ name: 'Windows / Linux', command: 'git clone https://github.com/PurpleDoubleD/locally-uncensored.git' }],
+    deployMethods: { dragNDrop: true, autoDeploy: false, ftp: false, upload: true, cli: false },
+    metrics: { tokensPerSec: 'Nativo via GGUF/GPU local', vramUsage: '8–24 GB conforme modelo', latency: 'Baixa (local)', efficiency: 'Setup em minutos sem Docker', scores: { 'Facilidade': 10, 'Privacidade': 10, 'Offline-First': 10 } },
+    applicabilityMetrics: { enterpriseReady: 45, researchFocus: 70, personalUse: 100, edgeComputing: 80 },
+    implementationGuide: 'Baixe o instalador pré-compilado na aba Releases para Windows ou Linux e aponte sua pasta de modelos GGUF locais.'
+  },
+  {
+    id: 'nod-agent',
+    position: 71,
+    name: 'Nod (by n8n)',
+    focus: 'Agente pessoal open-source da n8n que combina agent harness + Agent Browser dentro de sandbox Docker isolado com aprovações explícitas de segurança',
+    advantages: [
+      { tag: 'Human-in-the-Loop Nativo', explanation: 'Solicita confirmação explícita do usuário antes de executar ações sensíveis em e-mails, sistema ou navegador.' },
+      { tag: 'Sandbox Docker + Browser', explanation: 'Empacota execução de agente e navegação web controlada em container isolado para mitigar riscos.' },
+      { tag: 'Integração Ecossistema n8n', explanation: 'Conecta tarefas pessoais cotidianas diretamente a workflows self-hosted.' }
+    ],
+    examples: 'Assistente pessoal de e-mail e navegador, automação segura de rotinas recorrentes com aprovação humana',
+    detailedExamples: [
+      { title: 'Agente Pessoal Isolado com Aprovação', description: 'Rode o Nod em container Docker para triar tarefas web e workflows solicitando confirmação antes de enviar ou alterar dados.' }
+    ],
+    hardwareMin: '4 GB RAM / 2 vCPU / 10 GB SSD',
+    hardwareRec: '8 GB RAM / 4 vCPU / 20 GB NVMe',
+    difficulty: 'Fácil',
+    targetAudience: 'Usuários n8n, Profissionais de Produtividade e Entusiastas Self-Hosted',
+    audiences: [
+      { title: 'Usuários n8n & Automação Self-Hosted', description: 'Estende fluxos n8n com um agente pessoal seguro e navegador embutido.' },
+      { title: 'Equipes Preocupadas com Segurança Agêntica', description: 'Sandbox Docker + confirmação humana explícita evitam ações destrutivas.' }
+    ],
+    subcategories: ['Personal Agent', 'n8n', 'Sandbox Docker', 'Browser'],
+    repoUrl: 'https://github.com/n8n-io/nod',
+    downloadUrl: 'https://github.com/n8n-io/nod/releases',
+    docsUrl: 'https://github.com/n8n-io/nod#readme',
+    installCommand: 'git clone https://github.com/n8n-io/nod.git',
+    commands: [
+      { title: 'Clonar Nod', description: 'Baixa o repositório oficial do Nod (n8n)', command: 'git clone https://github.com/n8n-io/nod.git' }
+    ],
+    supportedStacks: [
+      { name: 'Node.js 20+ + Docker Sandbox + Agent Browser', description: 'Execução isolada de navegação e ferramentas do agente.' },
+      { name: 'Integrações n8n + Human-in-the-Loop', description: 'Gatilhos de aprovação humana antes de ações externas.' }
+    ],
+    installationSteps: [
+      { title: 'Configurar Container & Provedor', description: 'Clone `n8n-io/nod`, configure suas credenciais de modelo e suba a sandbox Docker.', command: 'git clone https://github.com/n8n-io/nod.git' }
+    ],
+    supportedDistros: [{ name: 'Docker (Linux / macOS / Windows)', command: 'git clone https://github.com/n8n-io/nod.git' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    metrics: { tokensPerSec: 'Via API ou LLM local', vramUsage: 'Nulo no container Nod', latency: 'Baixa', efficiency: 'Alto controle de segurança', scores: { 'Segurança': 10, 'Automação': 9, 'Self-Hosted': 9 } },
+    applicabilityMetrics: { enterpriseReady: 78, researchFocus: 75, personalUse: 98, edgeComputing: 65 },
+    implementationGuide: 'Mantenha as políticas de aprovação humana habilitadas para envio de e-mails e requisições HTTP com escrita antes de conectar contas reais.'
+  },
+  {
+    id: 'elizaos',
+    position: 72,
+    name: 'ElizaOS',
+    focus: 'Sistema Operacional Agêntico (Agentic OS) open-source em TypeScript com Web UI, memória persistente e conectores para Discord, Telegram e X',
+    advantages: [
+      { tag: 'Agentic OS Multi-Canal', explanation: 'Gerencia múltiplos personagens/agentes com painéis web, memória vetorial e clientes integrados.' },
+      { tag: 'Arquitetura de Plugins Rica', explanation: 'Centenas de plugins comunitários para busca, voz, automação web, RAG e serviços externos.' },
+      { tag: 'Suporte a Modelos Locais', explanation: 'Funciona com Ollama, llama.cpp, OpenAI, Anthropic e provedores open-router.' }
+    ],
+    examples: 'Agentes sociais 24/7 em Discord/Telegram, comunidades automatizadas, assistentes multi-canal com memória',
+    detailedExamples: [
+      { title: 'Orquestrador de Agentes Omnichannel', description: 'Defina arquivos `character.json`, conecte plugins de canais e acompanhe sessões e memória pelo dashboard web do ElizaOS.' }
+    ],
+    hardwareMin: '4 GB RAM / 2 vCPU / 10 GB SSD',
+    hardwareRec: '8 GB RAM / 4 vCPU / 20 GB NVMe',
+    difficulty: 'Médio',
+    targetAudience: 'Desenvolvedores TypeScript, Construtoras de Comunidades e Times de Produto',
+    audiences: [
+      { title: 'Desenvolvedores TypeScript / Bun', description: 'Ecossistema modular de plugins, ações, avaliadores e memória vetorial.' },
+      { title: 'Operadores de Comunidades & Canais 24/7', description: 'Conecta o mesmo agente ao Discord, Telegram, X e Web UI simultaneamente.' }
+    ],
+    subcategories: ['Agentic OS', 'TypeScript', 'Multi-Channel', 'Web UI'],
+    repoUrl: 'https://github.com/elizaOS/eliza',
+    downloadUrl: 'https://github.com/elizaOS/eliza/releases',
+    docsUrl: 'https://eliza.how/',
+    installCommand: 'bunx elizaos create meu-agente',
+    commands: [
+      { title: 'Criar Projeto ElizaOS', description: 'Inicializa novo workspace de agente ElizaOS', command: 'bunx elizaos create meu-agente' },
+      { title: 'Iniciar Agente & UI', description: 'Sobe o runtime e interface web local', command: 'elizaos start' }
+    ],
+    supportedStacks: [
+      { name: 'TypeScript + Bun / Node.js 22+ + Web Dashboard', description: 'Runtime rápido com suporte a múltiplos personagens e salas.' },
+      { name: 'PostgreSQL/pgvector + PGLite + Ollama / llama.cpp', description: 'Memória persistente embarcada ou escalável em Postgres.' }
+    ],
+    installationSteps: [
+      { title: 'Instalar CLI & Criar Projeto', description: 'Use Bun ou npm para criar o projeto e iniciar o dashboard web.', command: 'bunx elizaos create meu-agente && elizaos start' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows (Bun/Node)', command: 'bunx elizaos create meu-agente' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Assíncrono multi-canal', vramUsage: 'Nulo no runtime TS', latency: 'Baixa', efficiency: 'Excelente arquitetura de plugins', scores: { 'Plugins': 10, 'Omnichannel': 10, 'Extensibilidade': 9 } },
+    applicabilityMetrics: { enterpriseReady: 84, researchFocus: 85, personalUse: 92, edgeComputing: 70 },
+    implementationGuide: 'Comece com PGLite embutido em desenvolvimento local (`elizaos start`) e migre para PostgreSQL + pgvector ao publicar 24/7.'
+  },
+  {
+    id: 'laminar-lmnr',
+    position: 73,
+    name: 'Laminar (lmnr)',
+    focus: 'Plataforma open-source de observabilidade, tracing visual e avaliações (evals) construída especificamente para agentes IA e Browser Agents',
+    advantages: [
+      { tag: 'Tracing em 1 Linha de Código', explanation: 'Instrumenta Browser-Use, Stagehand, LangChain, Vercel AI SDK e chamadas OpenAI/Anthropic via OpenTelemetry.' },
+      { tag: 'Gravação de Sessão de Browser', explanation: 'Sincroniza traces de LLM com replay visual de navegador para depurar onde o agente clicou errado.' },
+      { tag: 'Self-Hosted via Docker', explanation: 'Arquitetura rápida em Rust + ClickHouse + Postgres pronta para rodar na sua infraestrutura.' }
+    ],
+    examples: 'Depuração visual de agentes Browser-Use, pipelines contínuos de avaliação (evals) e controle de latência/custo',
+    detailedExamples: [
+      { title: 'Observabilidade + Replay de Browser Agent', description: 'Conecte o SDK `lmnr` ao seu agente Browser-Use e inspecione cada ação DOM, screenshot e custo no painel self-hosted.' }
+    ],
+    hardwareMin: '4 GB RAM / 2 vCPU / 20 GB SSD',
+    hardwareRec: '16 GB RAM / 4 vCPU / 50 GB NVMe',
+    difficulty: 'Fácil',
+    targetAudience: 'Engenheiros de IA, Times de QA Agêntico e MLOps',
+    audiences: [
+      { title: 'Times Rodando Browser Agents & Computer-Use', description: 'Sincroniza vídeo/DOM da sessão do navegador diretamente com cada chamada LLM.' },
+      { title: 'Engenheiros de Evals & Observabilidade Self-Hosted', description: 'Backend em Rust + ClickHouse garante alta ingestão de traces sem vendor lock-in.' }
+    ],
+    subcategories: ['Observabilidade', 'Tracing UI', 'Evals', 'Browser Replay'],
+    repoUrl: 'https://github.com/lmnr-ai/lmnr',
+    downloadUrl: 'https://github.com/lmnr-ai/lmnr/releases',
+    docsUrl: 'https://docs.lmnr.ai/',
+    installCommand: 'git clone https://github.com/lmnr-ai/lmnr.git && cd lmnr && docker compose up -d',
+    commands: [
+      { title: 'Subir Laminar Self-Hosted', description: 'Inicia dashboard, backend Rust e ClickHouse via Docker', command: 'docker compose up -d' }
+    ],
+    supportedStacks: [
+      { name: 'Rust + ClickHouse + PostgreSQL + OpenTelemetry', description: 'Pipeline de alta performance para tracing e datasets de avaliação.' },
+      { name: 'SDKs Python/TS + Browser-Use / Stagehand Replay', description: 'Instrumentação em 1 linha com captura visual de sessão.' }
+    ],
+    installationSteps: [
+      { title: 'Subir Docker & Instalar SDK', description: 'Suba `lmnr-ai/lmnr` com Docker Compose e adicione `pip install lmnr` ou `npm i @lmnr-ai/lmnr`.', command: 'docker compose up -d' }
+    ],
+    supportedDistros: [{ name: 'Docker (Linux / macOS)', command: 'docker compose up -d' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    metrics: { tokensPerSec: 'Zero impacto no fluxo (OTel async)', vramUsage: 'Nulo', latency: 'Ingestão sub-10ms', efficiency: 'Motor Rust + ClickHouse', scores: { 'Tracing': 10, 'Browser Replay': 10, 'Self-Hosted': 9 } },
+    applicabilityMetrics: { enterpriseReady: 92, researchFocus: 88, personalUse: 82, edgeComputing: 55 },
+    implementationGuide: 'Chame `Laminar.initialize()` no início do seu script Python/TS para capturar automaticamente traces do Browser-Use, Stagehand e LiteLLM.'
+  },
+  {
+    id: 'lumina-agent',
+    position: 74,
+    name: 'Lumina Desktop Agent',
+    focus: 'Aplicativo desktop e agentic harness open-source otimizado para inferência local em hardware doméstico com memória persistente de longo prazo',
+    advantages: [
+      { tag: 'Otimizado para Hardware Doméstico', explanation: 'Gerencia contexto e memória local sem exigir servidores pesados em nuvem.' },
+      { tag: 'Memória Persistente Integrada', explanation: 'Retém fatos e preferências entre sessões com interface desktop limpa.' },
+      { tag: 'Integração Nativa Local', explanation: 'Compatível com motores locais OpenAI-compatible (Ollama, llama.cpp, LM Studio).' }
+    ],
+    examples: 'Assistente pessoal local em notebooks/desktops, organização de conhecimento pessoal privado',
+    detailedExamples: [
+      { title: 'Agente Desktop Local com Memória', description: 'Conecte seu motor local (Ollama/llama.cpp) ao Lumina para manter contexto contínuo de projetos no desktop.' }
+    ],
+    hardwareMin: '8 GB RAM / 4 vCPU / 10 GB SSD',
+    hardwareRec: '16 GB RAM / GPU 8GB+ VRAM / 20 GB NVMe',
+    difficulty: 'Fácil',
+    targetAudience: 'Usuários de IA Local, Desenvolvedores e Pesquisadores',
+    audiences: [
+      { title: 'Usuários de Hardware Doméstico', description: 'Ideal para quem roda modelos locais em notebooks ou desktops de 8–16 GB RAM.' },
+      { title: 'Entusiastas de Privacidade', description: 'Mantém todo histórico e memória persistente em disco local.' }
+    ],
+    subcategories: ['Desktop UI', 'Memória Persistente', 'Local-First'],
+    repoUrl: 'https://github.com/Bino5150/lumina',
+    downloadUrl: 'https://github.com/Bino5150/lumina/releases',
+    docsUrl: 'https://github.com/Bino5150/lumina#readme',
+    installCommand: 'git clone https://github.com/Bino5150/lumina.git',
+    commands: [
+      { title: 'Clonar Repositório', description: 'Baixa o código-fonte do Lumina Desktop Agent', command: 'git clone https://github.com/Bino5150/lumina.git' }
+    ],
+    supportedStacks: [
+      { name: 'Ollama / llama.cpp', description: 'Inferência local via endpoints OpenAI-compatíveis.' },
+      { name: 'Memória Persistente Local', description: 'Armazenamento contínuo de contexto e fatos entre sessões.' }
+    ],
+    installationSteps: [
+      { title: 'Clonar Repositório', description: 'Clone `Bino5150/lumina` e siga o guia do README para seu sistema operacional.', command: 'git clone https://github.com/Bino5150/lumina.git' }
+    ],
+    supportedDistros: [{ name: 'Windows / Linux / macOS', command: 'git clone https://github.com/Bino5150/lumina.git' }],
+    deployMethods: { dragNDrop: false, autoDeploy: false, ftp: false, upload: false, cli: true },
+    metrics: { tokensPerSec: 'Dependente da GPU/Ollama local', vramUsage: 'Leve (cliente desktop)', latency: 'Baixa', efficiency: 'Alta em PCs domésticos', scores: { 'Facilidade': 9, 'Privacidade': 10, 'Memória': 8 } },
+    applicabilityMetrics: { enterpriseReady: 50, researchFocus: 75, personalUse: 94, edgeComputing: 80 },
+    implementationGuide: 'Aponte para seu servidor Ollama local e configure os arquivos de perfil para persistência entre sessões.'
+  },
+  {
+    id: 'genesis-agent',
+    position: 75,
+    name: 'Genesis Agent (Electron + MCP)',
+    focus: 'Aplicativo desktop Electron cognitivo com memória episódica persistente, ponte nativa para Obsidian Vault e cliente/servidor MCP local',
+    advantages: [
+      { tag: 'Ponte Nativa Obsidian + Memória Episódica', explanation: 'Lê e atualiza seu cofre de notas Obsidian enquanto consolida memória de longo prazo.' },
+      { tag: 'Cliente & Servidor MCP Embutidos', explanation: 'Conecta ferramentas externas via MCP diretamente na interface desktop.' }
+    ],
+    examples: 'Segundo cérebro ativo no Obsidian, assistente cognitivo desktop conectado a ferramentas locais',
+    detailedExamples: [
+      { title: 'Copiloto Cognitivo para Obsidian Vault', description: 'Aponte o Genesis Agent para seu vault Obsidian e conecte servidores MCP locais para pesquisa e síntese contínua.' }
+    ],
+    hardwareMin: '8 GB RAM / Node.js 20+ / 5 GB SSD',
+    hardwareRec: '16 GB RAM / 4 vCPU+ / 15 GB NVMe',
+    difficulty: 'Médio',
+    targetAudience: 'Usuários de Obsidian/PKM, Entusiastas de IA Local e Makers',
+    audiences: [
+      { title: 'Usuários de Obsidian & PKM', description: 'Conecta notas Markdown diretamente a memória episódica e agentes MCP.' },
+      { title: 'Construtores MCP', description: 'Permite testar clientes e servidores MCP locais no Electron.' }
+    ],
+    subcategories: ['Desktop UI', 'Electron', 'Obsidian', 'MCP'],
+    repoUrl: 'https://github.com/Garrus800-stack/genesis-agent',
+    downloadUrl: 'https://github.com/Garrus800-stack/genesis-agent/releases',
+    docsUrl: 'https://github.com/Garrus800-stack/genesis-agent#readme',
+    installCommand: 'git clone https://github.com/Garrus800-stack/genesis-agent.git && npm install',
+    commands: [
+      { title: 'Instalar & Rodar', description: 'Clona, instala dependências Electron e inicia o app', command: 'git clone https://github.com/Garrus800-stack/genesis-agent.git && cd genesis-agent && npm install && npm start' }
+    ],
+    supportedStacks: [
+      { name: 'Electron + TypeScript', description: 'Interface desktop multiplataforma com acesso ao sistema de arquivos.' },
+      { name: 'Obsidian Vault Bridge + MCP', description: 'Sincronização de notas locais e chamada padronizada de ferramentas.' }
+    ],
+    installationSteps: [
+      { title: 'Clonar e Instalar', description: 'Instale pacotes Node.js e inicie a janela Electron.', command: 'npm install && npm start' }
+    ],
+    supportedDistros: [{ name: 'Windows / macOS / Linux (Electron)', command: 'npm install && npm start' }],
+    deployMethods: { dragNDrop: false, autoDeploy: false, ftp: false, upload: false, cli: true },
+    metrics: { tokensPerSec: 'Via LLM local/API', vramUsage: 'Nulo no cliente UI', latency: 'Baixa', efficiency: 'Ótima integração PKM', scores: { 'MCP': 9, 'Memória': 9, 'Desktop UX': 8 } },
+    applicabilityMetrics: { enterpriseReady: 50, researchFocus: 80, personalUse: 92, edgeComputing: 75 },
+    implementationGuide: 'Aponte o caminho do seu Obsidian Vault nas preferências para habilitar leitura/escrita assistida e memória episódica.'
+  },
+  {
+    id: 'agno-agent-ui',
+    position: 76,
+    name: 'Agno Agent UI',
+    focus: 'Interface web open-source oficial em Next.js e Tailwind CSS para conectar instâncias AgentOS, visualizar tool calls e acompanhar raciocínio em tempo real',
+    advantages: [
+      { tag: 'Visualização Rica de Tool Calls & Traces', explanation: 'Exibe chamadas de ferramentas, etapas de raciocínio e respostas multimodais em streaming SSE.' },
+      { tag: 'Pronta para Customização & White-Label', explanation: 'Base modular em Next.js/TypeScript fácil de embarcar ou adaptar para times e produtos.' }
+    ],
+    examples: 'Frontend oficial para backends Agno/AgentOS, painel interno de agentes SQL e suporte',
+    detailedExamples: [
+      { title: 'Painel Web para Agentes Agno', description: 'Suba sua API Agno localmente e aponte o `agent-ui` via `npx create-agent-ui@latest` para ter chat + inspector de ferramentas em 1 minuto.' }
+    ],
+    hardwareMin: '2 GB RAM / Node.js 18+ / 2 GB SSD',
+    hardwareRec: '4 GB RAM / 2 vCPU / 5 GB SSD',
+    difficulty: 'Muito fácil',
+    targetAudience: 'Desenvolvedores Python/TypeScript usando Agno/AgentOS',
+    audiences: [
+      { title: 'Desenvolvedores Agno / Python', description: 'Frontend oficial pronto em 1 comando para testar e entregar agentes.' },
+      { title: 'Times de Produto & White-Label', description: 'Código Next.js/Tailwind fácil de customizar com identidade própria.' }
+    ],
+    subcategories: ['Web UI', 'Next.js', 'AgentOS', 'Tool Inspector'],
+    repoUrl: 'https://github.com/agno-agi/agent-ui',
+    downloadUrl: 'https://github.com/agno-agi/agent-ui/releases',
+    docsUrl: 'https://docs.agno.com/',
+    installCommand: 'npx create-agent-ui@latest',
+    commands: [
+      { title: 'Criar Interface Agent UI', description: 'Gera frontend Next.js pré-conectado ao AgentOS', command: 'npx create-agent-ui@latest' },
+      { title: 'Rodar em Desenvolvimento', description: 'Inicia servidor local Next.js', command: 'npm run dev' }
+    ],
+    supportedStacks: [
+      { name: 'Next.js + Tailwind CSS + TypeScript', description: 'Frontend reativo com suporte a streaming SSE de agentes.' },
+      { name: 'Agno AgentOS API', description: 'Conexão nativa a equipes de agentes, memória e tool calls.' }
+    ],
+    installationSteps: [
+      { title: 'Criar Projeto Frontend', description: 'Execute o gerador oficial via npx e conecte à URL do seu AgentOS.', command: 'npx create-agent-ui@latest' }
+    ],
+    supportedDistros: [{ name: 'Qualquer SO com Node.js 18+', command: 'npx create-agent-ui@latest' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Streaming SSE instantâneo', vramUsage: 'Nulo (Frontend)', latency: '< 20ms UI', efficiency: 'Muito leve', scores: { 'Facilidade': 10, 'UI/UX': 9, 'Integração Agno': 10 } },
+    applicabilityMetrics: { enterpriseReady: 90, researchFocus: 80, personalUse: 95, edgeComputing: 80 },
+    implementationGuide: 'Inicie sua API AgentOS em Python na porta 7777 e conecte o `agent-ui` para inspecionar tool calls em tempo real.'
+  },
+  {
+    id: 'coze-studio',
+    position: 77,
+    name: 'Coze Studio',
+    focus: 'Plataforma visual all-in-one open-source da ByteDance (Go + React/TypeScript) para criar, depurar e publicar agentes IA, RAG e workflows complexos',
+    advantages: [
+      { tag: 'Canvas Visual IDE-Like Completo', explanation: 'Inclui editor de prompts, base de conhecimento RAG, plugins e orquestração visual FlowGram.ai.' },
+      { tag: 'Arquitetura Go + React Escalável', explanation: 'Backend em Go de alta performance pronto para deploy self-hosted em produção.' }
+    ],
+    examples: 'Construtor corporativo de bots e workflows agênticos, estúdio low-code de automação com IA',
+    detailedExamples: [
+      { title: 'Estúdio Visual Self-Hosted de Bots & Workflows', description: 'Suba o Coze Studio via Docker Compose, cadastre seu provedor de LLM (inclusive Ollama/OpenAI-compat) e publique bots via API.' }
+    ],
+    hardwareMin: '8 GB RAM / 4 vCPU / 30 GB SSD',
+    hardwareRec: '16 GB RAM / 8 vCPU / 60 GB NVMe',
+    difficulty: 'Médio',
+    targetAudience: 'Times de Produto, Engenheiros de Automação e Empresas',
+    audiences: [
+      { title: 'Equipes Low-Code & Produto', description: 'Permite desenhar bots, bases RAG e workflows sem programar do zero.' },
+      { title: 'Plataformas SaaS Internas', description: 'Backend em Go robusto para multi-usuário e publicação via API/SDK.' }
+    ],
+    subcategories: ['Visual Builder', 'Workflows', 'RAG', 'Self-Hosted'],
+    repoUrl: 'https://github.com/coze-dev/coze-studio',
+    downloadUrl: 'https://github.com/coze-dev/coze-studio/releases',
+    docsUrl: 'https://github.com/coze-dev/coze-studio#readme',
+    installCommand: 'git clone https://github.com/coze-dev/coze-studio.git',
+    commands: [
+      { title: 'Clonar e Subir Docker', description: 'Baixa o Coze Studio e inicia serviços via Docker Compose', command: 'git clone https://github.com/coze-dev/coze-studio.git && cd coze-studio/docker && docker compose up -d' }
+    ],
+    supportedStacks: [
+      { name: 'Go (Backend) + React / Semi Design', description: 'Monorepo moderno com FlowGram.ai para grafos visuais.' },
+      { name: 'MySQL + Redis + Milvus/Vector + MinIO', description: 'Persistência completa para conhecimento RAG, arquivos e sessões.' }
+    ],
+    installationSteps: [
+      { title: 'Configurar Modelo & Subir Compose', description: 'Configure o YAML do provedor de modelo (OpenAI/Ollama/Volcengine) e suba o stack Docker.' }
+    ],
+    supportedDistros: [{ name: 'Docker Compose (Linux / macOS / WSL2)', command: 'docker compose up -d' }],
+    deployMethods: { dragNDrop: true, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Via provedor configurado', vramUsage: 'Nulo no orquestrador', latency: 'Baixa (backend Go)', efficiency: 'Alta escalabilidade', scores: { 'Visual Builder': 10, 'Workflows': 9, 'Enterprise': 9 } },
+    applicabilityMetrics: { enterpriseReady: 92, researchFocus: 78, personalUse: 85, edgeComputing: 40 },
+    implementationGuide: 'Suba via Docker Compose oficial e conecte seu endpoint Ollama ou OpenAI-compatível na configuração inicial de modelos.'
+  },
+  {
+    id: 'onyx-ai',
+    position: 78,
+    name: 'Onyx (ex-Danswer)',
+    focus: 'Plataforma open-source corporativa de busca e assistentes/agentes IA com Deep Research, web search, RBAC e mais de 50 conectores internos',
+    advantages: [
+      { tag: '50+ Conectores & Permissões RBAC', explanation: 'Indexa Slack, Google Drive, Confluence, Notion, Jira, GitHub e SharePoint respeitando ACLs corporativas.' },
+      { tag: 'Agentes Personalizados & Deep Research', explanation: 'Permite criar assistentes especializados com pesquisa profunda iterativa e citações verificadas.' }
+    ],
+    examples: 'Portal interno de inteligência corporativa, assistente de engenharia conectado a docs/PRs/tickets',
+    detailedExamples: [
+      { title: 'Motor de Busca & Agentes para Toda a Empresa', description: 'Implante Onyx via Docker Compose, conecte Slack/Notion/GitHub e libere agentes com citações e controle de acesso.' }
+    ],
+    hardwareMin: '12 GB RAM / 4 vCPU / 40 GB SSD',
+    hardwareRec: '24 GB RAM / 8 vCPU / 100 GB NVMe',
+    difficulty: 'Médio',
+    targetAudience: 'Empresas, Times de Engenharia, Suporte e Operações',
+    audiences: [
+      { title: 'Empresas & Equipes Médias/Grandes', description: 'Centraliza conhecimento de dezenas de SaaS com controle de permissão por usuário.' },
+      { title: 'Times de Suporte & DevOps', description: 'Respostas imediatas com links exatos para runbooks, tickets e PRs.' }
+    ],
+    subcategories: ['Enterprise UI', 'RAG Search', '50+ Conectores', 'Deep Research'],
+    repoUrl: 'https://github.com/onyx-dot-app/onyx',
+    downloadUrl: 'https://github.com/onyx-dot-app/onyx/releases',
+    docsUrl: 'https://docs.onyx.app/',
+    installCommand: 'git clone https://github.com/onyx-dot-app/onyx.git && cd onyx/deployment/docker_compose && docker compose up -d',
+    commands: [
+      { title: 'Deploy Docker Compose', description: 'Sobe stack completa do Onyx com Vespa e Postgres', command: 'docker compose -f docker-compose.dev.yml -p onyx-stack up -d' }
+    ],
+    supportedStacks: [
+      { name: 'Next.js + FastAPI + Vespa Search Engine', description: 'Busca híbrida vetorial + BM25 em alta escala.' },
+      { name: '50+ Conectores Nativos + OAuth/SAML', description: 'Slack, Google Drive, GitHub, Jira, Notion, Confluence e S3.' }
+    ],
+    installationSteps: [
+      { title: 'Subir Compose & Conectar Fontes', description: 'Suba os containers em `deployment/docker_compose` e adicione conectores no painel Admin.' }
+    ],
+    supportedDistros: [{ name: 'Docker Compose / Kubernetes Helm', command: 'docker compose up -d' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Streaming + Busca Híbrida Vespa', vramUsage: 'Opcional p/ embeddings', latency: 'Sub-segundo na busca', efficiency: 'Líder Enterprise RAG', scores: { 'Enterprise': 10, 'Conectores': 10, 'Precisão RAG': 9 } },
+    applicabilityMetrics: { enterpriseReady: 98, researchFocus: 85, personalUse: 72, edgeComputing: 30 },
+    implementationGuide: 'Reserve pelo menos 12–16 GB RAM para o motor de busca Vespa + containers de indexação em produção.'
+  },
+  {
+    id: 'khoj-ai',
+    position: 79,
+    name: 'Khoj',
+    focus: 'Workspace pessoal de agentes IA e "segundo cérebro" open-source com clientes nativos para Web, Desktop, Obsidian, Emacs e WhatsApp',
+    advantages: [
+      { tag: 'Multi-Interface Onipresente', explanation: 'Acesse os mesmos agentes e memória via Web UI, app Desktop, Obsidian, Emacs ou WhatsApp.' },
+      { tag: 'Agentes Agendados & Pesquisa Web', explanation: 'Suporta automações recorrentes (briefings diários), geração de imagens e busca semântica em PDFs/Markdown.' }
+    ],
+    examples: 'Segundo cérebro pessoal privado, resumos matinais agendados, assistente integrado direto no Obsidian',
+    detailedExamples: [
+      { title: 'Agente Pessoal Conectado ao Obsidian & WhatsApp', description: 'Hospede o servidor Khoj via Docker apontando para Ollama e sincronize suas notas do Obsidian automaticamente.' }
+    ],
+    hardwareMin: '4 GB RAM / 2 vCPU / 10 GB SSD',
+    hardwareRec: '8 GB RAM / 4 vCPU / 25 GB NVMe',
+    difficulty: 'Fácil',
+    targetAudience: 'Pesquisadores, Escritores, Usuários Obsidian/Emacs e Profissionais',
+    audiences: [
+      { title: 'Pesquisadores & PKM Power Users', description: 'Busca semântica em milhares de notas Obsidian/Org-mode com citações.' },
+      { title: 'Usuários Mobile/WhatsApp', description: 'Permite conversar com seu segundo cérebro direto pelo WhatsApp ou app.' }
+    ],
+    subcategories: ['Second Brain', 'Web & Desktop', 'Obsidian', 'Automação'],
+    repoUrl: 'https://github.com/khoj-ai/khoj',
+    downloadUrl: 'https://github.com/khoj-ai/khoj/releases',
+    docsUrl: 'https://docs.khoj.dev/',
+    installCommand: 'pip install khoj',
+    commands: [
+      { title: 'Instalar via pip', description: 'Instala servidor Khoj Python', command: 'pip install khoj && khoj --anonymous-mode' },
+      { title: 'Subir via Docker', description: 'Usa docker-compose oficial do Khoj', command: 'docker compose up -d' }
+    ],
+    supportedStacks: [
+      { name: 'Django / Python + Postgres pgvector', description: 'Indexação vetorial nativa e automações agendadas.' },
+      { name: 'Clientes Web, Desktop, Obsidian, Emacs & WhatsApp', description: 'Ecossistema completo de plugins e extensões.' }
+    ],
+    installationSteps: [
+      { title: 'Subir Servidor & Conectar Ollama', description: 'Inicie via Docker Compose ou pip e aponte o provedor LLM para Ollama local.' }
+    ],
+    supportedDistros: [{ name: 'Docker / Linux / macOS / Windows', command: 'pip install khoj' }],
+    deployMethods: { dragNDrop: true, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Via Ollama / API', vramUsage: 'Baixo (embeddings locais opcionais)', latency: 'Baixa', efficiency: 'Excelente p/ notas', scores: { 'Multi-Cliente': 10, 'PKM/Obsidian': 10, 'Facilidade': 9 } },
+    applicabilityMetrics: { enterpriseReady: 80, researchFocus: 92, personalUse: 98, edgeComputing: 75 },
+    implementationGuide: 'Instale o plugin oficial do Khoj dentro do Obsidian para sincronizar notas e conversar sem sair do editor.'
+  },
+  {
+    id: 'copilotkit',
+    position: 80,
+    name: 'CopilotKit (Protocolo AG-UI)',
+    focus: 'Stack frontend open-source líder para embutir chats agênticos, copilotos contextuais e Generative UI dinâmica dentro de apps React, Vue e Angular',
+    advantages: [
+      { tag: 'Generative UI & Estado Compartilhado', explanation: 'Agentes renderizam gráficos, tabelas e formulários interativos diretamente dentro da interface do seu app.' },
+      { tag: 'Criador do Protocolo AG-UI', explanation: 'Padrão aberto de comunicação bidirecional entre backend agêntico (LangGraph, CrewAI, Mastra, Agno) e frontend.' }
+    ],
+    examples: 'SaaS com copiloto lateral embutido, painéis onde agentes manipulam estado e componentes React ao vivo',
+    detailedExamples: [
+      { title: 'Copiloto In-App com Generative UI', description: 'Instale `@copilotkit/react-core` e conecte seu grafo LangGraph ou CrewAI via protocolo AG-UI em minutos.' }
+    ],
+    hardwareMin: '2 GB RAM / Node.js 18+ / 2 GB SSD',
+    hardwareRec: '4 GB RAM / 2 vCPU / 5 GB SSD',
+    difficulty: 'Médio',
+    targetAudience: 'Desenvolvedores Frontend/Full-Stack construindo produtos de IA',
+    audiences: [
+      { title: 'Times SaaS & Frontend React/Next.js', description: 'Integra copilotos inteligentes que lêem e alteram o estado real da UI.' },
+      { title: 'Arquitetos LangGraph / CrewAI / Mastra', description: 'Conecta agentes backend diretamente a componentes visuais interativos.' }
+    ],
+    subcategories: ['Generative UI', 'AG-UI Protocol', 'React SDK', 'Frontend'],
+    repoUrl: 'https://github.com/CopilotKit/CopilotKit',
+    downloadUrl: 'https://github.com/CopilotKit/CopilotKit/releases',
+    docsUrl: 'https://docs.copilotkit.ai/',
+    installCommand: 'npx copilotkit@latest init',
+    commands: [
+      { title: 'Inicializar CopilotKit', description: 'Adiciona CopilotKit e rota runtime ao projeto web', command: 'npx copilotkit@latest init' }
+    ],
+    supportedStacks: [
+      { name: 'React, Next.js, Angular, Vue & React Native', description: 'Hooks headless (`useCopilotReadable`, `useCopilotAction`) e componentes UI.' },
+      { name: 'Protocolo AG-UI + CoAgents', description: 'Integração nativa com LangGraph, CrewAI, Agno e Mastra.' }
+    ],
+    installationSteps: [
+      { title: 'Instalar Pacotes & Runtime', description: 'Rode `npx copilotkit@latest init` e envolva sua aplicação com `<CopilotKit>`.' }
+    ],
+    supportedDistros: [{ name: 'Web / Node.js Multiplataforma', command: 'npx copilotkit@latest init' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Streaming bidirecional AG-UI', vramUsage: 'Nulo (SDK Frontend)', latency: 'Sub-50ms em ações UI', efficiency: 'Padrão de mercado UI', scores: { 'Generative UI': 10, 'DX React': 10, 'Protocolo AG-UI': 10 } },
+    applicabilityMetrics: { enterpriseReady: 95, researchFocus: 80, personalUse: 88, edgeComputing: 90 },
+    implementationGuide: 'Exponha estado da aplicação com `useCopilotReadable` e ações interativas com `useCopilotAction` para criar UIs agênticas reais.'
+  },
+  {
+    id: 'chatbox-ce',
+    position: 81,
+    name: 'Chatbox (Community Edition)',
+    focus: 'Cliente desktop e mobile multi-modelo open-source (GPLv3) rápido para operar Ollama, llama.cpp, OpenAI, Claude e Gemini com renderização de código/artifacts',
+    advantages: [
+      { tag: 'Cliente Nativo Multiplataforma', explanation: 'Apps leves para Windows, macOS, Linux, iOS e Android com armazenamento local em dispositivo.' },
+      { tag: 'Preview de Artifacts, LaTeX & Mermaid', explanation: 'Renderiza diagramas, HTML/SVG e fórmulas matemáticas com excelente legibilidade.' }
+    ],
+    examples: 'Cliente desktop diário para modelos Ollama locais e múltiplas APIs sem infraestrutura pesada',
+    detailedExamples: [
+      { title: 'Cliente Local Leve para Ollama/LM Studio', description: 'Baixe o binário desktop do Chatbox e aponte o provedor para `http://localhost:11434` em 10 segundos.' }
+    ],
+    hardwareMin: '2 GB RAM / 2 vCPU / 1 GB Disco',
+    hardwareRec: '4 GB RAM / 4 vCPU / 5 GB SSD',
+    difficulty: 'Muito fácil',
+    targetAudience: 'Desenvolvedores, Estudantes e Usuários Finais',
+    audiences: [
+      { title: 'Usuários Ollama / LM Studio', description: 'Alternativa limpa e rápida para conversar com modelos locais sem Docker.' },
+      { title: 'Uso Multiplataforma Desktop + Mobile', description: 'Mesmo fluxo disponível em Linux, Windows, macOS, Android e iOS.' }
+    ],
+    subcategories: ['Desktop UI', 'Mobile', 'Ollama Client', 'Artifacts'],
+    repoUrl: 'https://github.com/ChatboxAI/chatbox',
+    downloadUrl: 'https://github.com/ChatboxAI/chatbox/releases',
+    docsUrl: 'https://chatboxai.app/en/help-center',
+    installCommand: 'git clone https://github.com/ChatboxAI/chatbox.git && npm install',
+    commands: [
+      { title: 'Build Local Electron', description: 'Clona e instala dependências do cliente desktop', command: 'git clone https://github.com/ChatboxAI/chatbox.git && cd chatbox && npm install && npm run dev' }
+    ],
+    supportedStacks: [
+      { name: 'Electron + React + TypeScript', description: 'Cliente rápido com persistência em IndexedDB/local.' },
+      { name: 'Ollama, llama.cpp, OpenAI, Anthropic, Gemini', description: 'Multi-provedor com perfis rápidos e prompts customizados.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar Instalador Oficial', description: 'Baixe o `.exe`, `.dmg` ou `.AppImage` em Releases e selecione Ollama ou sua API favorita.' }
+    ],
+    supportedDistros: [{ name: 'Windows / macOS / Linux / iOS / Android', command: 'npm run dev' }],
+    deployMethods: { dragNDrop: true, autoDeploy: false, ftp: false, upload: true, cli: false },
+    metrics: { tokensPerSec: 'Streaming imediato', vramUsage: 'Nulo no app', latency: '< 10ms UI', efficiency: 'Muito leve', scores: { 'Facilidade': 10, 'Multiplataforma': 10, 'Artifacts': 8 } },
+    applicabilityMetrics: { enterpriseReady: 72, researchFocus: 70, personalUse: 98, edgeComputing: 95 },
+    implementationGuide: 'Ideal como cliente universal sem fricção: basta apontar o host do Ollama local nas configurações.'
+  },
+  {
+    id: 'sillytavern',
+    position: 82,
+    name: 'SillyTavern',
+    focus: 'Frontend local avançado para power-users de LLMs locais (llama.cpp, KoboldCpp, ExLlamaV3, Ollama) com sistema de extensões, memória vetorial, TTS e imagens',
+    advantages: [
+      { tag: 'Controle Granular de Samplers & Prompts', explanation: 'Ajuste min-P, DRY, XTC, templates Jinja, lorebooks dinâmicos e system prompts sem restrições.' },
+      { tag: 'Ecossistema Extensível + Function Calling', explanation: 'Suporta RAG vetorial local, busca web, geração de imagem (ComfyUI/SD), voz (XTTS/Kokoro) e extensões Node.' }
+    ],
+    examples: 'Laboratório avançado de modelos sem censura, roleplay complexo com lorebooks, prototipagem de personas e TTS',
+    detailedExamples: [
+      { title: 'Frontend Power-User para GGUF & EXL2 Locais', description: 'Conecte o SillyTavern ao KoboldCpp ou TabbyAPI com World Info e TTS local para máxima customização.' }
+    ],
+    hardwareMin: '1 GB RAM / Node.js 18+ / 2 GB SSD',
+    hardwareRec: '4 GB RAM / 2 vCPU / 10 GB SSD + backend GPU',
+    difficulty: 'Médio',
+    targetAudience: 'Power Users de Modelos Locais, Prompt Engineers e Criadores',
+    audiences: [
+      { title: 'Power Users de LLMs Sem Censura', description: 'Controle total de samplers, templates ChatML/Llama3 e World Info.' },
+      { title: 'Criadores Multimodais (Voz + Imagem)', description: 'Integra ComfyUI, Stable Diffusion, Kokoro/XTTS e RAG vetorial local.' }
+    ],
+    subcategories: ['Power-User UI', 'Samplers', 'Extensões', 'Sem Censura'],
+    repoUrl: 'https://github.com/SillyTavern/SillyTavern',
+    downloadUrl: 'https://github.com/SillyTavern/SillyTavern/releases',
+    docsUrl: 'https://docs.sillytavern.app/',
+    installCommand: 'git clone https://github.com/SillyTavern/SillyTavern -b release && cd SillyTavern && ./start.sh',
+    commands: [
+      { title: 'Iniciar Linux/macOS', description: 'Sobe servidor local na porta 8000', command: './start.sh' },
+      { title: 'Iniciar Windows', description: 'Executa launcher nativo no Windows', command: 'Start.bat' }
+    ],
+    supportedStacks: [
+      { name: 'Node.js Express + Extensões JS/Python', description: 'Frontend altamente modular rodando localmente em localhost:8000.' },
+      { name: 'KoboldCpp, TabbyAPI (ExLlamaV3), llama.cpp, Ollama, ComfyUI', description: 'Conectores nativos para quase todo motor local.' }
+    ],
+    installationSteps: [
+      { title: 'Clonar Branch Release & Rodar', description: 'Clone o branch `release`, execute `./start.sh` (ou `Start.bat`) e conecte ao seu backend local.' }
+    ],
+    supportedDistros: [{ name: 'Linux / Windows / macOS / Termux / Docker', command: './start.sh' }],
+    deployMethods: { dragNDrop: true, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Streaming completo via backend', vramUsage: 'Nulo no frontend', latency: 'Baixa', efficiency: 'Máxima customização', scores: { 'Customização': 10, 'Extensões': 10, 'Sem Censura': 10 } },
+    applicabilityMetrics: { enterpriseReady: 40, researchFocus: 85, personalUse: 100, edgeComputing: 90 },
+    implementationGuide: 'Combine SillyTavern com KoboldCpp ou TabbyAPI + Kokoro/XTTS para montar uma estação local multimodal completa.'
+  },
+  {
+    id: 'chainlit',
+    position: 83,
+    name: 'Chainlit',
+    focus: 'Framework Python open-source para criar interfaces web conversacionais ricas com streaming de steps de agentes, upload de arquivos e histórico em minutos',
+    advantages: [
+      { tag: 'UI de Steps & Chain-of-Thought Nativa', explanation: 'Visualiza passos intermediários, chamadas de ferramentas, documentos citados e botões de ação em Python puro.' },
+      { tag: 'Compatível com Qualquer Framework', explanation: 'Integra facilmente LangGraph, CrewAI, LlamaIndex, PydanticAI, AutoGen e OpenAI Assistants.' }
+    ],
+    examples: 'Portais internos de agentes Python, demos interativas para clientes, frontends rápidos de RAG',
+    detailedExamples: [
+      { title: 'Frontend Python para Agente LangGraph/CrewAI', description: 'Decore sua função Python com `@cl.on_message` e `cl.Step` para gerar uma Web UI completa com autenticação e histórico.' }
+    ],
+    hardwareMin: '1 GB RAM / Python 3.9+ / 2 GB SSD',
+    hardwareRec: '4 GB RAM / 2 vCPU / 10 GB SSD',
+    difficulty: 'Fácil',
+    targetAudience: 'Desenvolvedores Python, Cientistas de Dados e Engenheiros de IA',
+    audiences: [
+      { title: 'Engenheiros Python / IA', description: 'Crie interfaces agênticas completas sem precisar escrever código React.' },
+      { title: 'Equipes de PoC & Produto Interno', description: 'Suporta OAuth, upload de arquivos, feedback de usuário e Data Layer Postgres.' }
+    ],
+    subcategories: ['Python UI', 'Web App', 'Steps Tracing', 'Apache-2.0'],
+    repoUrl: 'https://github.com/Chainlit/chainlit',
+    downloadUrl: 'https://github.com/Chainlit/chainlit/releases',
+    docsUrl: 'https://docs.chainlit.io/',
+    installCommand: 'pip install chainlit',
+    commands: [
+      { title: 'Instalar Chainlit', description: 'Instala biblioteca Python oficial', command: 'pip install chainlit' },
+      { title: 'Rodar App', description: 'Inicia Web UI interativa em localhost:8000', command: 'chainlit run app.py -w' }
+    ],
+    supportedStacks: [
+      { name: 'Python + FastAPI + React UI Empacotada', description: 'Gera Web UI moderna com WebSockets e streaming nativo.' },
+      { name: 'LangGraph, CrewAI, LlamaIndex, AutoGen, PydanticAI', description: 'Callbacks oficiais para exibir passos de raciocínio.' }
+    ],
+    installationSteps: [
+      { title: 'Instalar & Executar', description: 'Instale via pip, defina `@cl.on_message` em `app.py` e execute `chainlit run app.py -w`.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows / Docker', command: 'pip install chainlit' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Streaming WebSocket nativo', vramUsage: 'Nulo', latency: 'Baixa', efficiency: 'Altíssima produtividade', scores: { 'Produtividade Python': 10, 'Steps UI': 9, 'Enterprise': 8 } },
+    applicabilityMetrics: { enterpriseReady: 88, researchFocus: 88, personalUse: 92, edgeComputing: 85 },
+    implementationGuide: 'Use `cl.Step` para agrupar chamadas de ferramentas e MCP dentro da conversa sem poluir a resposta final.'
+  },
+  {
+    id: 'ael-engine',
+    position: 84,
+    name: 'AEL (Agentic Engineering Language)',
+    focus: 'Linguagem e motor open-source para representar arquitetura, contratos e intenções de código de forma legível por máquina para coding agents validarem mudanças',
+    advantages: [
+      { tag: 'Arquitetura Verificável por Máquina', explanation: 'Substitui docs Markdown desatualizadas por especificações formais que agentes de código checam em tempo de execução.' },
+      { tag: 'Menos Alucinações em Codebases Grandes', explanation: 'Garante invariantes arquiteturais antes de agentes aplicarem diffs em múltiplos arquivos.' }
+    ],
+    examples: 'Governança arquitetural para Claude Code/Codex/OpenCode em monorepos complexos',
+    detailedExamples: [
+      { title: 'Contrato Arquitetural para Coding Agents', description: 'Mantenha especificações AEL no repositório para orientar e validar edições automatizadas feitas por agentes.' }
+    ],
+    hardwareMin: '1 GB RAM / 1 vCPU / 500 MB SSD',
+    hardwareRec: '4 GB RAM / 2 vCPU / 2 GB SSD',
+    difficulty: 'Médio',
+    targetAudience: 'Arquitetos de Software e Times Usando Coding Agents em Escala',
+    audiences: [
+      { title: 'Equipes com Monorepos Complexos', description: 'Evita que coding agents quebrem fronteiras de módulos ou contratos de API.' }
+    ],
+    subcategories: ['Agent Engine', 'Spec Language', 'Coding Agents', 'Verificação'],
+    repoUrl: 'https://github.com/0xff-ai/ael',
+    downloadUrl: 'https://github.com/0xff-ai/ael/releases',
+    docsUrl: 'https://ael.sh/',
+    installCommand: 'git clone https://github.com/0xff-ai/ael.git',
+    commands: [
+      { title: 'Clonar AEL', description: 'Obtém especificações e tooling do AEL', command: 'git clone https://github.com/0xff-ai/ael.git' }
+    ],
+    supportedStacks: [
+      { name: 'Spec-Driven Agentic Engineering', description: 'Especificações formais lidas por Claude Code, Codex CLI e OpenCode.' }
+    ],
+    installationSteps: [
+      { title: 'Integrar ao Repositório', description: 'Adicione os arquivos AEL conforme `ael.sh` para validar invariantes arquiteturais.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows', command: 'git clone https://github.com/0xff-ai/ael.git' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    metrics: { tokensPerSec: 'N/A (Motor de especificação)', vramUsage: 'Nulo', latency: 'Instantânea em CI', efficiency: 'Reduz retrabalho agêntico', scores: { 'Governança': 9, 'Inovação': 9, 'CI/CD': 8 } },
+    applicabilityMetrics: { enterpriseReady: 78, researchFocus: 90, personalUse: 75, edgeComputing: 90 },
+    implementationGuide: 'Execute a validação AEL no hook de pre-commit ou pipeline CI sempre que coding agents propuserem novos PRs.'
+  },
+  // =========================================================================
+  // STACKS JARVIS, VOZ EM TEMPO REAL & ASSISTENTES PESSOAIS AMBIENTAIS
+  // =========================================================================
+  {
+    id: 'hermes-agent',
+    position: 85,
+    name: 'Hermes Agent (Nous Research)',
+    focus: 'Agente pessoal autoevolutivo líder em estrelas (~275k+ stars) da Nous Research com memória modular persistente, execução de skills, MCP e gateways multi-canal estilo JARVIS',
+    advantages: [
+      { tag: 'Memória Modular & Auto-Aprimoramento', explanation: 'Consolida habilidades aprendidas e memória de longo prazo entre sessões sem recomeçar do zero.' },
+      { tag: 'Gateways Omnichannel Seguros', explanation: 'Conecta terminal local, Telegram, Discord, webhooks e interfaces desktop ao mesmo cérebro.' },
+      { tag: 'Suporte Total a Modelos Locais & Hermes', explanation: 'Funciona com Ollama, llama.cpp, vLLM, Nous Hermes e provedores OpenAI-compatíveis.' }
+    ],
+    examples: 'Assistente pessoal JARVIS 24/7 no homelab, automação pessoal multi-canal com memória contínua',
+    detailedExamples: [
+      { title: 'Assistente Pessoal Soberano com Skills Persistentes', description: 'Rode o Hermes Agent em seu servidor ou workstation para executar tarefas recorrentes, ler arquivos e responder via CLI ou mensageria.' },
+      { title: 'Integração com Modelos Locais + MCP', description: 'Conecte seu servidor vLLM/Ollama local e plugue servidores MCP de calendário, notas e automação residencial.' }
+    ],
+    hardwareMin: '4 GB RAM / 2 vCPU / 10 GB SSD',
+    hardwareRec: '16 GB RAM / 4+ vCPU / 40 GB NVMe (+ GPU p/ modelo local)',
+    difficulty: 'Médio',
+    targetAudience: 'Entusiastas de JARVIS Pessoal, Engenheiros de IA e Usuários Self-Hosted',
+    audiences: [
+      { title: 'Construtores de Assistente Pessoal (JARVIS)', description: 'Um dos repositórios mais populares do ecossistema para operar um agente pessoal contínuo.' },
+      { title: 'Times de Pesquisa & Automação', description: 'Arquitetura extensível de skills, sandboxes e memória reutilizável.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Nous Research', 'Memória Modular', '275k+ Stars'],
+    repoUrl: 'https://github.com/NousResearch/hermes-agent',
+    downloadUrl: 'https://github.com/NousResearch/hermes-agent/releases',
+    docsUrl: 'https://hermes-agent.nousresearch.com/docs/',
+    installCommand: 'git clone https://github.com/NousResearch/hermes-agent.git && cd hermes-agent',
+    commands: [
+      { title: 'Clonar Hermes Agent', description: 'Baixa o repositório oficial da Nous Research', command: 'git clone https://github.com/NousResearch/hermes-agent.git && cd hermes-agent' }
+    ],
+    supportedStacks: [
+      { name: 'Python + Modular Skills Engine', description: 'Execução segura de ferramentas, código e skills versionadas.' },
+      { name: 'MCP + Gateways (CLI, Telegram, Discord)', description: 'Acesso unificado em múltiplos dispositivos e canais.' },
+      { name: 'Ollama / llama.cpp / vLLM / OpenRouter', description: 'Backend agnóstico compatível com modelos locais ou remotos.' }
+    ],
+    installationSteps: [
+      { title: 'Clonar Repositório Oficial', description: 'Clone `NousResearch/hermes-agent` e siga a documentação oficial em `hermes-agent.nousresearch.com/docs/`.', command: 'git clone https://github.com/NousResearch/hermes-agent.git' },
+      { title: 'Configurar Provedor & Gateways', description: 'Defina seu modelo padrão (ex: local Ollama/vLLM) e habilite canais e servidores MCP desejados.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / WSL2 / Docker', command: 'git clone https://github.com/NousResearch/hermes-agent.git' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    deployDescription: 'Rode em servidor dedicado Linux/Docker para operar como daemon 24/7 com memória persistente.',
+    deployDetails: {
+      cli: { description: 'Execução direta via terminal após configurar variáveis do provedor e skills.', script: 'git clone https://github.com/NousResearch/hermes-agent.git && cd hermes-agent' }
+    },
+    metrics: { tokensPerSec: 'Conforme motor local/API', vramUsage: 'Nulo no orquestrador', latency: 'Baixa', efficiency: 'Altíssima retenção de skills', scores: { 'Comunidade/Stars': 10, 'Memória/Skills': 10, 'Versatilidade': 10 } },
+    applicabilityMetrics: { enterpriseReady: 82, researchFocus: 95, personalUse: 100, edgeComputing: 75 },
+    implementationGuide: 'Consulte `hermes-agent.nousresearch.com/docs/` para configurar isolamento de ferramentas e memória persistente em disco.'
+  },
+  {
+    id: 'project-airi',
+    position: 86,
+    name: 'Project AIRI',
+    focus: 'Companheiro e assistente pessoal AI self-hosted (~52k+ stars) com voz em tempo real, avatar Live2D/VRM, visão e integração nativa com desktop, navegador e jogos',
+    advantages: [
+      { tag: 'Avatar 3D VRM / Live2D + Voz Real-Time', explanation: 'Interface responsiva com síntese vocal, STT local e animações expressivas em desktop ou navegador.' },
+      { tag: 'WebGPU / Desktop / Multi-Canal', explanation: 'Funciona no navegador (WebGPU/Wasm), Electron desktop e integra Discord, Telegram, Minecraft e Factorio.' },
+      { tag: '100% Self-Hosted & Open-Source', explanation: 'Sem assinatura fechada: conecte Ollama, llama.cpp, Whisper e TTS locais.' }
+    ],
+    examples: 'Companheiro desktop estilo JARVIS/AI-chan com voz natural, copiloto de tela e presença em Discord',
+    detailedExamples: [
+      { title: 'Assistente Desktop com Avatar VRM & Voz Local', description: 'Inicie o app desktop do Project AIRI conectado ao Ollama + Whisper + Kokoro/Piper para conversar em tempo real.' },
+      { title: 'Presença Multi-Canal (Discord + Jogos)', description: 'Conecte o mesmo cérebro de memória ao Discord e a módulos de automação.' }
+    ],
+    hardwareMin: '8 GB RAM / 4 vCPU / 10 GB SSD',
+    hardwareRec: '16 GB RAM / GPU 8GB+ VRAM / 25 GB NVMe',
+    difficulty: 'Fácil',
+    targetAudience: 'Entusiastas de Assistentes Multimodais, Criadores, Gamers e Self-Hosters',
+    audiences: [
+      { title: 'Usuários de Assistentes Pessoais com Voz & Face', description: 'Une presença visual Live2D/VRM, audição e fala em baixa latência.' },
+      { title: 'Desenvolvedores TypeScript / WebGPU', description: 'Stack moderna pronta para estender com novos módulos.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Voz Real-Time', 'VRM/Live2D', '52k+ Stars'],
+    repoUrl: 'https://github.com/moeru-ai/airi',
+    downloadUrl: 'https://github.com/moeru-ai/airi/releases',
+    docsUrl: 'https://airi.moeru.ai/docs/',
+    installCommand: 'git clone https://github.com/moeru-ai/airi.git && cd airi && pnpm install',
+    commands: [
+      { title: 'Clonar & Instalar Dependências', description: 'Prepara o workspace TypeScript/Electron do AIRI', command: 'git clone https://github.com/moeru-ai/airi.git && cd airi && pnpm install' },
+      { title: 'Rodar Modo Web', description: 'Inicia interface web local via Vite', command: 'pnpm dev' }
+    ],
+    supportedStacks: [
+      { name: 'TypeScript + Vue + Electron / Tauri + WebGPU', description: 'Renderização 3D VRM e Live2D fluida no navegador ou desktop.' },
+      { name: 'Whisper STT + Kokoro/Piper/ElevenLabs TTS', description: 'Pipeline de voz bidirecional com VAD em tempo real.' },
+      { name: 'Ollama / OpenAI-compat / Discord / Telegram', description: 'Provedores de LLM locais e conectores de mensageria.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar Release Desktop ou Clonar', description: 'Baixe o instalador em GitHub Releases ou rode localmente com `pnpm install && pnpm dev`.', command: 'pnpm install && pnpm dev' },
+      { title: 'Conectar LLM & Áudio Locais', description: 'Configure seu endpoint Ollama/llama.cpp e motores STT/TTS nas configurações da interface.' }
+    ],
+    supportedDistros: [{ name: 'Windows / macOS / Linux / Web (WebGPU)', command: 'pnpm dev' }],
+    deployMethods: { dragNDrop: true, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Streaming áudio + texto', vramUsage: 'Compartilhada com WebGPU/LLM', latency: 'Baixa (VAD local)', efficiency: 'Excelente UX multimodal', scores: { 'Voz & Avatar': 10, 'Self-Hosted': 10, 'Comunidade': 10 } },
+    applicabilityMetrics: { enterpriseReady: 55, researchFocus: 85, personalUse: 100, edgeComputing: 70 },
+    implementationGuide: 'Para operação 100% offline, aponte o provedor de chat para Ollama local e use WebGPU/Whisper local para transcrição.'
+  },
+  {
+    id: 'eigent-ai',
+    position: 87,
+    name: 'Eigent (AI Coworker Desktop)',
+    focus: 'Aplicativo desktop open-source de "AI Coworker" multi-agente (~16k+ stars) construído sobre CAMEL para coordenar pesquisa, código, browser e arquivos em paralelo',
+    advantages: [
+      { tag: 'Força de Trabalho Multi-Agente Desktop', explanation: 'Decompõe tarefas complexas entre agentes especialistas (Developer, Search, Document, Multimodal) em paralelo.' },
+      { tag: '100% Local & MCP Ready', explanation: 'Suporta Ollama, vLLM e APIs externas mantendo execução e arquivos no seu computador.' },
+      { tag: 'Human-in-the-Loop Visual', explanation: 'Acompanhe cada etapa, aprovações e entregáveis em um painel desktop limpo.' }
+    ],
+    examples: 'Coworker autônomo no desktop para gerar relatórios, automatizar planilhas, pesquisar e programar',
+    detailedExamples: [
+      { title: 'Equipe Autônoma de Desktop em Paralelo', description: 'Dê um objetivo complexo no Eigent e veja o Developer Agent e Search Agent colaborarem localmente com entrega em arquivos reais.' }
+    ],
+    hardwareMin: '8 GB RAM / 4 vCPU / 15 GB SSD',
+    hardwareRec: '16 GB RAM / 8 vCPU / 30 GB NVMe',
+    difficulty: 'Fácil',
+    targetAudience: 'Profissionais de Produto, Pesquisadores, Devs e Usuários Desktop',
+    audiences: [
+      { title: 'Usuários Buscando Coworker Desktop Open-Source', description: 'Alternativa open-source a assistentes de desktop fechados sem lock-in.' },
+      { title: 'Times usando CAMEL-AI & MCP', description: 'Interface gráfica polida sobre orquestração multi-agente madura.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Desktop Coworker', 'CAMEL-AI', '16k+ Stars'],
+    repoUrl: 'https://github.com/eigent-ai/eigent',
+    downloadUrl: 'https://github.com/eigent-ai/eigent/releases',
+    docsUrl: 'https://docs.eigent.ai/',
+    installCommand: 'git clone https://github.com/eigent-ai/eigent.git',
+    commands: [
+      { title: 'Clonar Eigent', description: 'Obtém o código-fonte do aplicativo desktop', command: 'git clone https://github.com/eigent-ai/eigent.git && cd eigent' }
+    ],
+    supportedStacks: [
+      { name: 'Electron + React + TypeScript', description: 'Workspace desktop moderno com painel multi-agente.' },
+      { name: 'CAMEL-AI Workforce + MCP', description: 'Agentes paralelos especializados com suporte a ferramentas MCP.' },
+      { name: 'Ollama / vLLM / OpenAI / Anthropic', description: 'Compatível com modelos locais e comerciais.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar Instalador Oficial', description: 'Baixe o instalador macOS/Windows/Linux na aba Releases do GitHub ou configure localmente via `docs.eigent.ai`.' }
+    ],
+    supportedDistros: [{ name: 'macOS / Windows / Linux Desktop', command: 'git clone https://github.com/eigent-ai/eigent.git' }],
+    deployMethods: { dragNDrop: true, autoDeploy: false, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Execução paralela multi-agente', vramUsage: 'Nulo no app', latency: 'Moderada (multi-etapa)', efficiency: 'Alta paralelização', scores: { 'Desktop UX': 10, 'Multi-Agente': 9, 'Local-First': 9 } },
+    applicabilityMetrics: { enterpriseReady: 82, researchFocus: 88, personalUse: 96, edgeComputing: 65 },
+    implementationGuide: 'Configure seus servidores MCP locais (filesystem, browser, git) e conecte um modelo com bom tool-calling para melhores resultados.'
+  },
+  {
+    id: 'leon-ai',
+    position: 88,
+    name: 'Leon AI',
+    focus: 'Assistente pessoal open-source clássico (~16k+ stars) em Node.js e Python focado em privacidade, execução offline, voz bidirecional, skills modulares e MCP',
+    advantages: [
+      { tag: 'Privacidade Offline & Voz', explanation: 'Suporta reconhecimento de fala e síntese de voz localmente no servidor ou desktop.' },
+      { tag: 'Arquitetura Modular de Skills', explanation: 'Crie facilmente novas habilidades em Python/Node ou integre workflows e servidores MCP.' },
+      { tag: 'Web UI + CLI + API', explanation: 'Interface web elegante incluída para conversar por texto ou áudio com histórico.' }
+    ],
+    examples: 'Assistente doméstico/homelab estilo JARVIS, controle de scripts do servidor por voz e automação pessoal',
+    detailedExamples: [
+      { title: 'Servidor Pessoal de Voz & Skills no Homelab', description: 'Instale o Leon CLI no seu servidor Linux e converse pelo navegador ou microfone mantendo 100% dos dados privados.' }
+    ],
+    hardwareMin: '4 GB RAM / 2 vCPU / 10 GB SSD',
+    hardwareRec: '8 GB RAM / 4 vCPU / 20 GB SSD',
+    difficulty: 'Fácil',
+    targetAudience: 'Entusiastas de Homelab, Devs Node.js/Python e Fãs de Assistentes Pessoais',
+    audiences: [
+      { title: 'Donos de Homelab & Servidores Pessoais', description: 'Roda contínuo no servidor doméstico atendendo por Web UI ou API.' },
+      { title: 'Criadores de Skills Personalizadas', description: 'SDK simples para ensinar novas ações em Python ou JavaScript.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Personal Assistant', 'Voz Offline', '16k+ Stars'],
+    repoUrl: 'https://github.com/leon-ai/leon',
+    downloadUrl: 'https://github.com/leon-ai/leon/releases',
+    docsUrl: 'https://docs.getleon.ai/',
+    installCommand: 'npm install --global @leon-ai/cli && leon create birth',
+    commands: [
+      { title: 'Instalar & Criar Instância', description: 'Instala a CLI oficial do Leon e cria seu assistente', command: 'npm install --global @leon-ai/cli && leon create birth' },
+      { title: 'Iniciar Leon', description: 'Inicia servidor TCP/HTTP e interface web', command: 'leon start' }
+    ],
+    supportedStacks: [
+      { name: 'Node.js + Fastify + Python Bridge', description: 'Núcleo em Node com execução poliglota de skills Python.' },
+      { name: 'STT / TTS Local + LLM / MCP', description: 'Pipeline modular de voz, NLU e chamada de ferramentas.' }
+    ],
+    installationSteps: [
+      { title: 'Instalar CLI & Criar Instância', description: 'Instale `@leon-ai/cli` globalmente e rode `leon create birth`.', command: 'npm install --global @leon-ai/cli && leon create birth' },
+      { title: 'Iniciar & Abrir Web UI', description: 'Execute `leon start` e acesse `http://localhost:1337`.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows / Docker', command: 'leon start' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Baixíssimo overhead NLU/LLM', vramUsage: 'Leve', latency: 'Baixa', efficiency: 'Muito estável em 24/7', scores: { 'Privacidade': 10, 'Skills': 9, 'Maturidade': 9 } },
+    applicabilityMetrics: { enterpriseReady: 70, researchFocus: 75, personalUse: 98, edgeComputing: 85 },
+    implementationGuide: 'Consulte `docs.getleon.ai` para habilitar módulos de voz offline e escrever skills próprias em minutos.'
+  },
+  {
+    id: 'open-llm-vtuber',
+    position: 89,
+    name: 'Open-LLM-VTuber',
+    focus: 'Companheiro de IA por voz em tempo real 100% offline com percepção visual de tela/câmera, Live2D interativo e suporte completo a Ollama/llama.cpp',
+    advantages: [
+      { tag: 'Conversa Contínua por Voz + Interrupção', explanation: 'VAD automático permite conversar naturalmente por voz sem apertar botões, funcionando totalmente offline.' },
+      { tag: 'Visão de Tela & Webcam em Tempo Real', explanation: 'Pode observar sua tela ou câmera e reagir contextualmente junto com modelos VLM.' },
+      { tag: 'Live2D + Múltiplos Motores STT/TTS', explanation: 'Integra Whisper/Sherpa-ONNX, Kokoro/EdgeTTS/GPT-SoVITS e Ollama/vLLM.' }
+    ],
+    examples: 'Assistente desktop falante 100% offline com visão de tela, companheiro interativo para streaming/estudo',
+    detailedExamples: [
+      { title: 'Assistente Offline Multimodal (Voz + Visão + Live2D)', description: 'Suba o servidor Python conectado ao Ollama + Sherpa-ONNX + Kokoro TTS e converse por voz enquanto o avatar reage em tempo real.' }
+    ],
+    hardwareMin: '8 GB RAM / 4 vCPU / 15 GB SSD',
+    hardwareRec: '16 GB RAM / GPU 8–12GB VRAM / 30 GB NVMe',
+    difficulty: 'Fácil',
+    targetAudience: 'Entusiastas de IA Offline, Streamers e Usuários de Assistentes Multimodais',
+    audiences: [
+      { title: 'Quem Quer IA Falante 100% Offline', description: 'Roda STT, LLM e TTS localmente sem depender da nuvem.' },
+      { title: 'Criadores de Conteúdo & Power Users', description: 'Suporte a captura de tela, câmera e avatares Live2D customizáveis.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Voz Offline', 'Visão & Live2D', 'Desktop/Web'],
+    repoUrl: 'https://github.com/Open-LLM-VTuber/Open-LLM-VTuber',
+    downloadUrl: 'https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/releases',
+    docsUrl: 'https://open-llm-vtuber.github.io/',
+    installCommand: 'git clone https://github.com/Open-LLM-VTuber/Open-LLM-VTuber.git --recursive',
+    commands: [
+      { title: 'Clonar com Submódulos', description: 'Baixa projeto e frontend Live2D', command: 'git clone https://github.com/Open-LLM-VTuber/Open-LLM-VTuber.git --recursive' },
+      { title: 'Iniciar com uv', description: 'Executa servidor local com gerenciamento uv', command: 'uv run run_server.py' }
+    ],
+    supportedStacks: [
+      { name: 'Python + WebSockets + Live2D Web/Electron', description: 'Comunicação full-duplex de áudio e eventos visuais.' },
+      { name: 'Faster-Whisper / Sherpa-ONNX + Kokoro / GPT-SoVITS', description: 'Motores de voz offline de baixíssima latência.' },
+      { name: 'Ollama / llama.cpp / vLLM / LM Studio', description: 'Compatível com modelos texto e visão (VLM).' }
+    ],
+    installationSteps: [
+      { title: 'Clonar & Configurar `conf.yaml`', description: 'Clone com `--recursive`, configure LLM/STT/TTS em `conf.yaml` e execute `uv run run_server.py`.', command: 'uv run run_server.py' }
+    ],
+    supportedDistros: [{ name: 'Windows / macOS / Linux / Docker', command: 'uv run run_server.py' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Baixa latência áudio-a-áudio', vramUsage: '4–10 GB (com STT/TTS/LLM local)', latency: '< 800ms ponta-a-ponta', efficiency: 'Fluidez em tempo real', scores: { 'Voz Offline': 10, 'Multimodal': 9, 'Offline-First': 10 } },
+    applicabilityMetrics: { enterpriseReady: 55, researchFocus: 85, personalUse: 100, edgeComputing: 70 },
+    implementationGuide: 'Use `uv` para instalar dependências em segundos e habilite `sherpa_onnx` + `kokoro` se quiser voz instantânea em CPU.'
+  },
+  {
+    id: 'pipecat-ai',
+    position: 90,
+    name: 'Pipecat',
+    focus: 'Framework Python open-source líder para construir agentes JARVIS de voz e vídeo em tempo real com pipelines de áudio/VLM, VAD, interrupção e +200 integrações',
+    advantages: [
+      { tag: 'Pipelines Streaming Ultrabaixa Latência', explanation: 'Processa áudio em frames contínuos conectando VAD (Silero), STT, LLM/VLM e TTS sem travamentos.' },
+      { tag: 'Detecção de Turno & Interrupção Natural', explanation: 'Permite interromper o assistente no meio da fala como em conversas humanas reais.' },
+      { tag: 'Agnóstico a Transporte & Motores', explanation: 'Suporta WebRTC (Daily/SmallWebRTC), WebSockets, telefonia SIP/Twilio e modelos locais (Ollama, Whisper, Kokoro).' }
+    ],
+    examples: 'Motor de voz em tempo real para assistentes JARVIS, atendentes telefônicos IA e tutores multimodais',
+    detailedExamples: [
+      { title: 'Agente de Voz Local com WebRTC + Ollama', description: 'Monte um pipeline `SmallWebRTCTransport -> WhisperSTT -> OllamaLLM -> KokoroTTS` em menos de 100 linhas de Python.' },
+      { title: 'Assistente Multimodal com Visão de Câmera', description: 'Envie frames de vídeo junto com áudio para VLMs responderem sobre objetos ou telas.' }
+    ],
+    hardwareMin: '4 GB RAM / 2 vCPU / 5 GB SSD',
+    hardwareRec: '8–16 GB RAM / 4+ vCPU / GPU opcional p/ STT/TTS local',
+    difficulty: 'Médio',
+    targetAudience: 'Engenheiros de IA, Desenvolvedores de Voz/WebRTC e Times de Produto',
+    audiences: [
+      { title: 'Desenvolvedores de Assistentes de Voz Reais', description: 'Arquitetura modular para construir seu próprio JARVIS sob medida.' },
+      { title: 'Times de Telefonia, Atendimento & Real-Time AI', description: 'Pronto para produção com observabilidade, interrupções e WebRTC.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Voice AI Framework', 'WebRTC', 'Python'],
+    repoUrl: 'https://github.com/pipecat-ai/pipecat',
+    downloadUrl: 'https://github.com/pipecat-ai/pipecat/releases',
+    docsUrl: 'https://docs.pipecat.ai/',
+    installCommand: 'pip install pipecat-ai',
+    commands: [
+      { title: 'Instalar Core', description: 'Instala Pipecat com extras conforme provedor', command: 'pip install "pipecat-ai[webrtc,silero,ollama]"' }
+    ],
+    supportedStacks: [
+      { name: 'Python Asyncio + WebRTC / WebSockets / SIP', description: 'Transporte bidirecional em tempo real de áudio e vídeo.' },
+      { name: 'Silero VAD + Smart Turn Detection', description: 'Corte natural de pausas e interrupções humanas.' },
+      { name: '200+ Conectores (Ollama, Whisper, Kokoro, Gemini Live, OpenAI Realtime)', description: 'Flexibilidade total entre local e nuvem.' }
+    ],
+    installationSteps: [
+      { title: 'Instalar Pacote com Extras', description: 'Escolha apenas os plugins de transporte, STT, LLM e TTS que deseja usar.', command: 'pip install "pipecat-ai[silero,webrtc]"' },
+      { title: 'Rodar Exemplo Local', description: 'Execute um dos bots de exemplo do repositório e conecte pelo browser WebRTC.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows / Docker', command: 'pip install pipecat-ai' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Streaming Frame-by-Frame', vramUsage: 'Nulo no framework', latency: '300–600ms voz-a-voz', efficiency: 'Líder em Voice Pipelines', scores: { 'Latência Voz': 10, 'Modularidade': 10, 'Produção': 9 } },
+    applicabilityMetrics: { enterpriseReady: 95, researchFocus: 92, personalUse: 90, edgeComputing: 75 },
+    implementationGuide: 'Comece pelo transporte `SmallWebRTCTransport` em desenvolvimento local para testar latência direto no navegador sem conta externa.'
+  },
+  {
+    id: 'livekit-agents',
+    position: 91,
+    name: 'LiveKit Agents',
+    focus: 'Framework open-source da LiveKit para construir assistentes de voz e vídeo WebRTC escaláveis estilo JARVIS com worker distribuído, turn detection e MCP',
+    advantages: [
+      { tag: 'WebRTC Industrial + Self-Hosted', explanation: 'Roda sobre o servidor LiveKit SFU open-source garantindo áudio cristalino mesmo em redes instáveis.' },
+      { tag: 'Semantic Turn Detection & Noise Cancellation', explanation: 'Modelos open-weights integrados para distinguir pausas de fim de frase e limpar ruído de fundo.' },
+      { tag: 'Function Calling + MCP + Telefonia SIP', explanation: 'Conecta ferramentas Python/Node.js e ligações telefônicas nativamente.' }
+    ],
+    examples: 'Assistentes de voz/vídeo corporativos, copilotos por WebRTC em apps web/mobile, centrais inteligentes SIP',
+    detailedExamples: [
+      { title: 'Worker de Voz Self-Hosted com LiveKit Server', description: 'Suba `livekit-server --dev` localmente e execute um worker Python `AgentSession` com Whisper, Ollama e Piper/Kokoro.' }
+    ],
+    hardwareMin: '4 GB RAM / 2 vCPU / 5 GB SSD',
+    hardwareRec: '8–16 GB RAM / 4+ vCPU / 20 GB NVMe',
+    difficulty: 'Médio',
+    targetAudience: 'Engenheiros Full-Stack, Times de Voz/Vídeo Real-Time e Arquitetos',
+    audiences: [
+      { title: 'Produtos Web & Mobile em Tempo Real', description: 'SDKs prontos para React, iOS, Android e Flutter conectados ao agente.' },
+      { title: 'Infra Self-Hosted Escalável', description: 'Workers stateless que escalam horizontalmente junto ao LiveKit SFU.' }
+    ],
+    subcategories: ['JARVIS Stack', 'WebRTC', 'Voice & Video', 'Enterprise'],
+    repoUrl: 'https://github.com/livekit/agents',
+    downloadUrl: 'https://github.com/livekit/agents/releases',
+    docsUrl: 'https://docs.livekit.io/agents/',
+    installCommand: 'pip install livekit-agents',
+    commands: [
+      { title: 'Instalar SDK Python', description: 'Instala LiveKit Agents e plugins', command: 'pip install "livekit-agents[silero,turn-detector]"' },
+      { title: 'Rodar em Modo Console', description: 'Testa conversa por voz direto no terminal', command: 'python agent.py console' }
+    ],
+    supportedStacks: [
+      { name: 'LiveKit WebRTC SFU + Python/Node Workers', description: 'Mídia resiliente em tempo real para web, mobile e telefonia SIP.' },
+      { name: 'Plugins Ollama, OpenAI, Gemini Live, Deepgram, Cartesia, Kokoro', description: 'Troca rápida entre modelos locais e nuvem.' }
+    ],
+    installationSteps: [
+      { title: 'Instalar SDK & Testar no Console', description: 'Instale `livekit-agents` e use `python agent.py console` para falar direto pelo microfone antes de subir o servidor LiveKit.' }
+    ],
+    supportedDistros: [{ name: 'Linux / macOS / Windows / Docker / K8s', command: 'pip install livekit-agents' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Streaming WebRTC full-duplex', vramUsage: 'Nulo no worker base', latency: '< 450ms voz-a-voz', efficiency: 'Escalabilidade horizontal', scores: { 'WebRTC': 10, 'Produção': 10, 'Turn Detection': 10 } },
+    applicabilityMetrics: { enterpriseReady: 98, researchFocus: 88, personalUse: 86, edgeComputing: 70 },
+    implementationGuide: 'Use o modo `console` integrado para prototipar rápido no terminal e depois aponte para um `livekit-server` self-hosted.'
+  },
+  {
+    id: 'open-interpreter-01',
+    position: 92,
+    name: '01 (Open Interpreter 01 OS)',
+    focus: 'Interface e sistema operacional de voz open-source (~10k+ stars) inspirado no computador de Star Trek e JARVIS para operar desktop, apps e hardware ESP32 por linguagem natural',
+    advantages: [
+      { tag: 'Software + Hardware Portátil (ESP32)', explanation: 'Roda como servidor de voz para PC/Mac/Linux e oferece firmware para dispositivos físicos estilo walkie-talkie/pendant.' },
+      { tag: 'Execução Direta no Sistema via Open Interpreter', explanation: 'Transforma comandos falados em scripts Python/Bash, automações GUI e manipulação de arquivos.' },
+      { tag: 'Modo 100% Local Disponível', explanation: 'Compatível com `01 --local` usando modelos locais + Whisper + Piper TTS.' }
+    ],
+    examples: 'Controle do computador inteiro por voz, dispositivo físico DIY de bolso conectado ao servidor doméstico',
+    detailedExamples: [
+      { title: 'Servidor de Voz Local (`01 --local`)', description: 'Execute o 01 localmente para ditar tarefas complexas ("organize meus downloads e gere um PDF resumo") com resposta falada.' }
+    ],
+    hardwareMin: '8 GB RAM / 4 vCPU / 15 GB SSD',
+    hardwareRec: '16 GB RAM / GPU 8GB+ VRAM / 30 GB NVMe',
+    difficulty: 'Médio',
+    targetAudience: 'Makers, Hardware Hackers e Entusiastas de Computação por Voz',
+    audiences: [
+      { title: 'Makers & DIY Hardware (ESP32)', description: 'Permite construir seu próprio comunicador físico conectado ao servidor Open Interpreter.' },
+      { title: 'Power Users de Automação por Voz', description: 'Vai além de perguntas: executa código e scripts reais no SO.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Voice OS', 'ESP32 Hardware', '10k+ Stars'],
+    repoUrl: 'https://github.com/openinterpreter/01',
+    downloadUrl: 'https://github.com/openinterpreter/01/releases',
+    docsUrl: 'https://01.openinterpreter.com/',
+    installCommand: 'pip install 01os',
+    commands: [
+      { title: 'Iniciar Servidor 01', description: 'Inicia interface de voz do 01 OS', command: '01' },
+      { title: 'Modo Offline Local', description: 'Executa pipeline local sem APIs externas', command: '01 --local' }
+    ],
+    supportedStacks: [
+      { name: 'Open Interpreter Core + WebSocket Audio Server', description: 'Execução de código local acionada por stream de áudio.' },
+      { name: 'Whisper + Piper TTS + Firmware ESP32/M5Stack', description: 'Stack completa de hardware e software aberto.' }
+    ],
+    installationSteps: [
+      { title: 'Instalar Pacote & Dependências Áudio', description: 'Instale `01os`, garanta ffmpeg/portaudio no sistema e rode `01 --local`.' }
+    ],
+    supportedDistros: [{ name: 'macOS / Linux / Windows / ESP32', command: 'pip install 01os' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    metrics: { tokensPerSec: 'Streaming áudio + código', vramUsage: 'Conforme LLM/Whisper local', latency: 'Baixa', efficiency: 'Automação real de SO', scores: { 'Hardware/IoT': 10, 'Automação SO': 9, 'Conceito JARVIS': 10 } },
+    applicabilityMetrics: { enterpriseReady: 55, researchFocus: 90, personalUse: 96, edgeComputing: 85 },
+    implementationGuide: 'Teste primeiro no computador rodando `01` em ambiente isolado antes de parear dispositivos físicos ESP32 na rede local.'
+  },
+  {
+    id: 'open-voice-os',
+    position: 93,
+    name: 'OpenVoiceOS (OVOS)',
+    focus: 'Plataforma e sistema operacional de voz open-source orientado à privacidade (sucessor comunitário do Mycroft) para criar assistentes domésticos tipo JARVIS em Linux e Raspberry Pi',
+    advantages: [
+      { tag: 'Substituto Soberano de Alexa / Google Home', explanation: 'Roda em Raspberry Pi, desktops Linux e smart displays sem gravar nem enviar áudio para Big Techs.' },
+      { tag: 'Arquitetura Messagebus + HiveMind', explanation: 'Permite múltiplos satélites de microfone pela casa conectados a um servidor central com GPU.' },
+      { tag: 'Integração Home Assistant & LLMs Locais', explanation: 'Plugins de persona conectam OVOS ao Ollama/llama.cpp para respostas inteligentes fora das skills fixas.' }
+    ],
+    examples: 'Assistente de voz residencial em Raspberry Pi, terminais de voz distribuídos pela casa integrados ao Home Assistant',
+    detailedExamples: [
+      { title: 'Rede Residencial de Satélites de Voz + LLM', description: 'Instale o OVOS em um mini PC ou Raspberry Pi com `ovos-installer` e conecte ao Ollama + Home Assistant.' }
+    ],
+    hardwareMin: '2 GB RAM / Raspberry Pi 4 ou 2 vCPU / 16 GB SD/SSD',
+    hardwareRec: '4–8 GB RAM / 4 vCPU / 32 GB SSD',
+    difficulty: 'Médio',
+    targetAudience: 'Entusiastas de Automação Residencial, Privacidade e Raspberry Pi',
+    audiences: [
+      { title: 'Usuários de Casa Inteligente Privada', description: 'Controle luzes, mídia, alarmes e LLMs sem microfones proprietários.' },
+      { title: 'Desenvolvedores Python / Linux Embedded', description: 'Sistema de skills e plugins altamente modular sobre barramento de eventos.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Voice OS', 'Raspberry Pi', 'Privacy'],
+    repoUrl: 'https://github.com/OpenVoiceOS/OpenVoiceOS',
+    downloadUrl: 'https://github.com/OpenVoiceOS/ovos-installer/releases',
+    docsUrl: 'https://openvoiceos.github.io/ovos-technical-manual/',
+    installCommand: 'sh -c "$(curl -s https://raw.githubusercontent.com/OpenVoiceOS/ovos-installer/main/installer.sh)"',
+    commands: [
+      { title: 'Instalador Oficial OVOS', description: 'Guia interativo para Raspberry Pi, Debian, Ubuntu e containers', command: 'sh -c "$(curl -s https://raw.githubusercontent.com/OpenVoiceOS/ovos-installer/main/installer.sh)"' }
+    ],
+    supportedStacks: [
+      { name: 'OVOS Messagebus + HiveMind', description: 'Arquitetura distribuída servidor + satélites leves.' },
+      { name: 'OpenWakeWord / Precise + Piper TTS + Whisper + Ollama Persona', description: 'Wake-word customizável ("Hey Jarvis") 100% local.' }
+    ],
+    installationSteps: [
+      { title: 'Executar `ovos-installer`', description: 'Escolha instalação nativa ou container Docker, selecione microfone/alto-falante e habilite o plugin LLM Persona.' }
+    ],
+    supportedDistros: [{ name: 'Debian / Ubuntu / Raspberry Pi OS / Docker', command: 'curl -s https://raw.githubusercontent.com/OpenVoiceOS/ovos-installer/main/installer.sh | sh' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    metrics: { tokensPerSec: 'Wake-word instantâneo local', vramUsage: 'Roda até sem GPU em CPU ARM', latency: 'Baixa com Piper TTS', efficiency: 'Líder em Edge/Raspberry Pi', scores: { 'Privacidade': 10, 'Smart Home': 10, 'Edge/ARM': 10 } },
+    applicabilityMetrics: { enterpriseReady: 70, researchFocus: 82, personalUse: 98, edgeComputing: 100 },
+    implementationGuide: 'Configure o `ovos-solver-openai-plugin` apontando para seu Ollama local para combinar comandos rápidos de casa inteligente com conversas abertas.'
+  },
+  {
+    id: 'ailis-agent',
+    position: 94,
+    name: 'AILIS (Tauri 3D VRM Desktop Agent)',
+    focus: 'Assistente desktop leve em Tauri + Rust com avatar 3D VRM interativo, chat por voz, memória de longo prazo e capacidades de agente computer-use local',
+    advantages: [
+      { tag: 'Binário Leve em Tauri + Avatar 3D VRM', explanation: 'Consome muito menos RAM que apps Electron mantendo avatar 3D expressivo na área de trabalho.' },
+      { tag: 'Leitura de Tela, Arquivos & Código', explanation: 'Opera ferramentas locais de arquivo, código e contexto de tela via Ollama ou APIs.' }
+    ],
+    examples: 'Companheiro desktop 3D estilo JARVIS/AI assistant com baixo consumo e integração local Ollama',
+    detailedExamples: [
+      { title: 'Companheiro 3D VRM em Desktop com Ollama', description: 'Instale o AILIS, carregue seu modelo VRM e conecte ao Ollama local para assistência com voz e ferramentas.' }
+    ],
+    hardwareMin: '8 GB RAM / 4 vCPU / 5 GB SSD',
+    hardwareRec: '16 GB RAM / GPU 8GB+ / 15 GB NVMe',
+    difficulty: 'Fácil',
+    targetAudience: 'Entusiastas de IA Desktop, Usuários Ollama e Criadores',
+    audiences: [
+      { title: 'Usuários de PC Doméstico', description: 'App leve em Tauri com interface 3D, voz e memória contínua.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Tauri 3D VRM', 'Desktop UI', 'Ollama'],
+    repoUrl: 'https://github.com/haowenGuo/AILIS',
+    downloadUrl: 'https://github.com/haowenGuo/AILIS/releases',
+    docsUrl: 'https://github.com/haowenGuo/AILIS#readme',
+    installCommand: 'git clone https://github.com/haowenGuo/AILIS.git && cd AILIS && npm install',
+    commands: [
+      { title: 'Clonar & Desenvolver', description: 'Prepara ambiente Tauri + frontend', command: 'git clone https://github.com/haowenGuo/AILIS.git && cd AILIS && npm install && npm run tauri dev' }
+    ],
+    supportedStacks: [
+      { name: 'Tauri (Rust) + TypeScript + Three.js VRM', description: 'Baixo consumo de memória com renderização 3D nativa.' },
+      { name: 'Ollama / OpenAI-compat + Voz STT/TTS + Tools', description: 'Agente local com memória persistente e ferramentas de sistema.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar Release ou Build Tauri', description: 'Baixe o instalador em Releases ou compile com Rust + Node.js.' }
+    ],
+    supportedDistros: [{ name: 'Windows / macOS / Linux (Tauri)', command: 'npm run tauri dev' }],
+    deployMethods: { dragNDrop: true, autoDeploy: false, ftp: false, upload: true, cli: true },
+    metrics: { tokensPerSec: 'Via Ollama local', vramUsage: 'Baixo (app Tauri)', latency: 'Baixa', efficiency: 'Muito mais leve que Electron', scores: { 'Eficiência Tauri': 10, '3D VRM': 9, 'Local-First': 9 } },
+    applicabilityMetrics: { enterpriseReady: 45, researchFocus: 75, personalUse: 96, edgeComputing: 85 },
+    implementationGuide: 'Ideal para quem busca um assistente visual leve no desktop sem abrir mão de memória e automação local.'
+  },
+  {
+    id: 'fullstack-agent',
+    position: 95,
+    name: 'Fullstack Agent (Jarvis Modular Kit)',
+    focus: 'Kit modular viral open-source para dar voz (wake-word/push-to-talk), memória em Markdown/Obsidian, visualizador holográfico e hand-tracking webcam a agentes locais',
+    advantages: [
+      { tag: 'Experiência JARVIS Completa em Camadas', explanation: 'Integra cérebro (Claude Code/LLM), memória em texto plano, voz bidirecional, rosto holográfico reativo e gestos (`barehands`).' },
+      { tag: 'Memory Vault Auditável em Markdown', explanation: 'Toda memória de longo prazo fica legível e editável como arquivos Markdown no seu disco.' }
+    ],
+    examples: 'Transformar CLI/coding agent em um painel holográfico controlado por voz e gestos estilo Homem de Ferro',
+    detailedExamples: [
+      { title: 'Estação Holográfica com Voz & Memory Vault', description: 'Instale os módulos de voz (`backtalk`), visualizador de circuito e rastreamento de mãos para interagir por fala e gestos.' }
+    ],
+    hardwareMin: '8 GB RAM / 4 vCPU / 5 GB SSD',
+    hardwareRec: '16 GB RAM / Webcam + Microfone / 15 GB SSD',
+    difficulty: 'Médio',
+    targetAudience: 'Makers, Devs Experimentando HCI Agêntica e Fãs de Setup JARVIS',
+    audiences: [
+      { title: 'Entusiastas de Interfaces Futuristas / HCI', description: 'Combina voz, visualizador holográfico e controle por gestos via webcam.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Holographic HUD', 'Memory Vault', 'Voice & Gestures'],
+    repoUrl: 'https://github.com/jaredrhod/fullstack-agent',
+    downloadUrl: 'https://github.com/jaredrhod/fullstack-agent/releases',
+    docsUrl: 'https://github.com/jaredrhod/fullstack-agent#readme',
+    installCommand: 'git clone https://github.com/jaredrhod/fullstack-agent.git',
+    commands: [
+      { title: 'Clonar Fullstack Agent', description: 'Baixa o wizard modular JARVIS', command: 'git clone https://github.com/jaredrhod/fullstack-agent.git && cd fullstack-agent' }
+    ],
+    supportedStacks: [
+      { name: 'Whisper STT + Local TTS (backtalk)', description: 'Ativação por voz e resposta falada em tempo real.' },
+      { name: 'Markdown Memory Vault + MediaPipe Hand Tracking', description: 'Memória persistente em arquivos + gestos na webcam.' }
+    ],
+    installationSteps: [
+      { title: 'Clonar & Rodar Wizard', description: 'Siga o setup guiado do README para escolher quais sentidos (voz, face, mãos, vault) ativar.' }
+    ],
+    supportedDistros: [{ name: 'macOS / Linux / Windows', command: 'git clone https://github.com/jaredrhod/fullstack-agent.git' }],
+    deployMethods: { dragNDrop: false, autoDeploy: false, ftp: false, upload: false, cli: true },
+    metrics: { tokensPerSec: 'Conforme agente/LLM acoplado', vramUsage: 'Leve (roda em CPU/Mac)', latency: 'Baixa', efficiency: 'Modular por sentidos', scores: { 'Visual JARVIS': 10, 'Memória Markdown': 9, 'Inovação HCI': 10 } },
+    applicabilityMetrics: { enterpriseReady: 40, researchFocus: 85, personalUse: 98, edgeComputing: 80 },
+    implementationGuide: 'Comece ativando apenas Voz + Memory Vault em Markdown e adicione o visualizador holográfico e hand-tracking conforme sua máquina.'
+  },
+  {
+    id: 'piper-tts',
+    position: 96,
+    name: 'Piper TTS (OHF-Voice / Rhasspy)',
+    focus: 'Motor neural de síntese de voz (TTS) local ultrarrápido (~11.4k+ stars) projetado para Raspberry Pi, Home Assistant, OpenVoiceOS e pipelines JARVIS com vozes em PT-BR',
+    advantages: [
+      { tag: 'Mais Rápido que Tempo Real em CPU', explanation: 'Gera áudio natural em ONNX Runtime em milissegundos até mesmo em Raspberry Pi sem GPU dedicada.' },
+      { tag: 'Suporte Nativo a Português (PT-BR) & +30 Idiomas', explanation: 'Modelos oficiais leves (15–60 MB) em português do Brasil, inglês e dezenas de idiomas.' },
+      { tag: 'Base do Ecossistema Open Home / Jarvis', explanation: 'Motor oficial usado por Home Assistant Assist, OVOS, 01 OS, Open WebUI e Open-LLM-VTuber.' }
+    ],
+    examples: 'Camada de voz offline para seu próprio JARVIS em Python, Home Assistant Assist e servidores homelab',
+    detailedExamples: [
+      { title: 'Servidor de Voz JARVIS PT-BR em 1 Comando', description: 'Instale `piper-tts` e sintetize respostas de agentes diretamente para WAV ou stream de áudio em baixa latência.' }
+    ],
+    hardwareMin: '512 MB RAM / 1 vCPU ARM/x86 / 1 GB SSD',
+    hardwareRec: '2 GB RAM / 2 vCPU / 2 GB SSD',
+    difficulty: 'Muito fácil',
+    targetAudience: 'Construtores de JARVIS, Usuários Home Assistant e Devs Edge/IoT',
+    audiences: [
+      { title: 'Engenheiros de Voice AI & IoT', description: 'Componente essencial para dar voz local rápida a qualquer agente Python/Node.' },
+      { title: 'Usuários Raspberry Pi & Smart Home', description: 'Consumo mínimo permitindo rodar junto com outros serviços no homelab.' }
+    ],
+    subcategories: ['JARVIS Stack', 'Local TTS', 'PT-BR Offline', '11k+ Stars'],
+    repoUrl: 'https://github.com/OHF-Voice/piper1-gpl',
+    downloadUrl: 'https://github.com/OHF-Voice/piper1-gpl/releases',
+    docsUrl: 'https://github.com/rhasspy/piper#readme',
+    installCommand: 'pip install piper-tts',
+    commands: [
+      { title: 'Instalar Piper TTS', description: 'Instala runtime Python + ONNX', command: 'pip install piper-tts' },
+      { title: 'Sintetizar Áudio Local', description: 'Gera arquivo WAV a partir de texto', command: 'echo "Sistemas online, senhor." | piper --model pt_BR-faber-medium.onnx --output_file jarvis.wav' }
+    ],
+    supportedStacks: [
+      { name: 'ONNX Runtime + VITS Neural TTS', description: 'Inferência ultraleve em CPU ARM64 e x86_64.' },
+      { name: 'Wyoming Protocol + HTTP Server', description: 'Integração plug-and-play com Home Assistant, Open WebUI, OVOS e Pipecat.' }
+    ],
+    installationSteps: [
+      { title: 'Instalar via pip & Baixar Voz PT-BR', description: 'Instale `piper-tts` e deixe o comando baixar automaticamente a voz `pt_BR-faber-medium` na primeira execução.', command: 'pip install piper-tts' }
+    ],
+    supportedDistros: [{ name: 'Linux x86_64 / ARM64 (Raspberry Pi) / macOS / Windows', command: 'pip install piper-tts' }],
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    metrics: { tokensPerSec: 'Real-Time Factor < 0.1x em CPU', vramUsage: 'Nulo (100% CPU ONNX)', latency: '< 80ms primeiro áudio', efficiency: 'Líder absoluto em TTS Edge', scores: { 'Velocidade CPU': 10, 'Edge/Pi': 10, 'Suporte PT-BR': 9 } },
+    applicabilityMetrics: { enterpriseReady: 90, researchFocus: 85, personalUse: 100, edgeComputing: 100 },
+    implementationGuide: 'Para máxima naturalidade em GPU combine com Kokoro-82M; para Raspberry Pi e baixa latência em CPU, o Piper continua imbatível.'
   }
 ];
 
-export type AgentCategory = 'ui' | 'multiagent' | 'coding' | 'toolrag' | 'browser' | 'memory' | 'autonomous';
+export type AgentCategory = 'ui' | 'jarvis' | 'multiagent' | 'coding' | 'toolrag' | 'browser' | 'memory' | 'autonomous';
 
 export interface AgentMeta {
   category: AgentCategory;
+  secondaryCategories?: AgentCategory[];
   tagline: string;
 }
 
@@ -2022,22 +3843,50 @@ export const AGENT_META: Record<string, AgentMeta> = {
   anythingllm: { category: 'ui', tagline: 'Desktop/Docker RAG privado & Agent Flows' },
   'cherry-studio': { category: 'ui', tagline: 'Cliente Desktop multi-modelo + MCP' },
   lobechat: { category: 'ui', tagline: 'Workspace visual com Artifacts & MCP' },
-  'browser-use-webui': { category: 'ui', tagline: 'Interface Gradio p/ Browser Agents' },
-  'ui-tars-desktop': { category: 'ui', tagline: 'Desktop GUI Computer-Use multimodal' },
-  openclaw: { category: 'ui', tagline: 'Gateway pessoal omnichannel + sub-agentes' },
-  'zed-ai': { category: 'ui', tagline: 'IDE nativa em Rust c/ painel agêntico' },
-  'langgraph-studio': { category: 'ui', tagline: 'IDE visual de debugging para grafos' },
-  langflow: { category: 'ui', tagline: 'Editor visual drag-and-drop de fluxos IA' },
+  'browser-use-webui': { category: 'ui', secondaryCategories: ['browser'], tagline: 'Interface Gradio p/ Browser Agents' },
+  'ui-tars-desktop': { category: 'ui', secondaryCategories: ['browser'], tagline: 'Desktop GUI Computer-Use multimodal' },
+  openclaw: { category: 'ui', secondaryCategories: ['jarvis', 'autonomous'], tagline: 'Gateway pessoal omnichannel + sub-agentes' },
+  'zed-ai': { category: 'ui', secondaryCategories: ['coding'], tagline: 'IDE nativa em Rust c/ painel agêntico' },
+  'langgraph-studio': { category: 'ui', secondaryCategories: ['multiagent'], tagline: 'IDE visual de debugging para grafos' },
+  langflow: { category: 'ui', secondaryCategories: ['toolrag'], tagline: 'Editor visual drag-and-drop de fluxos IA' },
+  'brahma-ai-evo': { category: 'ui', secondaryCategories: ['jarvis', 'autonomous'], tagline: 'Desktop JARVIS screen-aware c/ voz & MCP' },
+  'locally-uncensored': { category: 'ui', tagline: 'Desktop Studio offline sem Docker & sem censura' },
+  'nod-agent': { category: 'ui', secondaryCategories: ['jarvis', 'autonomous', 'browser'], tagline: 'Agente pessoal n8n c/ sandbox & aprovações' },
+  elizaos: { category: 'ui', secondaryCategories: ['multiagent', 'jarvis'], tagline: 'Agentic OS omnichannel + Web UI & plugins' },
+  'lumina-agent': { category: 'ui', tagline: 'Desktop harness local c/ memória persistente' },
+  'genesis-agent': { category: 'ui', secondaryCategories: ['jarvis'], tagline: 'App Electron cognitivo + Obsidian + MCP' },
+  'agno-agent-ui': { category: 'ui', secondaryCategories: ['toolrag'], tagline: 'Web UI Next.js p/ AgentOS & tool traces' },
+  'coze-studio': { category: 'ui', secondaryCategories: ['multiagent'], tagline: 'Estúdio visual Go+React p/ agentes & RAG' },
+  'onyx-ai': { category: 'ui', secondaryCategories: ['toolrag'], tagline: 'Workspace corporativo RAG + 50 conectores' },
+  'khoj-ai': { category: 'ui', secondaryCategories: ['jarvis', 'autonomous'], tagline: 'Segundo cérebro Web/Desktop/Obsidian/WhatsApp' },
+  copilotkit: { category: 'ui', secondaryCategories: ['toolrag'], tagline: 'Frontend SDK & Generative UI (Protocolo AG-UI)' },
+  'chatbox-ce': { category: 'ui', tagline: 'Cliente Desktop/Mobile open-source c/ Artifacts' },
+  sillytavern: { category: 'ui', tagline: 'Frontend power-user p/ LLMs locais & TTS' },
+  chainlit: { category: 'ui', secondaryCategories: ['toolrag'], tagline: 'Framework Python p/ Web UIs agênticas rápidas' },
+
+  // JARVIS, Voz Real-Time & Assistentes Pessoais
+  'hermes-agent': { category: 'jarvis', secondaryCategories: ['autonomous'], tagline: 'Agente pessoal Nous Research (~275k★) c/ skills' },
+  'project-airi': { category: 'jarvis', secondaryCategories: ['ui'], tagline: 'Companheiro Voz + VRM/Live2D (~52k★) self-hosted' },
+  'eigent-ai': { category: 'jarvis', secondaryCategories: ['ui', 'multiagent'], tagline: 'Coworker desktop multi-agente CAMEL (~16k★)' },
+  'leon-ai': { category: 'jarvis', secondaryCategories: ['ui'], tagline: 'Assistente pessoal offline c/ voz & skills (~16k★)' },
+  'open-llm-vtuber': { category: 'jarvis', secondaryCategories: ['ui'], tagline: 'Voz offline tempo real + visão + Live2D' },
+  'pipecat-ai': { category: 'jarvis', secondaryCategories: ['toolrag'], tagline: 'Pipelines WebRTC voz/vídeo tempo real (Daily)' },
+  'livekit-agents': { category: 'jarvis', secondaryCategories: ['toolrag'], tagline: 'Workers WebRTC voz/SIP + Turn Detection' },
+  'open-interpreter-01': { category: 'jarvis', secondaryCategories: ['autonomous'], tagline: 'Voice OS & hardware ESP32 estilo Star Trek (~10k★)' },
+  'open-voice-os': { category: 'jarvis', secondaryCategories: ['autonomous'], tagline: 'OS de voz privado p/ Linux & Raspberry Pi' },
+  'ailis-agent': { category: 'jarvis', secondaryCategories: ['ui'], tagline: 'Desktop Tauri + avatar 3D VRM + Ollama + tools' },
+  'fullstack-agent': { category: 'jarvis', secondaryCategories: ['ui'], tagline: 'Kit JARVIS c/ HUD holográfico, voz & Markdown Vault' },
+  'piper-tts': { category: 'jarvis', secondaryCategories: ['toolrag'], tagline: 'Motor neural TTS local ultrarrápido + PT-BR (~11k★)' },
 
   // Frameworks Multi-Agent & Orquestração
   crewai: { category: 'multiagent', tagline: 'Orquestração baseada em papéis' },
   langgraph: { category: 'multiagent', tagline: 'Grafos stateful complexos' },
   autogen: { category: 'multiagent', tagline: 'Conversas programáveis multi-agente' },
-  deerflow: { category: 'multiagent', tagline: 'SuperAgent harness c/ sandboxes & skills' },
+  deerflow: { category: 'multiagent', secondaryCategories: ['ui'], tagline: 'SuperAgent harness c/ sandboxes & skills' },
   'camel-ai': { category: 'multiagent', tagline: 'Sociedades comunicativas multi-agente' },
   metagpt: { category: 'multiagent', tagline: 'Meta-programação com SOPs de software' },
   'openai-agents-sdk': { category: 'multiagent', tagline: 'Handoffs & guardrails oficiais' },
-  'google-adk': { category: 'multiagent', tagline: 'Multi-agentes multimodais + evals' },
+  'google-adk': { category: 'multiagent', secondaryCategories: ['ui'], tagline: 'Multi-agentes multimodais + Dev UI' },
   'agency-swarm': { category: 'multiagent', tagline: 'Agências estruturadas p/ Assistants API' },
   chatdev: { category: 'multiagent', tagline: 'Empresa virtual de software multi-agente' },
 
@@ -2045,15 +3894,18 @@ export const AGENT_META: Record<string, AgentMeta> = {
   'claude-code': { category: 'coding', tagline: 'Harness CLI oficial da Anthropic' },
   'openai-codex-cli': { category: 'coding', tagline: 'CLI Apache-2.0 c/ sandbox nativo de SO' },
   'gemini-cli': { category: 'coding', tagline: 'CLI Apache-2.0 c/ 1M contexto & MCP' },
-  'roo-code': { category: 'coding', tagline: 'Extensão VS Code c/ modos especializados' },
-  'kilo-code': { category: 'coding', tagline: 'Agente IDE + CLI com modo Orchestrator' },
-  'continue-dev': { category: 'coding', tagline: 'Autocomplete + Agent privado p/ IDEs' },
-  cline: { category: 'coding', tagline: 'Agente IDE VS Code + Plan & Act' },
-  'goose-agent': { category: 'coding', tagline: 'Engenharia local CLI/Desktop + MCP' },
+  'roo-code': { category: 'coding', secondaryCategories: ['ui'], tagline: 'Extensão VS Code c/ modos especializados' },
+  'kilo-code': { category: 'coding', secondaryCategories: ['ui'], tagline: 'Agente IDE + CLI com modo Orchestrator' },
+  'continue-dev': { category: 'coding', secondaryCategories: ['ui'], tagline: 'Autocomplete + Agent privado p/ IDEs' },
+  cline: { category: 'coding', secondaryCategories: ['ui'], tagline: 'Agente IDE VS Code + Plan & Act' },
+  'goose-agent': { category: 'coding', secondaryCategories: ['ui'], tagline: 'Engenharia local Desktop UI / CLI + MCP' },
   aider: { category: 'coding', tagline: 'Pair-programming nativo Git' },
-  opencode: { category: 'coding', tagline: 'TUI multi-provedor de alta velocidade' },
-  openhands: { category: 'coding', tagline: 'Engenharia de software autônoma em sandbox' },
+  opencode: { category: 'coding', secondaryCategories: ['ui'], tagline: 'TUI/Desktop multi-provedor de alta velocidade' },
+  openhands: { category: 'coding', secondaryCategories: ['ui', 'autonomous'], tagline: 'Engenharia autônoma c/ Web UI & sandbox' },
+  'swe-agent': { category: 'coding', tagline: 'Princeton ACI autônomo p/ issues GitHub' },
+  plandex: { category: 'coding', tagline: 'Agente CLI p/ grandes codebases & diffs' },
   mastra: { category: 'coding', tagline: 'Framework agêntico TypeScript-first' },
+  'ael-engine': { category: 'coding', tagline: 'Linguagem/motor de specs p/ coding agents' },
 
   // Tool Calling, MCP & RAG
   'mcp-protocol': { category: 'toolrag', tagline: 'Protocolo universal de ferramentas & contexto' },
@@ -2062,22 +3914,39 @@ export const AGENT_META: Record<string, AgentMeta> = {
   'haystack-agents': { category: 'toolrag', tagline: 'Pipelines RAG híbridos e agentes modulares' },
   'strands-agents': { category: 'toolrag', tagline: 'SDK model-driven + OpenTelemetry + MCP' },
   'semantic-kernel': { category: 'toolrag', tagline: 'Orquestrador corporativo .NET/Python' },
-  'n8n-ai-agents': { category: 'toolrag', tagline: 'Automação visual self-hosted com IA' },
+  'n8n-ai-agents': { category: 'toolrag', secondaryCategories: ['ui'], tagline: 'Automação visual self-hosted com IA' },
 
   // Browser & Computer-Use Engines
   'browser-use': { category: 'browser', tagline: 'Automação web via VLM, DOM e Playwright' },
-  skyvern: { category: 'browser', tagline: 'RPA web resiliente por visão computacional' },
+  skyvern: { category: 'browser', secondaryCategories: ['ui'], tagline: 'RPA web resiliente por visão computacional' },
   stagehand: { category: 'browser', tagline: 'SDK act/extract/observe sobre Playwright' },
-  nanobrowser: { category: 'browser', tagline: 'Extensão Chrome multi-agente local' },
+  nanobrowser: { category: 'browser', secondaryCategories: ['ui'], tagline: 'Extensão Chrome multi-agente local' },
+  'agent-s': { category: 'browser', tagline: 'Computer-Use hierárquico líder no OSWorld' },
+  'microsoft-ufo': { category: 'browser', tagline: 'AgentOS dual-agent UIA+GUI p/ Windows' },
+  trycua: { category: 'browser', tagline: 'Sandboxes VM + SDK + MCP p/ Computer-Use' },
+  omniparser: { category: 'browser', tagline: 'Grounding visual de telas p/ agentes GUI' },
 
   // Memória, Tracing & Evals
-  letta: { category: 'memory', tagline: 'Memória virtual hierárquica de longo prazo' },
-  langfuse: { category: 'memory', tagline: 'Observabilidade MIT, tracing e evals' },
+  letta: { category: 'memory', secondaryCategories: ['ui'], tagline: 'Memória virtual hierárquica + ADE UI' },
+  langfuse: { category: 'memory', secondaryCategories: ['ui'], tagline: 'Observabilidade MIT, tracing UI e evals' },
+  'laminar-lmnr': { category: 'memory', secondaryCategories: ['ui'], tagline: 'Tracing, evals & browser replay p/ agentes' },
   agentops: { category: 'memory', tagline: 'Session replay e custo para multi-agentes' },
   smolagents: { category: 'memory', tagline: 'CodeAgents ultraleves da Hugging Face' },
 
-  // Agentes Autônomos
-  'agent-zero': { category: 'autonomous', tagline: 'Agente autônomo em sandbox Linux Docker' },
+  // Agentes Autônomos & Deep Research
+  openmanus: { category: 'autonomous', tagline: 'Manus open-source modular p/ tarefas gerais' },
+  'kortix-suna': { category: 'autonomous', secondaryCategories: ['ui'], tagline: 'Agente generalista c/ sandbox & Web UI' },
+  'owl-camel': { category: 'autonomous', tagline: 'Workforce multi-agente líder no GAIA' },
+  agenticseek: { category: 'autonomous', secondaryCategories: ['ui'], tagline: 'Alternativa Manus 100% local c/ SearXNG' },
+  'ii-agent': { category: 'autonomous', secondaryCategories: ['ui'], tagline: 'Agente autônomo full-stack multimodal' },
+  'gpt-researcher': { category: 'autonomous', tagline: 'Deep Research web & docs c/ citações' },
+  'open-deep-research': { category: 'autonomous', tagline: 'Deep Research configurável em LangGraph' },
+  'tongyi-deepresearch': { category: 'autonomous', tagline: 'Agente ReAct open-weights da Alibaba NLP' },
+  localagi: { category: 'autonomous', secondaryCategories: ['ui'], tagline: 'Agentes persistentes 24/7 100% locais' },
+  superagi: { category: 'autonomous', secondaryCategories: ['ui'], tagline: 'Plataforma dev-first de agentes concorrentes' },
+  'open-interpreter': { category: 'autonomous', secondaryCategories: ['jarvis'], tagline: 'Execução local de código & controle de SO' },
+  'self-operating-computer': { category: 'autonomous', tagline: 'Controle autônomo de desktop por visão' },
+  'agent-zero': { category: 'autonomous', secondaryCategories: ['ui'], tagline: 'Agente autônomo em sandbox Linux Docker' },
   autogpt: { category: 'autonomous', tagline: 'Pioneiro em loops autônomos orientados a metas' },
 };
 

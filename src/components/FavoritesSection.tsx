@@ -8,6 +8,7 @@ import { AI_OS_PLATFORMS } from '../aiOsData';
 import { APP_HOSTS_PLATFORMS } from '../appHostsData';
 import { NO_CODE_PLATFORMS } from '../noCodeData';
 import { AGENT_PLATFORMS } from '../agentsData';
+import { OSINT_PLATFORMS } from '../osintData';
 import {
   Star,
   Trash2,
@@ -45,6 +46,7 @@ export const FavoritesSection: React.FC<FavoritesSectionProps> = ({ onNavigate }
       ...AI_OS_PLATFORMS.map(p => ({ ...p, tab: 'aios' as const, type: 'Workstation IA' })),
       ...APP_HOSTS_PLATFORMS.map(p => ({ ...p, tab: 'apphosts' as const, type: 'Host de Apps' })),
       ...AGENT_PLATFORMS.map(p => ({ ...p, tab: 'agents' as const, type: 'AgentesAI Stack' })),
+      ...OSINT_PLATFORMS.map(p => ({ ...p, tab: 'osint' as const, type: 'OSINT' })),
       ...NO_CODE_PLATFORMS.map(p => ({ ...p, tab: 'nocode' as const, type: 'No-Code' })),
     ];
 
@@ -83,7 +85,8 @@ export const FavoritesSection: React.FC<FavoritesSectionProps> = ({ onNavigate }
       item.tab === 'aios' ||
       item.tab === 'apphosts' ||
       item.tab === 'whitelabel' ||
-      item.tab === 'agents'
+      item.tab === 'agents' ||
+      item.tab === 'osint'
     ) {
       onNavigate(item.tab, item);
     } else {

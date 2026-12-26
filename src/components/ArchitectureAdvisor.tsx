@@ -9,6 +9,7 @@ import { DISTRO_PLATFORMS } from '../distroData';
 import { AI_OS_PLATFORMS } from '../aiOsData';
 import { APP_HOSTS_PLATFORMS } from '../appHostsData';
 import { AGENT_PLATFORMS } from '../agentsData';
+import { OSINT_PLATFORMS } from '../osintData';
 import { NO_CODE_PLATFORMS } from '../noCodeData';
 import { ALL_DEV_STACKS, DevStack } from '../devStackData';
 import { Platform } from '../types';
@@ -35,9 +36,12 @@ import {
   Loader2,
   AlertCircle,
   HardDrive,
-  SlidersHorizontal
+  SlidersHorizontal,
+  MessageSquare
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { AdvisorAgentChat } from './AdvisorAgentChat';
+import { ChimeraEmblem } from './ChimeraEmblem';
 
 interface Question {
   id: string;
@@ -172,6 +176,7 @@ function textMatchScore(haystack: string, keywords: string[]): { hits: number; m
 }
 
 export const ArchitectureAdvisor: React.FC = () => {
+  const [advisorMode, setAdvisorMode] = useState<'blueprint' | 'agent-chat'>('agent-chat');
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [briefing, setBriefing] = useState<string>('');
   const [currentStep, setCurrentStep] = useState(0);
@@ -200,6 +205,7 @@ export const ArchitectureAdvisor: React.FC = () => {
     LLM_MODELS_LIST.length +
     UNCENSORED_MODELS.length +
     AGENT_PLATFORMS.length +
+    OSINT_PLATFORMS.length +
     NO_CODE_PLATFORMS.length +
     ALL_DEV_STACKS.length
   ), []);
@@ -331,13 +337,19 @@ export const ArchitectureAdvisor: React.FC = () => {
     }).sort((a, b) => b.score - a.score);
 
     // 2. Score Infrastructure Layer (PaaS + Virt + OS/AI OS)
-    const infraPool: (Platform & { layerType: string })[] = [
+    const rawInfraPool: (Platform & { layerType: string })[] = [
       ...PLATFORMS.map(p => ({ ...p, layerType: 'PaaS / Gerenciador' })),
       ...APP_HOSTS_PLATFORMS.map(p => ({ ...p, layerType: 'App Host Integrado' })),
       ...VIRTUALIZATION_PLATFORMS.map(p => ({ ...p, layerType: 'Virtualização / Cluster' })),
       ...AI_OS_PLATFORMS.map(p => ({ ...p, layerType: 'OS Workstation IA' })),
       ...DISTRO_PLATFORMS.map(p => ({ ...p, layerType: 'Sistema Operacional' })),
     ];
+    const seenInfra = new Set<string>();
+    const infraPool = rawInfraPool.filter(item => {
+      if (seenInfra.has(item.id)) return false;
+      seenInfra.add(item.id);
+      return true;
+    });
 
     const scoredInfra = infraPool.map(inf => {
       let score = 40;
@@ -378,7 +390,7 @@ export const ArchitectureAdvisor: React.FC = () => {
     }).sort((a, b) => b.score - a.score);
 
     // 3. Score White Labels & No-Code Accelerators
-    const acceleratorPool: {
+    const rawAcceleratorPool: {
       id: string;
       name: string;
       focus: string;
@@ -399,7 +411,20 @@ export const ArchitectureAdvisor: React.FC = () => {
         subcategories: [p.category, p.applicabilities],
         accType: 'No-Code / Workflow'
       })),
+      ...OSINT_PLATFORMS.map(p => ({
+        id: p.id,
+        name: p.name,
+        focus: p.focus,
+        subcategories: p.subcategories,
+        accType: 'OSINT / Segurança'
+      })),
     ];
+    const seenAcc = new Set<string>();
+    const acceleratorPool = rawAcceleratorPool.filter(item => {
+      if (seenAcc.has(item.id)) return false;
+      seenAcc.add(item.id);
+      return true;
+    });
 
     const scoredAccelerators = acceleratorPool.map(acc => {
       let score = 35;
@@ -619,29 +644,54 @@ Responda em português do Brasil de forma objetiva, técnica e prática, apontan
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-widest">
-              <Brain className="w-4 h-4" /> Cérebro Arquitetural Cruzado ({totalCatalogSize} Itens Indexados)
+              <ChimeraEmblem className="w-4 h-4 text-emerald-400" /> Cérebro Arquitetural Cruzado ({totalCatalogSize} Itens Indexados)
             </div>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-100">
-              Advisor Inteligente Full-Stack & IA
+              Advisor Inteligente & Orquestrador Quimera
             </h2>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-3xl">
               Motor de decisão autônomo que cruza todas as bases do hub (Sistemas OS, Virtualização, PaaS, White-Labels, Pilhas Dev & IA, Motores LLM, Modelos e Agentes) — funciona 100% sem LLM externo e aceita conexão opcional com seu servidor local (<code className="text-emerald-400">llama.cpp</code>, Ollama, LM Studio ou vLLM).
             </p>
           </div>
 
-          <button
-            onClick={() => setShowLlmPanel(v => !v)}
-            className={`px-4 py-3 rounded-2xl text-xs font-black uppercase tracking-wider border transition-all flex items-center gap-2 shrink-0 ${
-              llmStatus === 'connected'
-                ? 'bg-purple-500/15 border-purple-500/40 text-purple-300'
-                : showLlmPanel
-                  ? 'bg-zinc-800 border-zinc-700 text-zinc-100'
-                  : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-purple-500/40'
-            }`}
-          >
-            <Plug className="w-4 h-4 text-purple-400" />
-            {llmStatus === 'connected' ? `LLM Conectado (${llmModel})` : 'Conectar LLM Local (Opcional)'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex items-center bg-black/60 border border-zinc-800 p-1 rounded-2xl">
+              <button
+                onClick={() => setAdvisorMode('agent-chat')}
+                className={`px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all ${
+                  advisorMode === 'agent-chat'
+                    ? 'bg-emerald-500 text-zinc-950'
+                    : 'text-zinc-400 hover:text-zinc-100'
+                }`}
+              >
+                <MessageSquare className="w-3.5 h-3.5" /> Chat Agêntico & Quimera
+              </button>
+              <button
+                onClick={() => setAdvisorMode('blueprint')}
+                className={`px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all ${
+                  advisorMode === 'blueprint'
+                    ? 'bg-emerald-500 text-zinc-950'
+                    : 'text-zinc-400 hover:text-zinc-100'
+                }`}
+              >
+                <Brain className="w-3.5 h-3.5" /> Seletor & Blueprint
+              </button>
+            </div>
+
+            <button
+              onClick={() => setShowLlmPanel(v => !v)}
+              className={`px-4 py-2.5 rounded-2xl text-xs font-black uppercase tracking-wider border transition-all flex items-center gap-2 ${
+                llmStatus === 'connected'
+                  ? 'bg-purple-500/15 border-purple-500/40 text-purple-300'
+                  : showLlmPanel
+                    ? 'bg-zinc-800 border-zinc-700 text-zinc-100'
+                    : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-purple-500/40'
+              }`}
+            >
+              <Plug className="w-4 h-4 text-purple-400" />
+              {llmStatus === 'connected' ? `LLM Conectado (${llmModel})` : 'Conectar LLM Local'}
+            </button>
+          </div>
         </div>
 
         {/* Optional Local/Custom LLM Config Drawer */}
@@ -729,31 +779,43 @@ Responda em português do Brasil de forma objetiva, técnica e prática, apontan
         </AnimatePresence>
 
         {/* Free-text Briefing Input */}
-        <div className="bg-black/50 border border-zinc-800 rounded-2xl p-4 space-y-2">
-          <div className="flex items-center justify-between">
-            <label className="text-[10px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-500" />
-              Descreva seu projeto (Opcional — o cérebro usa palavras-chave para cruzar White-Labels, Agentes e Stacks)
-            </label>
-            {!showResult && (
-              <button
-                onClick={handleQuickAnalyze}
-                className="text-[10px] font-black uppercase tracking-widest text-emerald-400 hover:text-emerald-300"
-              >
-                Gerar Blueprint Imediato →
-              </button>
-            )}
+        {advisorMode === 'blueprint' && (
+          <div className="bg-black/50 border border-zinc-800 rounded-2xl p-4 space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="text-[10px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-500" />
+                Descreva seu projeto (Opcional — o cérebro usa palavras-chave para cruzar White-Labels, Agentes e Stacks)
+              </label>
+              {!showResult && (
+                <button
+                  onClick={handleQuickAnalyze}
+                  className="text-[10px] font-black uppercase tracking-widest text-emerald-400 hover:text-emerald-300"
+                >
+                  Gerar Blueprint Imediato →
+                </button>
+              )}
+            </div>
+            <input
+              type="text"
+              value={briefing}
+              onChange={(e) => setBriefing(e.target.value)}
+              placeholder="Ex: Preciso de um CRM + atendimento WhatsApp com RAG privado em PDFs, MCP e deploy Docker em GPU 24GB..."
+              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-xs md:text-sm text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50"
+            />
           </div>
-          <input
-            type="text"
-            value={briefing}
-            onChange={(e) => setBriefing(e.target.value)}
-            placeholder="Ex: Preciso de um CRM + atendimento WhatsApp com RAG privado em PDFs, MCP e deploy Docker em GPU 24GB..."
-            className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-xs md:text-sm text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500/50"
-          />
-        </div>
+        )}
       </div>
 
+      {advisorMode === 'agent-chat' ? (
+        <AdvisorAgentChat
+          blueprintSummaryText={blueprintSummaryText || undefined}
+          totalCatalogSize={totalCatalogSize}
+          llmEndpoint={llmEndpoint}
+          llmModel={llmModel}
+          llmToken={llmToken}
+          onOpenLlmConfig={() => setShowLlmPanel(true)}
+        />
+      ) : (
       <AnimatePresence mode="wait">
         {!showResult ? (
           <motion.div
@@ -1151,6 +1213,7 @@ Responda em português do Brasil de forma objetiva, técnica e prática, apontan
           </motion.div>
         )}
       </AnimatePresence>
+      )}
     </div>
   );
 };

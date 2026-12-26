@@ -1,6 +1,6 @@
 import React from 'react';
 import { Platform } from '../types';
-import { ArrowLeft, Github, Download, Cpu, HardDrive, Database, Terminal, Copy, Check, ExternalLink, Sparkles, Shield, Zap, Layout, Users, List, Command, BookOpen, Layers, ChevronDown, Youtube, MousePointer2, GitBranch, FileUp, Server, Monitor, Gauge, Power, LayoutDashboard, Tag, Code2, Bot, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Github, Download, Cpu, HardDrive, Database, Terminal, Copy, Check, ExternalLink, Sparkles, Shield, Zap, Layout, Users, List, Command, BookOpen, Layers, ChevronDown, Youtube, MousePointer2, GitBranch, FileUp, Server, Monitor, Gauge, Power, LayoutDashboard, Tag, Code2, Bot, ShieldAlert, ShieldCheck, PackageCheck, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { HardwareGuide } from './HardwareGuide';
 import { TerminalPanel } from './TerminalPanel';
@@ -8,6 +8,8 @@ import { PromptEngineeringPanel } from './PromptEngineeringPanel';
 
 import { HardwareSimulator } from './HardwareSimulator';
 import { PlatformHeroBanner, PlatformVideoGallery, getPlatformVideos } from './PlatformThumbnail';
+import { useServerFleet, VaultSector } from './ServerFleetContext';
+import { useToast } from './Toast';
 
 interface PlatformDetailProps {
   platform: Platform;
@@ -19,6 +21,8 @@ import { VIRTUALIZATION_PLATFORMS } from '../virtualizationData';
 import { DISTRO_PLATFORMS } from '../distroData';
 import { AI_OS_PLATFORMS, AI_OS_META } from '../aiOsData';
 import { APP_HOSTS_PLATFORMS, APP_HOST_META } from '../appHostsData';
+import { AGENT_PLATFORMS, AGENT_META } from '../agentsData';
+import { OSINT_PLATFORMS, OSINT_META } from '../osintData';
 import { WHITE_LABEL_META } from '../whiteLabelData';
 import { getOsDeliveryTier } from '../osDeliveryTier';
 
@@ -32,12 +36,30 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
   const appHostMeta = isAppHost ? APP_HOST_META[platform.id] : undefined;
   const isAiOs = AI_OS_PLATFORMS.some(p => p.id === platform.id);
   const aiOsMeta = isAiOs ? AI_OS_META[platform.id] : undefined;
+  const isAgent = AGENT_PLATFORMS.some(p => p.id === platform.id);
+  const agentMeta = isAgent ? AGENT_META[platform.id] : undefined;
+  const isOsint = OSINT_PLATFORMS.some(p => p.id === platform.id);
+  const osintMeta = isOsint ? OSINT_META[platform.id] : undefined;
   const isOsEntry = !isAppHost && !isAiOs && Boolean(platform.visualCategory?.startsWith('os-'));
   const isDistro = !isAppHost && !isAiOs && (isOsEntry || DISTRO_PLATFORMS.some(p => p.id === platform.id));
   const isVirt = !isAppHost && !isAiOs && !isOsEntry && VIRTUALIZATION_PLATFORMS.some(p => p.id === platform.id);
   const osTierInfo = !isVirt ? getOsDeliveryTier(platform.id) : undefined;
 
   const getContextInfo = () => {
+    if (isAgent) {
+      return {
+        label: agentMeta?.tagline ? `AgentesAI Stack · ${agentMeta.tagline}` : 'AgentesAI Stack',
+        icon: Bot,
+        color: 'text-teal-400',
+      };
+    }
+    if (isOsint) {
+      return {
+        label: osintMeta?.tagline ? `OSINT & Recon · ${osintMeta.tagline}` : 'OSINT & Fontes Abertas',
+        icon: Shield,
+        color: 'text-amber-400',
+      };
+    }
     if (isLLM) return { label: 'LLM Guide', icon: Sparkles, color: 'text-emerald-500' };
     if (isAppHost) return { label: 'Hosts de Aplicação', icon: Layers, color: 'text-teal-400' };
     if (isAiOs) {
@@ -59,6 +81,23 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
   };
 
   const context = getContextInfo();
+  const { getVaultItem, downloadToVault, downloadingItemId } = useServerFleet();
+  const { showToast } = useToast();
+
+  const vaultSector: VaultSector = isAgent
+    ? 'agents'
+    : isLLM
+      ? 'llm'
+      : isOsint
+        ? 'osint'
+        : isDistro || isAiOs
+          ? 'distros'
+          : isStack
+            ? 'stacks'
+            : 'platforms';
+
+  const cachedVaultItem = getVaultItem(platform.id);
+  const isDownloadingVault = downloadingItemId === platform.id;
 
   const [copiedIndex, setCopiedIndex] = React.useState<number | null>(null);
   const [expandedAdvantage, setExpandedAdvantage] = React.useState<number | null>(null);
@@ -262,6 +301,40 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
           >
             <Terminal className="w-4 h-4" /> Gerenciar Servidor (SSH/FTP)
           </button>
+          {cachedVaultItem ? (
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('chimera:navigate', { detail: { tab: 'vault' } }))}
+              className="px-6 py-3 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 rounded-xl text-sm font-black uppercase tracking-widest hover:bg-emerald-500/25 transition-all flex items-center gap-2"
+            >
+              <PackageCheck className="w-4 h-4" /> No Cofre ({(cachedVaultItem.sizeBytes / 1024).toFixed(0)} KB)
+            </button>
+          ) : (platform.repoUrl || platform.downloadUrl || platform.zipUrl || platform.installCommand) && (
+            <button
+              disabled={isDownloadingVault}
+              onClick={async () => {
+                try {
+                  const saved = await downloadToVault({
+                    itemId: platform.id,
+                    itemName: platform.name,
+                    sector: vaultSector,
+                    downloadUrl: platform.downloadUrl,
+                    zipUrl: platform.zipUrl,
+                    repoUrl: platform.repoUrl,
+                    installCommand: platform.installCommand,
+                    technologies: platform.subcategories.join(', '),
+                    hardwareMin: platform.hardwareMin,
+                  });
+                  showToast('Salvo no Cofre Quimera', `${saved.itemName} armazenado em ${saved.relativePath}`, 'success');
+                } catch (err: any) {
+                  showToast('Erro ao Baixar', err?.message || 'Não foi possível salvar no cofre.', 'error');
+                }
+              }}
+              className="px-6 py-3 bg-blue-500/10 border border-blue-500/30 text-blue-300 rounded-xl text-sm font-black uppercase tracking-widest hover:bg-blue-500/20 transition-all flex items-center gap-2 disabled:opacity-50"
+            >
+              {isDownloadingVault ? <Loader2 className="w-4 h-4 animate-spin" /> : <HardDrive className="w-4 h-4" />}
+              {isDownloadingVault ? 'Baixando p/ HD...' : 'Salvar no Cofre Offline (HD)'}
+            </button>
+          )}
         </div>
 
         <PlatformHeroBanner

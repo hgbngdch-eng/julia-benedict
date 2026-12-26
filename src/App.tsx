@@ -12,7 +12,9 @@ import { ArchitectureAdvisor } from './components/ArchitectureAdvisor';
 import { BestPractices } from './components/BestPractices';
 import { LLMGlossary } from './components/LLMGlossary';
 import { UncensoredModelsSection } from './components/UncensoredModelsSection';
-import { Server, LayoutDashboard, BookOpen, Github, Info, Sparkles, Tag, Gauge, Layers, Code2, Zap, Terminal as TerminalIcon, Star, Cpu, Monitor, Settings, ChevronDown, GitCompare, CheckCircle2, ShieldOff } from 'lucide-react';
+import { VaultManagerView } from './components/VaultManagerView';
+import { ChimeraEmblem } from './components/ChimeraEmblem';
+import { Server, LayoutDashboard, BookOpen, Github, Info, Sparkles, Tag, Gauge, Layers, Code2, Zap, Terminal as TerminalIcon, Star, Cpu, Monitor, Settings, ChevronDown, GitCompare, CheckCircle2, ShieldOff, Radar, Shield, HardDrive } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PLATFORMS, WHITE_LABEL_PLATFORMS, LLM_PLATFORMS, STACK_PLATFORMS } from './data';
 import { VIRTUALIZATION_PLATFORMS } from './virtualizationData';
@@ -20,11 +22,13 @@ import { DISTRO_PLATFORMS } from './distroData';
 import { AI_OS_PLATFORMS } from './aiOsData';
 import { APP_HOSTS_PLATFORMS } from './appHostsData';
 import { AGENT_PLATFORMS } from './agentsData';
+import { OSINT_PLATFORMS } from './osintData';
 import { DistroCatalogView } from './components/DistroCatalogView';
 import { AiOsCatalogView } from './components/AiOsCatalogView';
 import { AppHostsCatalogView } from './components/AppHostsCatalogView';
 import { WhiteLabelCatalogView } from './components/WhiteLabelCatalogView';
 import { AgentsCatalogView } from './components/AgentsCatalogView';
+import { OsintCatalogView } from './components/OsintCatalogView';
 import { Platform } from './types';
 import { GlobalSearch } from './components/GlobalSearch';
 import { FavoritesSection } from './components/FavoritesSection';
@@ -33,7 +37,7 @@ import { ComparisonPanel } from './components/ComparisonPanel';
 import { useComparison } from './components/ComparisonContext';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'table' | 'whitelabel' | 'llm' | 'llmglossary' | 'uncensored' | 'stack' | 'devstacks' | 'nocode' | 'virtualization' | 'distros' | 'aios' | 'apphosts' | 'hardware' | 'summary' | 'favorites' | 'agents' | 'comparison' | 'archadvisor' | 'bestpractices'>('table');
+  const [activeTab, setActiveTab] = useState<'table' | 'whitelabel' | 'llm' | 'llmglossary' | 'uncensored' | 'stack' | 'devstacks' | 'nocode' | 'virtualization' | 'distros' | 'aios' | 'apphosts' | 'hardware' | 'vault' | 'summary' | 'favorites' | 'agents' | 'osint' | 'comparison' | 'archadvisor' | 'bestpractices'>('table');
   const [selectedWhiteLabel, setSelectedWhiteLabel] = useState<Platform | null>(null);
   const [selectedLLM, setSelectedLLM] = useState<Platform | null>(null);
   const [selectedStack, setSelectedStack] = useState<Platform | null>(null);
@@ -42,11 +46,31 @@ export default function App() {
   const [selectedAiOs, setSelectedAiOs] = useState<Platform | null>(null);
   const [selectedAppHost, setSelectedAppHost] = useState<Platform | null>(null);
   const [selectedAgent, setSelectedAgent] = useState<Platform | null>(null);
+  const [selectedOsint, setSelectedOsint] = useState<Platform | null>(null);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const [hoveredGroup, setHoveredGroup] = useState<string | null>(null);
   const [dropdownOffset, setDropdownOffset] = useState<number>(0);
 
   const navRef = React.useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const handleNavigateEvent = (e: Event) => {
+      const custom = e as CustomEvent<{ tab?: typeof activeTab }>;
+      if (custom.detail?.tab) {
+        setActiveTab(custom.detail.tab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    const handleTerminalOpen = () => {
+      setIsTerminalOpen(true);
+    };
+    window.addEventListener('chimera:navigate', handleNavigateEvent);
+    window.addEventListener('terminal:open', handleTerminalOpen);
+    return () => {
+      window.removeEventListener('chimera:navigate', handleNavigateEvent);
+      window.removeEventListener('terminal:open', handleTerminalOpen);
+    };
+  }, []);
 
   const handleMouseEnter = (groupId: string, event: React.MouseEvent<HTMLDivElement>) => {
     setHoveredGroup(groupId);
@@ -98,11 +122,20 @@ export default function App() {
       ]
     },
     {
+      id: 'osint',
+      label: 'OSINT',
+      icon: <Radar className="w-4 h-4 text-emerald-500" />,
+      tabs: [
+        { id: 'osint', label: 'Catálogo OSINT & Recon', icon: <Shield className="w-3.5 h-3.5" />, description: `${OSINT_PLATFORMS.length} ferramentas: Recon, SOCMINT, DNS/ASN, CTI, Metadados & IA OSINT` },
+      ]
+    },
+    {
       id: 'utilitarios',
       label: 'Utilitários',
       icon: <Settings className="w-4 h-4 text-emerald-500" />,
       tabs: [
         { id: 'hardware', label: 'Hardware Hub', icon: <Gauge className="w-3.5 h-3.5" />, description: 'Simulador e calculadora de recursos' },
+        { id: 'vault', label: 'Cofre Offline (HD)', icon: <HardDrive className="w-3.5 h-3.5" />, description: 'Espelhamento local setorizado no HD e envio SFTP para servidores' },
         { id: 'summary', label: 'Resumos', icon: <BookOpen className="w-3.5 h-3.5" />, description: 'Insights e inteligência consolidada' },
         { id: 'favorites', label: 'Favoritos', icon: <Star className="w-3.5 h-3.5" />, description: 'Suas ferramentas marcadas com estrela' },
       ]
@@ -119,15 +152,10 @@ export default function App() {
     if (tab === 'aios') setSelectedAiOs(selectedItem || null);
     if (tab === 'apphosts') setSelectedAppHost(selectedItem || null);
     if (tab === 'agents') setSelectedAgent(selectedItem || null);
+    if (tab === 'osint') setSelectedOsint(selectedItem || null);
     if (tab === 'llmglossary') setActiveTab('llmglossary');
     if (tab === 'uncensored') setActiveTab('uncensored');
   };
-
-  useEffect(() => {
-    const handleOpenTerminal = () => setIsTerminalOpen(true);
-    window.addEventListener('terminal:open', handleOpenTerminal);
-    return () => window.removeEventListener('terminal:open', handleOpenTerminal);
-  }, []);
 
   return (
     <ErrorBoundary>
@@ -136,10 +164,13 @@ export default function App() {
       <nav ref={navRef} className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b border-zinc-800 overflow-x-auto md:overflow-visible no-scrollbar">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8 min-w-max">
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
-              <Server className="text-zinc-950 w-5 h-5" />
+            <div className="w-9 h-9 bg-emerald-500/10 border border-emerald-500/40 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/10">
+              <ChimeraEmblem variant="crest" className="w-7 h-7" />
             </div>
-            <span className="font-bold tracking-tight text-lg text-emerald-500">Chimera <span className="text-zinc-100">Host Hub</span></span>
+            <div className="flex flex-col leading-none">
+              <span className="font-bold tracking-tight text-lg text-emerald-500">Chimera <span className="text-zinc-100">Host Hub</span></span>
+              <span className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Orquestração Soberana</span>
+            </div>
           </div>
           
           <div className="flex items-center gap-2 bg-zinc-900/40 p-1.5 rounded-2xl border border-zinc-800/60 relative">
@@ -155,6 +186,12 @@ export default function App() {
                   onMouseLeave={() => setHoveredGroup(null)}
                 >
                   <button 
+                    onClick={() => {
+                      if (group.tabs.length === 1) {
+                        setActiveTab(group.tabs[0].id as any);
+                        setHoveredGroup(null);
+                      }
+                    }}
                     className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 border ${
                       isGroupActive 
                         ? 'bg-emerald-500 text-zinc-950 border-emerald-500/10 shadow-lg shadow-emerald-500/10' 
@@ -165,7 +202,9 @@ export default function App() {
                   >
                     <span className={isGroupActive ? 'text-zinc-950' : 'text-emerald-500'}>{group.icon}</span>
                     <span>{group.label}</span>
-                    <ChevronDown className={`w-3.5 h-3.5 opacity-60 transition-transform duration-300 ${isHovered ? 'rotate-180' : ''}`} />
+                    {group.tabs.length > 1 && (
+                      <ChevronDown className={`w-3.5 h-3.5 opacity-60 transition-transform duration-300 ${isHovered ? 'rotate-180' : ''}`} />
+                    )}
                   </button>
 
                   <AnimatePresence>
@@ -227,22 +266,50 @@ export default function App() {
 
       {/* Hero Section */}
       <header className="pt-32 pb-16 px-6 max-w-7xl mx-auto">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="space-y-4"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
         >
-          <div className="inline-flex items-center gap-2 text-xs text-emerald-400 font-medium">
-            <Sparkles className="w-3.5 h-3.5" /> Atualizado Dezembro 2026
+          <div className="lg:col-span-8 space-y-5">
+            <div className="inline-flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+              <ChimeraEmblem className="w-4 h-4 text-emerald-400" /> Núcleo Quimera 2026 • Agentes, SSH, Hardware Hub & Cofre Offline
+            </div>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter leading-[0.95] max-w-3xl">
+              Orquestre infraestrutura, agentes, IA e cofre offline <span className="text-zinc-500 italic font-serif font-light">soberanos.</span>
+            </h1>
+            <p className="text-zinc-400 text-base md:text-lg max-w-2xl leading-relaxed">
+              Central autônoma para catalogar, espelhar no seu próprio HD e implantar remotamente via SSH mais de {PLATFORMS.length} plataformas self-hosted, motores LLM, agentes autônomos, OSINT e pilhas completas com detecção real de hardware.
+            </p>
+            <div className="pt-2 max-w-2xl">
+              <GlobalSearch onNavigate={handleGlobalSearchNavigate} />
+            </div>
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter leading-[0.9] max-w-3xl">
-            Domine sua infraestrutura <span className="text-zinc-500 italic font-serif font-light">self-hosted.</span>
-          </h1>
-          <p className="text-zinc-500 text-lg max-w-xl leading-relaxed">
-            O guia definitivo para as {PLATFORMS.length} plataformas self-hosted, motores LLM híbridos, modelos sem recusa e agentes mais relevantes de 2026.
-          </p>
-          <div className="pt-4 max-w-2xl">
-            <GlobalSearch onNavigate={handleGlobalSearchNavigate} />
+
+          <div className="lg:col-span-4 flex justify-center lg:justify-end">
+            <div className="w-full max-w-xs bg-gradient-to-br from-emerald-500/10 via-zinc-950 to-cyan-500/10 border border-zinc-800/90 rounded-3xl p-6 flex flex-col items-center text-center space-y-4 shadow-2xl shadow-emerald-500/5">
+              <ChimeraEmblem variant="crest" className="w-32 h-32 drop-shadow-[0_0_24px_rgba(16,185,129,0.28)]" />
+              <div className="space-y-1">
+                <div className="text-xs font-black uppercase tracking-widest text-emerald-400">Quimera</div>
+                <p className="text-[11px] text-zinc-400 leading-relaxed">
+                  Autonomia local em disco, cérebro arquitetural híbrido e comando direto de servidores.
+                </p>
+              </div>
+              <div className="w-full grid grid-cols-2 gap-2 pt-1">
+                <button
+                  onClick={() => setActiveTab('archadvisor')}
+                  className="px-3 py-2 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 rounded-xl text-[11px] font-black transition-all"
+                >
+                  Advisor Chat
+                </button>
+                <button
+                  onClick={() => setActiveTab('vault')}
+                  className="px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 rounded-xl text-[11px] font-bold transition-all"
+                >
+                  Cofre HD
+                </button>
+              </div>
+            </div>
           </div>
         </motion.div>
       </header>
@@ -282,6 +349,9 @@ export default function App() {
                   } else if (AGENT_PLATFORMS.some(ap => ap.id === platform.id)) {
                     setSelectedAgent(platform);
                     setActiveTab('agents');
+                  } else if (OSINT_PLATFORMS.some(op => op.id === platform.id)) {
+                    setSelectedOsint(platform);
+                    setActiveTab('osint');
                   } else if (WHITE_LABEL_PLATFORMS.some(wp => wp.id === platform.id)) {
                     setSelectedWhiteLabel(platform);
                     setActiveTab('whitelabel');
@@ -540,6 +610,28 @@ export default function App() {
             </motion.div>
           )}
 
+          {activeTab === 'osint' && (
+            <motion.div
+              key="osint"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 20 }}
+              transition={{ duration: 0.2 }}
+            >
+              {selectedOsint ? (
+                <PlatformDetail 
+                  platform={selectedOsint} 
+                  onBack={() => setSelectedOsint(null)} 
+                />
+              ) : (
+                <OsintCatalogView 
+                  platforms={OSINT_PLATFORMS} 
+                  onSelect={setSelectedOsint} 
+                />
+              )}
+            </motion.div>
+          )}
+
           {activeTab === 'hardware' && (
             <motion.div
               key="hardware"
@@ -549,6 +641,18 @@ export default function App() {
               transition={{ duration: 0.2 }}
             >
               <HardwareSimulator />
+            </motion.div>
+          )}
+
+          {activeTab === 'vault' && (
+            <motion.div
+              key="vault"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 20 }}
+              transition={{ duration: 0.2 }}
+            >
+              <VaultManagerView />
             </motion.div>
           )}
 
@@ -580,11 +684,11 @@ export default function App() {
         {/* Footer Info */}
         <footer className="mt-24 pt-12 border-t border-zinc-900 grid grid-cols-1 md:grid-cols-3 gap-12">
           <div className="space-y-4">
-            <h4 className="text-zinc-100 font-bold flex items-center gap-2">
-              <Info className="w-4 h-4 text-emerald-500" /> Nota de 2026
+            <h4 className="text-zinc-100 font-bold flex items-center gap-2.5">
+              <ChimeraEmblem variant="crest" className="w-6 h-6" /> Chimera Sovereign Hub
             </h4>
             <p className="text-zinc-500 text-sm leading-relaxed">
-              Priorize as top 15 plataformas para uso em produção. Plataformas como Turu Host e Aura PaaS possuem documentação limitada e devem ser testadas em ambientes isolados.
+              Ecossistema integrado com Advisor agêntico, espelhamento local setorizado em HD e execução controlada em hosts locais ou remotos via SSH.
             </p>
           </div>
           <div className="space-y-4">

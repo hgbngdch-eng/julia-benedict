@@ -6,6 +6,7 @@ import { DISTRO_PLATFORMS } from '../distroData';
 import { AI_OS_PLATFORMS } from '../aiOsData';
 import { APP_HOSTS_PLATFORMS } from '../appHostsData';
 import { AGENT_PLATFORMS } from '../agentsData';
+import { OSINT_PLATFORMS } from '../osintData';
 import { LLM_MODELS_LIST } from '../llmData';
 import { UNCENSORED_MODELS } from '../uncensoredModelsData';
 import { ALL_DEV_STACKS } from '../devStackData';
@@ -39,6 +40,10 @@ const AI_AND_DEV_SUMMARY_GROUPS = [
   {
     category: 'Pilhas Dev & Engenharia IA',
     suggestions: ['Next.js + Vercel AI SDK', 'Bun + Elysia + Drizzle', 'FastAPI + vLLM + Qdrant', 'PgVector (Postgres)', 'Unsloth QLoRA', 'LiteLLM Gateway']
+  },
+  {
+    category: 'OSINT & Threat Intelligence',
+    suggestions: ['SpiderFoot', 'OWASP Amass', 'Subfinder', 'Sherlock / Maigret', 'OpenCTI', 'IntelOwl', 'ExifTool + MAT2', 'Perplexica + SearXNG']
   }
 ];
 
@@ -107,7 +112,7 @@ export const SummarySection: React.FC = () => {
   const catalogMetrics = useMemo(() => {
     const infraTotal = PLATFORMS.length + VIRTUALIZATION_PLATFORMS.length + DISTRO_PLATFORMS.length + APP_HOSTS_PLATFORMS.length;
     const aiTotal = LLM_PLATFORMS.length + AI_OS_PLATFORMS.length + LLM_MODELS_LIST.length + UNCENSORED_MODELS.length + AGENT_PLATFORMS.length + NO_CODE_PLATFORMS.length;
-    const devTotal = ALL_DEV_STACKS.length;
+    const devTotal = ALL_DEV_STACKS.length + OSINT_PLATFORMS.length;
     const whiteLabelTotal = WHITE_LABEL_PLATFORMS.length;
     const grandTotal = infraTotal + aiTotal + devTotal + whiteLabelTotal;
 
@@ -117,7 +122,7 @@ export const SummarySection: React.FC = () => {
         { label: 'Infra, OS & Virtualização', count: infraTotal, detail: `${PLATFORMS.length} Plataformas • ${VIRTUALIZATION_PLATFORMS.length} Virt • ${DISTRO_PLATFORMS.length} OS • ${APP_HOSTS_PLATFORMS.length} Hosts`, icon: Server, color: 'text-emerald-400' },
         { label: 'White Labels Re-Brandable', count: whiteLabelTotal, detail: 'CMS, CRM, Bots, APIs, ERP & Workflows', icon: Tag, color: 'text-amber-400' },
         { label: 'IA, Modelos & AgentesAI Stack', count: aiTotal, detail: `${LLM_PLATFORMS.length} Motores • ${LLM_MODELS_LIST.length + UNCENSORED_MODELS.length} Modelos • ${AGENT_PLATFORMS.length} Agentes/UIs`, icon: Bot, color: 'text-purple-400' },
-        { label: 'Pilhas Dev & Engenharia IA', count: devTotal, detail: 'Stacks Tradicionais + AI-Native & Serving', icon: Code2, color: 'text-blue-400' }
+        { label: 'Pilhas Dev, IA & OSINT', count: devTotal, detail: `${ALL_DEV_STACKS.length} Stacks Dev/IA • ${OSINT_PLATFORMS.length} Ferramentas OSINT/CTI`, icon: Code2, color: 'text-blue-400' }
       ]
     };
   }, []);

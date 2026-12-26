@@ -9,6 +9,8 @@ import { Server as SocketServer } from 'socket.io';
 import { createServer as createHttpServer } from 'http';
 import { Client as SSHClient } from 'ssh2';
 import updatesRouter from './server/api/updates.js';
+import infraRouter from './server/api/infra.js';
+import vaultRouter from './server/api/vault.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,8 +40,10 @@ async function startServer() {
     });
   });
 
-  app.use(express.json());
+  app.use(express.json({ limit: '1mb' }));
   app.use('/api', updatesRouter);
+  app.use('/api', infraRouter);
+  app.use('/api', vaultRouter);
 
   // Vite middleware for development
   if (env.NODE_ENV !== 'production') {

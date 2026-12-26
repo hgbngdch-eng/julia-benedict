@@ -1,0 +1,1077 @@
+import { Platform, VideoLink, VisualCategory } from './types';
+
+export interface VirtualizationMediaEntry {
+  visualCategory: VisualCategory;
+  brandCode: string;
+  accentHex: string;
+  imageCaption: string;
+  officialVideoChannelUrl?: string;
+  videos: VideoLink[];
+}
+
+function ytSearch(query: string): string {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+}
+
+function buildMedia(opts: {
+  category: VisualCategory;
+  code: string;
+  accent: string;
+  caption: string;
+  name: string;
+  queryBase: string;
+  officialChannel?: string;
+  officialChannelLabel?: string;
+  tutorialTitle?: string;
+  deepDiveTitle?: string;
+  compareQuery?: string;
+  compareTitle?: string;
+}): VirtualizationMediaEntry {
+  const videos: VideoLink[] = [
+    {
+      title: opts.tutorialTitle || `Tutorial completo e instalação: ${opts.name} (2026)`,
+      url: ytSearch(`${opts.queryBase} tutorial install 2026`),
+      kind: 'tutorial',
+      channel: 'YouTube · Guias 2026',
+      year: '2026',
+    },
+    {
+      title: opts.deepDiveTitle || `Arquitetura e demonstração prática: ${opts.name}`,
+      url: ytSearch(`${opts.queryBase} architecture demo deep dive`),
+      kind: 'deep-dive',
+      channel: 'YouTube · Deep Dive',
+      year: '2025/2026',
+    },
+  ];
+
+  if (opts.officialChannel) {
+    videos.push({
+      title: opts.officialChannelLabel || `Canal oficial no YouTube — ${opts.name}`,
+      url: opts.officialChannel,
+      kind: 'official',
+      channel: 'Canal Oficial',
+      year: 'Atualizado',
+    });
+  } else {
+    videos.push({
+      title: opts.compareTitle || `Comparativos e migração envolvendo ${opts.name}`,
+      url: ytSearch(opts.compareQuery || `${opts.queryBase} vs alternative comparison 2026`),
+      kind: 'comparison',
+      channel: 'YouTube · Comparativos',
+      year: '2026',
+    });
+  }
+
+  return {
+    visualCategory: opts.category,
+    brandCode: opts.code,
+    accentHex: opts.accent,
+    imageCaption: opts.caption,
+    officialVideoChannelUrl: opts.officialChannel,
+    videos,
+  };
+}
+
+export const VIRTUALIZATION_MEDIA: Record<string, VirtualizationMediaEntry> = {
+  // 1–10: Hypervisors & Enterprise Core
+  proxmox: buildMedia({
+    category: 'hypervisor',
+    code: 'PVE',
+    accent: '#f97316',
+    caption: 'Cluster KVM + LXC com Ceph, ZFS e importador nativo de VMware ESXi.',
+    name: 'Proxmox VE',
+    queryBase: 'Proxmox VE 9',
+    officialChannel: 'https://www.youtube.com/@ProxmoxVE',
+    officialChannelLabel: 'Canal oficial Proxmox VE (@ProxmoxVE)',
+    tutorialTitle: 'Proxmox VE 9: instalação completa, primeira VM e container (2026)',
+    deepDiveTitle: 'Proxmox vs XCP-ng vs Harvester: qual escolher em 2026',
+  }),
+  'xcp-ng': buildMedia({
+    category: 'hypervisor',
+    code: 'XCP',
+    accent: '#ef4444',
+    caption: 'Hipervisor bare-metal Xen gerenciado pelo Xen Orchestra para clusters enterprise.',
+    name: 'XCP-ng',
+    queryBase: 'XCP-ng 8.3 Xen Orchestra',
+    tutorialTitle: 'XCP-ng 8.3 + Xen Orchestra: guia completo de cluster (2026)',
+    deepDiveTitle: 'Estratégia de saída do VMware: XCP-ng em produção',
+    compareQuery: 'Proxmox vs XCP-ng 2026',
+    compareTitle: 'Proxmox vs XCP-ng: comparação técnica e suporte (2026)',
+  }),
+  kvm: buildMedia({
+    category: 'hypervisor',
+    code: 'KVM',
+    accent: '#10b981',
+    caption: 'Virtualização nativa no kernel Linux com desempenho próximo ao bare-metal.',
+    name: 'KVM / libvirt',
+    queryBase: 'Linux KVM libvirt QEMU',
+    tutorialTitle: 'KVM + libvirt + Virt-Manager: setup completo no Linux (2026)',
+    deepDiveTitle: 'Tuning de KVM: hugepages, vfio GPU passthrough e pinning',
+    compareQuery: 'KVM vs Proxmox vs ESXi performance',
+    compareTitle: 'KVM puro vs Proxmox vs ESXi: benchmarks e overhead',
+  }),
+  incus: buildMedia({
+    category: 'k8s',
+    code: 'INC',
+    accent: '#22c55e',
+    caption: 'Sucessor comunitário do LXD unindo containers de sistema e VMs QEMU/KVM.',
+    name: 'Incus',
+    queryBase: 'Incus containers VM Linux',
+    tutorialTitle: 'Sua mini-AWS em 30 minutos com Incus (2026)',
+    deepDiveTitle: 'Incus na prática: redes, snapshots, profiles e clusters',
+    compareQuery: 'Incus vs LXD vs Proxmox LXC 2026',
+    compareTitle: 'Incus vs LXD vs Proxmox LXC: diferenças em 2026',
+  }),
+  harvester: buildMedia({
+    category: 'hci',
+    code: 'HRV',
+    accent: '#14b8a6',
+    caption: 'HCI open-source da SUSE combinando Kubernetes, KubeVirt e Longhorn.',
+    name: 'Harvester HCI',
+    queryBase: 'SUSE Harvester HCI KubeVirt',
+    officialChannel: 'https://www.youtube.com/@HarvesterHCI',
+    officialChannelLabel: 'Canal oficial Harvester HCI (@HarvesterHCI)',
+    tutorialTitle: 'Harvester HCI: deploy bare-metal e storage Longhorn (2026)',
+    deepDiveTitle: 'Harvester vs Proxmox vs XCP-ng para clusters de 3–10 hosts',
+  }),
+  kubevirt: buildMedia({
+    category: 'k8s',
+    code: 'KVT',
+    accent: '#06b6d4',
+    caption: 'Execução declarativa de máquinas virtuais KVM dentro de clusters Kubernetes.',
+    name: 'KubeVirt',
+    queryBase: 'KubeVirt Kubernetes VMs',
+    officialChannel: 'https://www.youtube.com/@KubeVirt',
+    officialChannelLabel: 'Canal oficial KubeVirt (@KubeVirt)',
+    tutorialTitle: 'KubeVirt: rodando VMs lado a lado com Pods no Kubernetes',
+    deepDiveTitle: 'Arquitetura KubeVirt: virt-handler, CDI e migração ao vivo',
+  }),
+  'vmware-esxi': buildMedia({
+    category: 'hypervisor',
+    code: 'ESX',
+    accent: '#3b82f6',
+    caption: 'Hipervisor corporativo Tipo-1 consolidado no portfólio Broadcom vSphere.',
+    name: 'VMware ESXi',
+    queryBase: 'VMware ESXi 8 9 vSphere Broadcom',
+    officialChannel: 'https://www.youtube.com/@vmware',
+    officialChannelLabel: 'Canal oficial VMware (@vmware)',
+    tutorialTitle: 'Instalação e configuração inicial do VMware ESXi (2026)',
+    deepDiveTitle: 'ESXi, vCenter e vSAN: arquitetura corporativa e HA',
+  }),
+  'vmware-workstation': buildMedia({
+    category: 'desktop',
+    code: 'VMW',
+    accent: '#60a5fa',
+    caption: 'Workstation Pro e Fusion gratuitos para uso pessoal e comercial via Broadcom.',
+    name: 'VMware Workstation / Fusion',
+    queryBase: 'VMware Workstation Pro free Broadcom',
+    officialChannel: 'https://www.youtube.com/@broadcom',
+    officialChannelLabel: 'Canal oficial Broadcom (@broadcom)',
+    tutorialTitle: 'Como baixar e instalar VMware Workstation Pro grátis (2026)',
+    deepDiveTitle: 'Snapshots, redes NAT/Host-only e labs no Workstation/Fusion',
+  }),
+  'hyper-v': buildMedia({
+    category: 'hypervisor',
+    code: 'HYV',
+    accent: '#0ea5e9',
+    caption: 'Hipervisor Tipo-1 nativo do Windows Server e Windows 11 Pro/Enterprise.',
+    name: 'Microsoft Hyper-V',
+    queryBase: 'Microsoft Hyper-V Windows Server 2025',
+    tutorialTitle: 'Hyper-V no Windows Server 2025 e Windows 11: guia completo',
+    deepDiveTitle: 'Failover Cluster, Replica e redes virtuais no Hyper-V',
+    compareQuery: 'Hyper-V vs Proxmox vs ESXi 2026',
+    compareTitle: 'Hyper-V vs Proxmox vs ESXi: custos e recursos (2026)',
+  }),
+  'azure-local': buildMedia({
+    category: 'hci',
+    code: 'AZL',
+    accent: '#38bdf8',
+    caption: 'Infraestrutura hiperconvergente híbrida (ex-Azure Stack HCI) integrada ao Azure Arc.',
+    name: 'Azure Local',
+    queryBase: 'Azure Local Stack HCI Arc',
+    tutorialTitle: 'O que é Azure Local (ex-Azure Stack HCI): visão geral 2026',
+    deepDiveTitle: 'Azure Local no Microsoft Ignite: edge e migração de VMs',
+    compareQuery: 'Azure Local vs Nutanix vs VMware',
+    compareTitle: 'Azure Local vs Nutanix AHV vs VMware vSAN',
+  }),
+
+  // 11–20: HCI, Desktop & Apple Silicon
+  'nutanix-ahv': buildMedia({
+    category: 'hci',
+    code: 'AHV',
+    accent: '#a855f7',
+    caption: 'Hipervisor corporativo baseado em KVM com gerenciamento unificado Prism.',
+    name: 'Nutanix AHV',
+    queryBase: 'Nutanix AHV CE 2.1 Prism',
+    officialChannel: 'https://www.youtube.com/@Nutanix',
+    officialChannelLabel: 'Canal oficial Nutanix (@Nutanix)',
+    tutorialTitle: 'Nutanix CE 2.1: instalação passo a passo do AHV (2026)',
+    deepDiveTitle: 'Arquitetura Nutanix AHV, Prism e hot-add sem downtime',
+  }),
+  virtualbox: buildMedia({
+    category: 'desktop',
+    code: 'VBX',
+    accent: '#38bdf8',
+    caption: 'Hipervisor Tipo-2 multiplataforma open-source clássico para desktop e labs.',
+    name: 'Oracle VirtualBox',
+    queryBase: 'VirtualBox 7.1 tutorial',
+    tutorialTitle: 'Oracle VirtualBox 7.1+: instalação, Guest Additions e redes',
+    deepDiveTitle: 'VirtualBox em Windows, Linux e macOS: performance e KVM',
+    compareQuery: 'VirtualBox vs VMware Workstation Pro 2026',
+    compareTitle: 'VirtualBox vs VMware Workstation Pro grátis (2026)',
+  }),
+  'parallels-desktop': buildMedia({
+    category: 'desktop',
+    code: 'PRL',
+    accent: '#ef4444',
+    caption: 'Virtualização desktop otimizada para macOS Apple Silicon e Windows ARM.',
+    name: 'Parallels Desktop',
+    queryBase: 'Parallels Desktop Apple Silicon M4',
+    tutorialTitle: 'Parallels Desktop no Apple Silicon: Windows 11 ARM na prática',
+    deepDiveTitle: 'Coherence Mode, aceleração gráfica e labs Linux no macOS',
+    compareQuery: 'Parallels vs VMware Fusion vs UTM 2026',
+    compareTitle: 'Parallels vs VMware Fusion vs UTM no Mac (2026)',
+  }),
+  utm: buildMedia({
+    category: 'desktop',
+    code: 'UTM',
+    accent: '#3b82f6',
+    caption: 'Interface open-source amigável para QEMU e Apple Virtualization no macOS/iOS.',
+    name: 'UTM',
+    queryBase: 'UTM virtual machine macOS Apple Silicon',
+    tutorialTitle: 'UTM no Mac: VMs ARM64 nativas e emulação x86_64',
+    deepDiveTitle: 'Comparando backend Virtualization.framework vs QEMU no UTM',
+    compareQuery: 'UTM vs Parallels vs VMware Fusion',
+    compareTitle: 'UTM grátis vs Parallels e VMware Fusion no macOS',
+  }),
+  orbstack: buildMedia({
+    category: 'desktop',
+    code: 'ORB',
+    accent: '#8b5cf6',
+    caption: 'Alternativa ultrarrápida ao Docker Desktop com VMs Linux nativas no macOS.',
+    name: 'OrbStack',
+    queryBase: 'OrbStack macOS Docker Linux VM',
+    tutorialTitle: 'OrbStack: containers e VMs Linux instantâneos no Mac (2026)',
+    deepDiveTitle: 'Como o OrbStack reduz uso de RAM e bateria vs Docker Desktop',
+    compareQuery: 'OrbStack vs Colima vs Docker Desktop 2026',
+    compareTitle: 'OrbStack vs Colima vs Docker Desktop em 2026',
+  }),
+  tart: buildMedia({
+    category: 'desktop',
+    code: 'TRT',
+    accent: '#f59e0b',
+    caption: 'VMs macOS e Linux em Apple Silicon voltadas a pipelines CI/CD automatizados.',
+    name: 'Tart',
+    queryBase: 'Tart Apple Silicon VM Cirrus Labs',
+    tutorialTitle: 'Tart CLI: VMs macOS descartáveis em CI/CD (Apple Silicon)',
+    deepDiveTitle: 'Integrando Tart com GitHub Actions e registries OCI',
+    compareQuery: 'Tart vs UTM vs Anka macOS CI',
+    compareTitle: 'Tart vs UTM vs Anka para runners macOS',
+  }),
+  lima: buildMedia({
+    category: 'desktop',
+    code: 'LMA',
+    accent: '#10b981',
+    caption: 'VMs Linux via CLI com compartilhamento automático de arquivos e port-forward.',
+    name: 'Lima',
+    queryBase: 'Lima virtual machines macOS Linux',
+    tutorialTitle: 'Lima VM: ambiente Linux leve para macOS com containerd',
+    deepDiveTitle: 'Templates YAML, vz/QEMU e integração Kubernetes no Lima',
+    compareQuery: 'Lima vs Colima vs OrbStack',
+    compareTitle: 'Lima vs Colima vs OrbStack para devs macOS',
+  }),
+  colima: buildMedia({
+    category: 'desktop',
+    code: 'CLM',
+    accent: '#06b6d4',
+    caption: 'Runtime de containers e Kubernetes em cima do Lima para macOS e Linux.',
+    name: 'Colima',
+    queryBase: 'Colima Docker macOS setup',
+    tutorialTitle: 'Colima: substituindo Docker Desktop em 5 minutos',
+    deepDiveTitle: 'Perfis Colima com Kubernetes (k3s), Rosetta e Apple vz',
+    compareQuery: 'Colima vs OrbStack vs Podman Desktop',
+    compareTitle: 'Colima vs OrbStack vs Podman Desktop (2026)',
+  }),
+  multipass: buildMedia({
+    category: 'desktop',
+    code: 'MPS',
+    accent: '#f97316',
+    caption: 'Provisionamento instantâneo de VMs Ubuntu pela Canonical via linha de comando.',
+    name: 'Canonical Multipass',
+    queryBase: 'Canonical Multipass Ubuntu VM',
+    tutorialTitle: 'Multipass: subindo VMs Ubuntu em segundos com cloud-init',
+    deepDiveTitle: 'Clusters locais K3s/MicroK8s usando Canonical Multipass',
+    compareQuery: 'Multipass vs Vagrant vs OrbStack',
+    compareTitle: 'Multipass vs Vagrant vs OrbStack para labs locais',
+  }),
+  vagrant: buildMedia({
+    category: 'desktop',
+    code: 'VGR',
+    accent: '#3b82f6',
+    caption: 'Pioneiro em ambientes reproduzíveis como código (Vagrantfile) multi-provider.',
+    name: 'HashiCorp Vagrant',
+    queryBase: 'HashiCorp Vagrant libvirt VirtualBox',
+    tutorialTitle: 'Vagrant: automação de labs multi-VM com Vagrantfile',
+    deepDiveTitle: 'Vagrant com providers KVM/libvirt, QEMU e VMware',
+    compareQuery: 'Vagrant vs Packer vs Multipass',
+    compareTitle: 'Vagrant vs Multipass vs Terraform para ambientes dev',
+  }),
+
+  // 21–30: MicroVMs, K8s, Cloud & Unix
+  'cloud-hypervisor': buildMedia({
+    category: 'microvm',
+    code: 'CHV',
+    accent: '#f59e0b',
+    caption: 'VMM moderno escrito em Rust para cargas cloud-native seguras sobre KVM.',
+    name: 'Cloud Hypervisor',
+    queryBase: 'Cloud Hypervisor Rust VMM KVM',
+    tutorialTitle: 'Cloud Hypervisor: o VMM em Rust por trás de sandboxes cloud',
+    deepDiveTitle: 'Por dentro do Cloud Hypervisor: do KVM até a VM em execução',
+    compareQuery: 'Cloud Hypervisor vs Firecracker vs QEMU',
+    compareTitle: 'Cloud Hypervisor vs Firecracker vs QEMU (2026)',
+  }),
+  'kata-containers': buildMedia({
+    category: 'k8s',
+    code: 'KTA',
+    accent: '#06b6d4',
+    caption: 'Containers com isolamento de hardware via microVM compatíveis com Kubernetes.',
+    name: 'Kata Containers',
+    queryBase: 'Kata Containers 4.0 Kubernetes sandbox',
+    officialChannel: 'https://www.youtube.com/@OpenInfraFoundation',
+    officialChannelLabel: 'OpenInfra Foundation (@OpenInfraFoundation)',
+    tutorialTitle: 'Kata Containers: isolando pods e agentes de IA em microVMs',
+    deepDiveTitle: 'Confidential computing com Intel TDX e AMD SEV-SNP no Kata',
+  }),
+  'talos-linux': buildMedia({
+    category: 'k8s',
+    code: 'TLS',
+    accent: '#f97316',
+    caption: 'SO Linux imutável e controlado por API ideal para clusters Kubernetes e KubeVirt.',
+    name: 'Talos Linux',
+    queryBase: 'Talos Linux Sidero KubeVirt TalosCon',
+    officialChannel: 'https://www.youtube.com/@TalosBySidero',
+    officialChannelLabel: 'Canal oficial Talos Linux (@TalosBySidero)',
+    tutorialTitle: 'Talos Linux em homelab e bare-metal: deploy via API',
+    deepDiveTitle: 'TalosCon 2026: Talos Hypervisor e arquitetura reativa COSI',
+  }),
+  'openshift-virtualization': buildMedia({
+    category: 'k8s',
+    code: 'OCP',
+    accent: '#ef4444',
+    caption: 'Virtualização corporativa Red Hat baseada em KubeVirt para modernização de VMs.',
+    name: 'OpenShift Virtualization',
+    queryBase: 'Red Hat OpenShift Virtualization 2026',
+    officialChannel: 'https://www.youtube.com/@OpenShift',
+    officialChannelLabel: 'Canal oficial Red Hat OpenShift (@OpenShift)',
+    tutorialTitle: 'OpenShift Virtualization: migrando VMs VMware para KubeVirt',
+    deepDiveTitle: 'Redes avançadas BGP, NMstate e live migration no OpenShift',
+  }),
+  ovirt: buildMedia({
+    category: 'hypervisor',
+    code: 'OVT',
+    accent: '#ef4444',
+    caption: 'Plataforma clássica open-source de gerenciamento centralizado KVM para datacenters.',
+    name: 'oVirt',
+    queryBase: 'oVirt KVM datacenter virtualization',
+    tutorialTitle: 'oVirt: gerenciamento de clusters KVM corporativos',
+    deepDiveTitle: 'Arquitetura oVirt Engine, Storage Domains e migração',
+    compareQuery: 'oVirt vs Proxmox vs OLVM',
+    compareTitle: 'oVirt vs Proxmox VE vs Oracle OLVM',
+  }),
+  opennebula: buildMedia({
+    category: 'hci',
+    code: 'ONE',
+    accent: '#0ea5e9',
+    caption: 'Cloud privada/edge open-source gerenciando KVM, LXC, Kubernetes e Firecracker.',
+    name: 'OpenNebula',
+    queryBase: 'OpenNebula private cloud KVM Firecracker',
+    officialChannel: 'https://www.youtube.com/@OpenNebula',
+    officialChannelLabel: 'Canal oficial OpenNebula (@OpenNebula)',
+    tutorialTitle: 'OpenNebula: montando cloud privada e edge com Sunstone',
+    deepDiveTitle: 'Orquestrando KVM e Firecracker com OpenNebula',
+  }),
+  cloudstack: buildMedia({
+    category: 'hci',
+    code: 'ACS',
+    accent: '#3b82f6',
+    caption: 'IaaS Apache multi-hypervisor (KVM, XCP-ng, VMware) voltada a provedores e telcos.',
+    name: 'Apache CloudStack',
+    queryBase: 'Apache CloudStack KVM IaaS',
+    officialChannel: 'https://www.youtube.com/@ApacheCloudStack',
+    officialChannelLabel: 'Canal oficial Apache CloudStack (@ApacheCloudStack)',
+    tutorialTitle: 'Apache CloudStack: IaaS open-source para clusters KVM',
+    deepDiveTitle: 'Multi-tenant, VPCs e automação no CloudStack',
+  }),
+  lxd: buildMedia({
+    category: 'k8s',
+    code: 'LXD',
+    accent: '#f97316',
+    caption: 'Gerenciador Canonical de containers de sistema e VMs integrado ao ecossistema Ubuntu.',
+    name: 'Canonical LXD',
+    queryBase: 'Canonical LXD containers VMs Ubuntu',
+    tutorialTitle: 'Canonical LXD: containers de sistema e VMs em cluster',
+    deepDiveTitle: 'LXD UI, storage ZFS/Ceph e snapshots incrementais',
+    compareQuery: 'LXD vs Incus 2026',
+    compareTitle: 'Canonical LXD vs Incus: qual adotar em 2026',
+  }),
+  bhyve: buildMedia({
+    category: 'desktop',
+    code: 'BHY',
+    accent: '#dc2626',
+    caption: 'Hipervisor leve nativo do FreeBSD com integração profunda ao ZFS e jails.',
+    name: 'FreeBSD bhyve',
+    queryBase: 'FreeBSD bhyve vm-bhyve ZFS',
+    tutorialTitle: 'FreeBSD bhyve com vm-bhyve: VMs Linux e Windows sobre ZFS',
+    deepDiveTitle: 'Pass-through PCIe, zvols e redes virtuais no bhyve',
+    compareQuery: 'bhyve vs KVM vs Proxmox',
+    compareTitle: 'FreeBSD bhyve vs Linux KVM em eficiência',
+  }),
+  smartos: buildMedia({
+    category: 'desktop',
+    code: 'SMS',
+    accent: '#06b6d4',
+    caption: 'SO illumos live-boot combinando ZFS, DTrace, Crossbow, Zones e VMs bhyve.',
+    name: 'SmartOS',
+    queryBase: 'SmartOS Triton DataCenter illumos bhyve',
+    tutorialTitle: 'SmartOS: boot em RAM com ZFS, Zones e bhyve',
+    deepDiveTitle: 'Triton DataCenter e arquitetura illumos em produção',
+    compareQuery: 'SmartOS vs OmniOS vs Proxmox',
+    compareTitle: 'SmartOS vs OmniOS vs Proxmox para ZFS + VMs',
+  }),
+
+  // 31–40: Legacy, HCI Vendors, NAS & Core Engines
+  'openvz-virtuozzo': buildMedia({
+    category: 'k8s',
+    code: 'OVZ',
+    accent: '#0ea5e9',
+    caption: 'Virtualização híbrida clássica de containers de SO e VMs KVM para provedores VPS.',
+    name: 'OpenVZ / Virtuozzo',
+    queryBase: 'Virtuozzo Hybrid Server OpenVZ',
+    officialChannel: 'https://www.youtube.com/@VirtuozzoInc',
+    officialChannelLabel: 'Canal oficial Virtuozzo (@VirtuozzoInc)',
+    tutorialTitle: 'Virtuozzo Hybrid Server e OpenVZ: containers e VMs para VPS',
+    deepDiveTitle: 'História e evolução do OpenVZ no mercado de hospedagem',
+  }),
+  vergeos: buildMedia({
+    category: 'hci',
+    code: 'VRG',
+    accent: '#14b8a6',
+    caption: 'Sistema operacional HCI com Virtual Data Centers (VDC), SDN e deduplicação nativa.',
+    name: 'VergeOS',
+    queryBase: 'VergeOS VergeIO VMware alternative',
+    officialChannel: 'https://www.youtube.com/@verge-io',
+    officialChannelLabel: 'Canal oficial VergeIO (@verge-io)',
+    tutorialTitle: 'VergeOS: Virtual Data Centers e migração de VMware',
+    deepDiveTitle: 'VSAN, SDN e snapshots instantâneos no VergeOS',
+  }),
+  'scale-hypercore': buildMedia({
+    category: 'hci',
+    code: 'SCL',
+    accent: '#10b981',
+    caption: 'HCI baseada em KVM voltada para edge computing, filiais e clusters autônomos.',
+    name: 'Scale Computing HyperCore',
+    queryBase: 'Scale Computing HyperCore HCI',
+    officialChannel: 'https://www.youtube.com/@ScaleComputing',
+    officialChannelLabel: 'Canal oficial Scale Computing (@ScaleComputing)',
+    tutorialTitle: 'Scale Computing HyperCore: HCI sem complexidade de SAN',
+    deepDiveTitle: 'Auto-healing e edge clusters com HyperCore e Fleet Manager',
+  }),
+  'hpe-vm-essentials': buildMedia({
+    category: 'hci',
+    code: 'HPE',
+    accent: '#10b981',
+    caption: 'Solução corporativa KVM da HPE com gestão unificada multi-hypervisor (Morpheus).',
+    name: 'HPE VM Essentials',
+    queryBase: 'HPE VM Essentials KVM Morpheus',
+    tutorialTitle: 'HPE VM Essentials: alternativa corporativa ao vSphere',
+    deepDiveTitle: 'Gerenciamento unificado KVM + ESXi no ecossistema HPE',
+    compareQuery: 'HPE VM Essentials vs Nutanix vs Proxmox',
+    compareTitle: 'HPE VM Essentials vs Nutanix AHV vs Proxmox',
+  }),
+  'truenas-scale-virt': buildMedia({
+    category: 'hci',
+    code: 'TNS',
+    accent: '#0ea5e9',
+    caption: 'NAS corporativo OpenZFS com virtualização KVM, Incus e apps containerizados.',
+    name: 'TrueNAS SCALE',
+    queryBase: 'TrueNAS SCALE Incus VM ZFS 2026',
+    officialChannel: 'https://www.youtube.com/@TrueNAS',
+    officialChannelLabel: 'Canal oficial TrueNAS (@TrueNAS)',
+    tutorialTitle: 'TrueNAS SCALE: VMs, Incus e pools OpenZFS em 2026',
+    deepDiveTitle: 'TrueNAS SCALE vs Unraid: ZFS vs arrays flexíveis',
+  }),
+  'unraid-virt': buildMedia({
+    category: 'hci',
+    code: 'UNR',
+    accent: '#f97316',
+    caption: 'SO popular de homelab/NAS combinando array flexível, ZFS, Docker e VMs KVM.',
+    name: 'Unraid OS',
+    queryBase: 'Unraid 7 VMs Docker ZFS',
+    officialChannel: 'https://www.youtube.com/@unraid',
+    officialChannelLabel: 'Canal oficial Unraid (@unraid)',
+    tutorialTitle: 'Unraid 7: guia completo de VMs KVM, GPU passthrough e Docker',
+    deepDiveTitle: 'Unraid vs TrueNAS SCALE em 2026: qual escolher',
+  }),
+  ganeti: buildMedia({
+    category: 'hypervisor',
+    code: 'GNT',
+    accent: '#22c55e',
+    caption: 'Gerenciador clássico de clusters KVM criado pelo Google com DRBD e automação CLI.',
+    name: 'Ganeti',
+    queryBase: 'Ganeti cluster KVM virtualization',
+    tutorialTitle: 'Ganeti: gerenciando clusters KVM replicados via CLI',
+    deepDiveTitle: 'Arquitetura Ganeti + DRBD para alta disponibilidade',
+    compareQuery: 'Ganeti vs Proxmox cluster',
+    compareTitle: 'Ganeti clássico vs Proxmox VE moderno',
+  }),
+  openstack: buildMedia({
+    category: 'hci',
+    code: 'OSK',
+    accent: '#ef4444',
+    caption: 'Plataforma aberta líder em clouds privadas IaaS de grande escala (Nova, Neutron, Cinder).',
+    name: 'OpenStack',
+    queryBase: 'OpenStack 2026 Kolla Ansible KVM',
+    officialChannel: 'https://www.youtube.com/@OpenInfraFoundation',
+    officialChannelLabel: 'OpenInfra Foundation (@OpenInfraFoundation)',
+    tutorialTitle: 'OpenStack com Kolla-Ansible: cloud privada passo a passo',
+    deepDiveTitle: 'Arquitetura OpenStack: Nova, Neutron, Cinder e Horizon',
+  }),
+  firecracker: buildMedia({
+    category: 'microvm',
+    code: 'FRC',
+    accent: '#f97316',
+    caption: 'VMM minimalista em Rust criado pela AWS para Lambda e Fargate com boot em ~125ms.',
+    name: 'Firecracker (AWS)',
+    queryBase: 'AWS Firecracker microVM Rust KVM',
+    tutorialTitle: 'AWS Firecracker: subindo microVMs em milissegundos',
+    deepDiveTitle: 'Como o Firecracker isola workloads serverless e agentes IA',
+    compareQuery: 'Firecracker vs Cloud Hypervisor vs gVisor',
+    compareTitle: 'Firecracker vs Cloud Hypervisor vs gVisor (2026)',
+  }),
+  qemu: buildMedia({
+    category: 'desktop',
+    code: 'QMU',
+    accent: '#fb923c',
+    caption: 'Emulador e virtualizador universal multi-arquitetura base de grande parte do ecossistema.',
+    name: 'QEMU',
+    queryBase: 'QEMU KVM emulator tutorial 2026',
+    tutorialTitle: 'QEMU/KVM: discos QCOW2, flags essenciais e snapshots',
+    deepDiveTitle: 'Emulando ARM64, RISC-V e x86_64 com TCG e aceleração',
+    compareQuery: 'QEMU vs Cloud Hypervisor vs Firecracker',
+    compareTitle: 'QEMU completo vs VMMs modernos minimalistas',
+  }),
+
+  // 41–53: Rust-vmm, Embedded, AI Sandboxes, Unikernels & Wasm
+  crosvm: buildMedia({
+    category: 'microvm',
+    code: 'CRS',
+    accent: '#34d399',
+    caption: 'VMM em Rust do Google usado no ChromeOS (Crostini) e Android Virtualization Framework.',
+    name: 'crosvm',
+    queryBase: 'crosvm Google Rust VMM ChromeOS Android',
+    tutorialTitle: 'crosvm: compilando e rodando VMs Linux leves em Rust',
+    deepDiveTitle: 'crosvm no ChromeOS e no Android Virtualization Framework',
+    compareQuery: 'crosvm vs Firecracker vs Cloud Hypervisor',
+    compareTitle: 'crosvm vs Firecracker vs Cloud Hypervisor',
+  }),
+  stratovirt: buildMedia({
+    category: 'microvm',
+    code: 'STV',
+    accent: '#ef4444',
+    caption: 'VMM unificado em Rust do openEuler/Huawei para serverless, containers e VMs padrão.',
+    name: 'StratoVirt',
+    queryBase: 'StratoVirt openEuler Rust VMM',
+    tutorialTitle: 'StratoVirt: microVMs e VMs padrão no ecossistema openEuler',
+    deepDiveTitle: 'Arquitetura leve e segurança em Rust do StratoVirt',
+    compareQuery: 'StratoVirt vs Firecracker vs QEMU',
+    compareTitle: 'StratoVirt vs Firecracker vs QEMU',
+  }),
+  libkrun: buildMedia({
+    category: 'microvm',
+    code: 'KRN',
+    accent: '#f59e0b',
+    caption: 'Biblioteca em Rust que embute microVMs KVM/HVF em runtimes de containers e apps.',
+    name: 'libkrun',
+    queryBase: 'libkrun microVM Podman krunvm',
+    tutorialTitle: 'libkrun e krunvm: transformando imagens OCI em microVMs',
+    deepDiveTitle: 'GPU passthrough no Apple Silicon com libkrun e krunkit',
+    compareQuery: 'libkrun vs Firecracker vs Kata Containers',
+    compareTitle: 'libkrun vs Kata Containers para isolamento local',
+  }),
+  jailhouse: buildMedia({
+    category: 'microvm',
+    code: 'JLH',
+    accent: '#eab308',
+    caption: 'Hipervisor de particionamento estático Tipo-1 da Siemens para tempo real e segurança.',
+    name: 'Jailhouse',
+    queryBase: 'Siemens Jailhouse hypervisor real-time',
+    tutorialTitle: 'Jailhouse: particionamento estático de CPUs em Linux',
+    deepDiveTitle: 'Casos industriais e tempo real com hipervisor Jailhouse',
+    compareQuery: 'Jailhouse vs ACRN vs Xen embedded',
+    compareTitle: 'Jailhouse vs ACRN vs Xen em sistemas embarcados',
+  }),
+  acrn: buildMedia({
+    category: 'microvm',
+    code: 'ACR',
+    accent: '#0284c7',
+    caption: 'Hipervisor embarcado open-source da Linux Foundation focado em IoT, indústria e edge.',
+    name: 'ACRN Hypervisor',
+    queryBase: 'Project ACRN hypervisor Linux Foundation',
+    tutorialTitle: 'Project ACRN: consolidando Linux e RTOS no mesmo hardware',
+    deepDiveTitle: 'Arquitetura ACRN para edge industrial e automotivo',
+    compareQuery: 'ACRN vs Jailhouse vs KVM real-time',
+    compareTitle: 'ACRN vs Jailhouse vs KVM PREEMPT_RT',
+  }),
+  gvisor: buildMedia({
+    category: 'k8s',
+    code: 'GVS',
+    accent: '#4285f4',
+    caption: 'Kernel em user-space (Sentry) do Google para sandboxing seguro de containers sem VM.',
+    name: 'gVisor',
+    queryBase: 'gVisor Google container sandbox runsc',
+    tutorialTitle: 'gVisor (runsc): isolando containers Docker e Kubernetes',
+    deepDiveTitle: 'Como o Sentry intercepta syscalls para bloquear escapes',
+    compareQuery: 'gVisor vs Kata Containers vs Firecracker',
+    compareTitle: 'gVisor vs Kata Containers vs Firecracker (2026)',
+  }),
+  'e2b-sandbox': buildMedia({
+    category: 'microvm',
+    code: 'E2B',
+    accent: '#fb923c',
+    caption: 'Sandboxes de microVM Firecracker open-source feitas para agentes de IA executarem código.',
+    name: 'E2B Sandbox',
+    queryBase: 'E2B sandbox Firecracker AI agents',
+    tutorialTitle: 'E2B Sandbox: código seguro para agentes de IA com Firecracker',
+    deepDiveTitle: 'Self-hosting E2B e ciclo de vida de microVMs efêmeras',
+    compareQuery: 'E2B vs Modal vs Daytona sandbox AI',
+    compareTitle: 'E2B vs alternativas de sandbox para agentes de IA',
+  }),
+  unikraft: buildMedia({
+    category: 'unikernel',
+    code: 'UNK',
+    accent: '#38bdf8',
+    caption: 'Framework modular para construir unikernels enxutos com boot sub-milissegundo.',
+    name: 'Unikraft',
+    queryBase: 'Unikraft unikernel kraftkit',
+    officialChannel: 'https://www.youtube.com/@unikraft',
+    officialChannelLabel: 'Canal oficial Unikraft (@unikraft)',
+    tutorialTitle: 'Unikraft + KraftKit: empacotando apps como unikernels',
+    deepDiveTitle: 'Scale-to-zero e cold start ultrabaixo com Unikraft',
+  }),
+  mirageos: buildMedia({
+    category: 'unikernel',
+    code: 'MRG',
+    accent: '#a855f7',
+    caption: 'Biblioteca unikernel pioneira em OCaml que gera binários mínimos e memory-safe.',
+    name: 'MirageOS',
+    queryBase: 'MirageOS OCaml unikernel',
+    tutorialTitle: 'MirageOS: compilando serviços de rede seguros em OCaml',
+    deepDiveTitle: 'Superfície mínima de ataque com unikernels MirageOS',
+    compareQuery: 'MirageOS vs Unikraft vs OSv',
+    compareTitle: 'MirageOS vs Unikraft vs OSv: comparação de unikernels',
+  }),
+  'nanos-unikernel': buildMedia({
+    category: 'unikernel',
+    code: 'NNS',
+    accent: '#c084fc',
+    caption: 'Unikernel open-source da NanoVMs focado em rodar binários ELF/Linux sem alterações.',
+    name: 'Nanos (NanoVMs)',
+    queryBase: 'Nanos unikernel OPS NanoVMs',
+    tutorialTitle: 'Nanos + OPS: rodando apps Go, Rust e Node como unikernels',
+    deepDiveTitle: 'Deploy de unikernels Nanos em cloud e KVM local',
+    compareQuery: 'Nanos unikernel vs Docker vs Unikraft',
+    compareTitle: 'Nanos unikernel vs containers Docker em segurança',
+  }),
+  'osv-unikernel': buildMedia({
+    category: 'unikernel',
+    code: 'OSV',
+    accent: '#818cf8',
+    caption: 'Unikernel clássico voltado a aplicações JVM, Python e C/C++ com baixa latência.',
+    name: 'OSv',
+    queryBase: 'OSv unikernel JVM cloud',
+    tutorialTitle: 'OSv: executando serviços JVM e C++ em unikernel dedicado',
+    deepDiveTitle: 'Arquitetura sem troca de contexto do OSv',
+    compareQuery: 'OSv vs Unikraft vs Nanos',
+    compareTitle: 'OSv vs Unikraft vs Nanos em workloads modernos',
+  }),
+  wasmer: buildMedia({
+    category: 'unikernel',
+    code: 'WSM',
+    accent: '#8b5cf6',
+    caption: 'Runtime WebAssembly/WASI universal com sandboxing leve e execução serverless/edge.',
+    name: 'Wasmer',
+    queryBase: 'Wasmer WebAssembly WASI runtime 2026',
+    tutorialTitle: 'Wasmer: executando módulos Wasm e WASIX fora do navegador',
+    deepDiveTitle: 'Sandboxing Wasm vs containers Linux para edge e plugins',
+    compareQuery: 'Wasmer vs Wasmtime vs WasmEdge',
+    compareTitle: 'Wasmer vs Wasmtime vs WasmEdge (2026)',
+  }),
+  wasmedge: buildMedia({
+    category: 'unikernel',
+    code: 'WSE',
+    accent: '#6366f1',
+    caption: 'Runtime WebAssembly CNCF focado em cloud-native, Kubernetes, edge e inferência IA.',
+    name: 'WasmEdge (CNCF)',
+    queryBase: 'WasmEdge CNCF Kubernetes AI WASI-NN',
+    tutorialTitle: 'WasmEdge: rodando WebAssembly + IA (WASI-NN) em Kubernetes',
+    deepDiveTitle: 'Integração WasmEdge com containerd, crun e edge devices',
+    compareQuery: 'WasmEdge vs Wasmer vs Docker Wasm',
+    compareTitle: 'WasmEdge vs Wasmer vs Docker+Wasm (2026)',
+  }),
+
+  // 54–65: Enterprise HCI, Linux Web UIs & BSD/illumos/Unix
+  'sangfor-hci': buildMedia({
+    category: 'hci',
+    code: 'SGF',
+    accent: '#3b82f6',
+    caption: 'Plataforma HCI corporativa integrando computação, storage, rede e segurança nativa.',
+    name: 'Sangfor HCI',
+    queryBase: 'Sangfor HCI VMware replacement',
+    officialChannel: 'https://www.youtube.com/@sangformea',
+    officialChannelLabel: 'Canal Sangfor (@sangformea)',
+    tutorialTitle: 'Sangfor HCI: arquitetura, virtualização e segurança integrada',
+    deepDiveTitle: 'Migração VMware para Sangfor HCI e recuperação de desastres',
+  }),
+  'smartx-hci': buildMedia({
+    category: 'hci',
+    code: 'SMX',
+    accent: '#0ea5e9',
+    caption: 'Infraestrutura hiperconvergente corporativa baseada em ELF/KVM com storage distribuído.',
+    name: 'SmartX HCI',
+    queryBase: 'SmartX HCI ELF virtualization',
+    officialChannel: 'https://www.youtube.com/@SmartXTerminal',
+    officialChannelLabel: 'Canal oficial SmartX (@SmartXTerminal)',
+    tutorialTitle: 'SmartX HCI & ELF: virtualização KVM de alta performance',
+    deepDiveTitle: 'SmartX ZBS storage distribuído e migração corporativa',
+  }),
+  arcfra: buildMedia({
+    category: 'hci',
+    code: 'ARF',
+    accent: '#6366f1',
+    caption: 'Sistema operacional de cloud corporativa unificando VMs KVM, Kubernetes e rede SDN.',
+    name: 'Arcfra',
+    queryBase: 'Arcfra Cloud OS VMware alternative',
+    officialChannel: 'https://www.youtube.com/@Arcfra',
+    officialChannelLabel: 'Canal oficial Arcfra (@Arcfra)',
+    tutorialTitle: 'Arcfra Cloud OS: alternativa full-stack ao VMware Cloud Foundation',
+    deepDiveTitle: 'Arcfra VMs + Kubernetes Engine em cluster único',
+  }),
+  platform9: buildMedia({
+    category: 'hci',
+    code: 'PF9',
+    accent: '#06b6d4',
+    caption: 'Private Cloud Director gerenciado como SaaS para KVM, VMware exit e Kubernetes.',
+    name: 'Platform9',
+    queryBase: 'Platform9 Private Cloud Director KVM',
+    officialChannel: 'https://www.youtube.com/@Platform9',
+    officialChannelLabel: 'Canal oficial Platform9 (@Platform9)',
+    tutorialTitle: 'Platform9 Private Cloud Director: substituindo vSphere',
+    deepDiveTitle: 'Operação gerenciada de KVM e Kubernetes multi-cluster',
+  }),
+  'starwind-vsan': buildMedia({
+    category: 'hci',
+    code: 'SWV',
+    accent: '#14b8a6',
+    caption: 'Armazenamento definido por software e HCA para Hyper-V, ESXi, KVM e Proxmox.',
+    name: 'StarWind VSAN',
+    queryBase: 'StarWind VSAN Proxmox Hyper-V cluster',
+    tutorialTitle: 'StarWind VSAN em clusters de 2 nós (Hyper-V e Proxmox)',
+    deepDiveTitle: 'Replicação síncrona sem SAN dedicada com StarWind',
+    compareQuery: 'StarWind VSAN vs Ceph vs vSAN',
+    compareTitle: 'StarWind VSAN vs Ceph vs VMware vSAN',
+  }),
+  'oracle-olvm': buildMedia({
+    category: 'hypervisor',
+    code: 'OLV',
+    accent: '#dc2626',
+    caption: 'Gerenciador corporativo KVM baseado em oVirt com hard partitioning para Oracle DB.',
+    name: 'Oracle OLVM',
+    queryBase: 'Oracle Linux Virtualization Manager OLVM',
+    tutorialTitle: 'Oracle OLVM: instalação do engine e hosts KVM corporativos',
+    deepDiveTitle: 'Hard partitioning e economia de licenciamento Oracle DB',
+    compareQuery: 'Oracle OLVM vs Proxmox vs VMware',
+    compareTitle: 'Oracle OLVM vs VMware ESXi e Proxmox VE',
+  }),
+  'cockpit-machines': buildMedia({
+    category: 'k8s',
+    code: 'CKP',
+    accent: '#3b82f6',
+    caption: 'Interface web ultraleve nativa Linux para gerenciar VMs KVM/libvirt na porta 9090.',
+    name: 'Cockpit Machines',
+    queryBase: 'Cockpit Machines KVM Linux web UI',
+    tutorialTitle: 'Cockpit + Machines: gerenciando VMs KVM direto no navegador',
+    deepDiveTitle: 'Administração single-node ultraleve com systemd e Cockpit',
+    compareQuery: 'Cockpit Machines vs Proxmox VE',
+    compareTitle: 'Cockpit Machines vs Proxmox VE para homelabs',
+  }),
+  omnios: buildMedia({
+    category: 'desktop',
+    code: 'OMN',
+    accent: '#f59e0b',
+    caption: 'SO servidor illumos LTS com ZFS, Boot Environments, DTrace, Zones e bhyve.',
+    name: 'OmniOS',
+    queryBase: 'OmniOS illumos ZFS bhyve Zones',
+    tutorialTitle: 'OmniOS: instalando servidor ZFS com Zones e VMs bhyve',
+    deepDiveTitle: 'Gerenciando guests bhyve e Zones com zad no OmniOS',
+    compareQuery: 'OmniOS vs SmartOS vs FreeBSD',
+    compareTitle: 'OmniOS vs SmartOS vs FreeBSD para ZFS/bhyve',
+  }),
+  'openbsd-vmm': buildMedia({
+    category: 'desktop',
+    code: 'OBV',
+    accent: '#eab308',
+    caption: 'Hipervisor minimalista auditado por segurança integrado ao sistema base OpenBSD.',
+    name: 'OpenBSD vmm / vmd',
+    queryBase: 'OpenBSD vmm vmd vmctl tutorial',
+    tutorialTitle: 'OpenBSD vmm/vmd: criando VMs headless seguras com vmctl',
+    deepDiveTitle: 'Segurança, pledge/unveil e configuração /etc/vm.conf',
+    compareQuery: 'OpenBSD vmm vs FreeBSD bhyve',
+    compareTitle: 'OpenBSD vmm vs FreeBSD bhyve',
+  }),
+  'netbsd-nvmm': buildMedia({
+    category: 'desktop',
+    code: 'NBN',
+    accent: '#f97316',
+    caption: 'Acelerador de virtualização em kernel do NetBSD integrado diretamente ao QEMU.',
+    name: 'NetBSD NVMM',
+    queryBase: 'NetBSD NVMM QEMU virtualization',
+    tutorialTitle: 'NetBSD NVMM: acelerando VMs com QEMU (-accel nvmm)',
+    deepDiveTitle: 'Arquitetura limpa do driver NVMM e libnvmm em userland',
+    compareQuery: 'NetBSD NVMM vs KVM vs bhyve',
+    compareTitle: 'NetBSD NVMM vs Linux KVM e FreeBSD bhyve',
+  }),
+  'ibm-powervm': buildMedia({
+    category: 'hypervisor',
+    code: 'PVM',
+    accent: '#2563eb',
+    caption: 'Hipervisor histórico de missão crítica para servidores IBM Power (AIX, IBM i e Linux).',
+    name: 'IBM PowerVM',
+    queryBase: 'IBM PowerVM LPAR VIOS Power10',
+    tutorialTitle: 'IBM PowerVM: fundamentos de LPAR, VIOS e micro-partitioning',
+    deepDiveTitle: 'Live Partition Mobility em chassis IBM Power10',
+    compareQuery: 'IBM PowerVM vs VMware ESXi enterprise',
+    compareTitle: 'IBM PowerVM vs virtualização x86 corporativa',
+  }),
+  'solaris-zones': buildMedia({
+    category: 'desktop',
+    code: 'SLZ',
+    accent: '#ef4444',
+    caption: 'Pioneira virtualização em nível de SO no Oracle Solaris com Branded e Kernel Zones.',
+    name: 'Oracle Solaris Zones',
+    queryBase: 'Oracle Solaris 11 Zones Kernel Zones',
+    tutorialTitle: 'Oracle Solaris Zones: criando containers e Kernel Zones',
+    deepDiveTitle: 'Branded Zones para consolidar ambientes legados Solaris 10',
+    compareQuery: 'Solaris Zones vs Linux containers LXC',
+    compareTitle: 'Solaris Zones: como inspiraram containers modernos',
+  }),
+  'proxmox-backup-server': buildMedia({
+    category: 'hypervisor',
+    code: 'PBS',
+    accent: '#f97316',
+    caption: 'Backup incremental com deduplicação global, criptografia e verificação para Proxmox VE.',
+    name: 'Proxmox Backup Server',
+    queryBase: 'Proxmox Backup Server PBS setup',
+    officialChannel: 'https://www.youtube.com/@ProxmoxVE',
+    officialChannelLabel: 'Canal oficial Proxmox VE (@ProxmoxVE)',
+    tutorialTitle: 'Proxmox Backup Server (PBS): instalação, datastores e sync (2026)',
+    deepDiveTitle: 'Deduplicação, verificação e backups imutáveis no PBS',
+  }),
+};
+
+export function getVirtualizationMedia(id: string): VirtualizationMediaEntry | undefined {
+  return VIRTUALIZATION_MEDIA[id];
+}
+
+const STACK_TAG_DESCRIPTIONS: Record<string, string> = {
+  'Bare-metal': 'Execução direta em servidor físico sem sistema operacional intermediário.',
+  'Hypervisor': 'Camada de virtualização para hospedar múltiplas máquinas virtuais isoladas.',
+  'KVM': 'Kernel-based Virtual Machine nativa do kernel Linux com aceleração por hardware.',
+  'LXC': 'Containers de sistema Linux leves compartilhando o kernel do host.',
+  'HCI': 'Infraestrutura hiperconvergente unificando computação, rede e armazenamento.',
+  'Xen': 'Hipervisor Tipo-1 maduro focado em estabilidade e isolamento corporativo.',
+  'Enterprise': 'Recursos voltados a ambientes corporativos e operação crítica.',
+  'Kernel': 'Integração direta com subsistemas de virtualização no núcleo do SO.',
+  'Linux': 'Ecossistema e ferramentas nativas do sistema operacional Linux.',
+  'Containers': 'Execução isolada de cargas em nível de sistema operacional.',
+  'Cluster': 'Agrupamento de múltiplos nós para coordenação e resiliência.',
+  'Moderno': 'Arquitetura recente orientada a automação e nuvem.',
+  'Kubernetes': 'Orquestração declarativa de cargas em clusters Kubernetes.',
+  'KubeVirt': 'Execução de máquinas virtuais KVM gerenciadas como objetos Kubernetes.',
+  'Cloud-Native': 'Projetado para integração com APIs, automação e pipelines modernos.',
+  'CNCF': 'Projeto pertencente ao ecossistema Cloud Native Computing Foundation.',
+  'Pago': 'Solução comercial com licenciamento ou assinatura proprietária.',
+  'Desktop': 'Voltado a estações de trabalho locais e desenvolvimento.',
+  'Tipo-2': 'Executado sobre um sistema operacional hospedeiro existente.',
+  'Grátis': 'Disponível gratuitamente conforme política de licenciamento oficial.',
+  'Lab': 'Indicado para testes, estudos e laboratórios locais.',
+  'Tipo-1': 'Hipervisor nativo executado diretamente sobre o hardware.',
+  'Windows': 'Suporte e integração com o ecossistema Microsoft Windows.',
+  'Híbrido': 'Conecta infraestrutura local a serviços em nuvem.',
+  'Microsoft': 'Tecnologia mantida ou integrada à plataforma Microsoft.',
+  'Community': 'Edição comunitária disponibilizada para avaliação e uso.',
+  'Open Source': 'Código-fonte aberto com inspeção e contribuição pública.',
+  'Multiplataforma': 'Compatível com múltiplos sistemas operacionais hospedeiros.',
+  'macOS': 'Voltado ao ambiente desktop ou CI/CD em Apple macOS.',
+  'QEMU': 'Emulador e virtualizador universal multi-arquitetura.',
+  'Apple Silicon': 'Suporte otimizado para processadores ARM64 da Apple.',
+  'Linux VMs': 'Execução otimizada de máquinas virtuais Linux no host.',
+  'CI/CD': 'Adequado para automação de builds e pipelines contínuos.',
+  'CLI': 'Operação e automação diretamente pela linha de comando.',
+  'Lima': 'Baseado em instâncias Lima para virtualização Linux leve.',
+  'Ubuntu': 'Integração direta com imagens e ferramentas Ubuntu.',
+  'IaC': 'Provisionamento reproduzível via arquivos de infraestrutura como código.',
+  'Multi-provider': 'Compatível com diferentes backends de virtualização.',
+  'MicroVM': 'Máquinas virtuais ultraleves com boot rápido e isolamento de hardware.',
+  'Rust': 'Implementado em Rust com foco em segurança de memória e baixo overhead.',
+  'Segurança': 'Ênfase em isolamento forte e redução da superfície de ataque.',
+  'Imutável': 'Sistema operacional com imagem controlada por API e sem mutações manuais.',
+  'Clássico': 'Tecnologia consolidada com longo histórico em produção.',
+  'Cloud': 'Orientado à construção ou operação de nuvens privadas/públicas.',
+  'Firecracker': 'Integração ou base no VMM minimalista Firecracker.',
+  'Edge': 'Adequado para implantação em borda e locais remotos.',
+  'IaaS': 'Infraestrutura como serviço com provisionamento multi-recurso.',
+  'Multi-hypervisor': 'Capaz de gerenciar mais de um motor de virtualização.',
+  'Apache': 'Projeto governado sob a fundação Apache Software Foundation.',
+  'Canonical': 'Mantido ou integrado ao ecossistema da Canonical.',
+  'BSD': 'Baseado ou integrado à família de sistemas operacionais BSD.',
+  'ZFS': 'Integração com recursos avançados do sistema de arquivos OpenZFS.',
+  'Leve': 'Baixo consumo de memória e recursos do sistema hospedeiro.',
+  'illumos': 'Baseado no kernel aberto illumos (derivado do OpenSolaris).',
+  'Zones': 'Virtualização nativa de sistema operacional via Zones.',
+  'bhyve': 'Hipervisor leve nativo dos sistemas FreeBSD e illumos.',
+  'VPS': 'Voltado a hospedagem de servidores privados virtuais.',
+  'SDN': 'Suporte a redes definidas por software.',
+  'NAS': 'Combina armazenamento em rede com execução de cargas virtuais.',
+  'Incus': 'Integração com o gerenciador de containers e VMs Incus.',
+  'Docker': 'Suporte à execução de containers Docker no mesmo host.',
+  'HPE': 'Solução enterprise do portfólio Hewlett Packard Enterprise.',
+  'Automação': 'Foco em operação programável e provisionamento automatizado.',
+  'Serverless': 'Adequado para cargas efêmeras com inicialização ultrarrápida.',
+  'Emulação': 'Permite executar arquiteturas de CPU diferentes da hospedeira.',
+  'Cross-platform': 'Disponível e utilizável em múltiplas plataformas e arquiteturas.',
+  'Tempo Real': 'Projetado para cargas determinísticas de baixa latência.',
+  'Embarcado': 'Orientado a sistemas industriais, dedicados ou restritos.',
+  'IoT': 'Aplicável a gateways e dispositivos de Internet das Coisas.',
+  'Linux Foundation': 'Projeto hospedado pela Linux Foundation.',
+  'Google': 'Criado ou mantido originalmente por equipes do Google.',
+  'Sandbox': 'Ambiente restrito para execução segura e isolada de código.',
+  'AI Sandbox': 'Isolamento seguro para código executado por agentes de IA.',
+  'Unikernel': 'Imagem única mínima combinando aplicação e núcleo necessário.',
+  'OCaml': 'Construído utilizando a linguagem funcional tipada OCaml.',
+  'JVM': 'Otimizado para aplicações executadas na Java Virtual Machine.',
+  'Wasm': 'Baseado no padrão portátil WebAssembly.',
+  'Storage': 'Recursos avançados de armazenamento virtualizado ou distribuído.',
+  'Hyper-V': 'Integração ou compatibilidade com Microsoft Hyper-V.',
+  'Proxmox': 'Integração ou compatibilidade com ambientes Proxmox VE.',
+  'oVirt': 'Baseado no projeto aberto de gerenciamento KVM oVirt.',
+  'Oracle': 'Mantido ou integrado ao ecossistema Oracle.',
+  'Web UI': 'Gerenciamento visual acessível diretamente via navegador.',
+  'Minimalista': 'Arquitetura enxuta com escopo reduzido e auditável.',
+  'IBM Power': 'Dedicado à arquitetura corporativa IBM Power Systems.',
+  'Unix': 'Pertencente à tradição de sistemas operacionais Unix.',
+  'SaaS-Managed': 'Plano de controle operado como serviço gerenciado.',
+};
+
+function deriveAudiences(platform: Platform) {
+  const parts = (platform.targetAudience || '')
+    .split(/,\s*|\s+e\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (parts.length === 0) return undefined;
+
+  return parts.map((title, idx) => ({
+    title,
+    description:
+      idx === 0
+        ? platform.focus
+        : `Cenários típicos incluem: ${platform.examples}.`,
+  }));
+}
+
+function deriveSupportedStacks(platform: Platform) {
+  const seen = new Set<string>();
+  const stacks: { name: string; description: string }[] = [];
+
+  for (const tag of platform.subcategories || []) {
+    if (!tag || seen.has(tag)) continue;
+    seen.add(tag);
+    stacks.push({
+      name: tag,
+      description: STACK_TAG_DESCRIPTIONS[tag] || `Categoria técnica associada a ${platform.name}.`,
+    });
+  }
+
+  return stacks.length > 0 ? stacks : undefined;
+}
+
+function deriveDeployDetails(platform: Platform) {
+  const methods = platform.deployMethods;
+  if (!methods) return platform.deployDetails;
+
+  const existing = platform.deployDetails ?? {};
+  const next: NonNullable<Platform['deployDetails']> = { ...existing };
+  const firstCmd = platform.commands?.[0]?.command;
+  const cliScript = platform.installCommand || firstCmd;
+
+  if (methods.cli && !next.cli) {
+    next.cli = {
+      description: `Operação via linha de comando para ${platform.name}.`,
+      ...(cliScript ? { script: cliScript } : {}),
+    };
+  }
+  if (methods.ftp && !next.ftp) {
+    next.ftp = {
+      description: `Transferência de imagens, ISOs ou arquivos de configuração via SFTP/SSH.`,
+    };
+  }
+  if (methods.upload && !next.upload) {
+    next.upload = {
+      description: `Envio de imagens, ISOs ou templates usando o painel ou portal oficial.`,
+    };
+  }
+  if (methods.autoDeploy && !next.autoDeploy) {
+    next.autoDeploy = {
+      description: `Suporte a provisionamento automatizado conforme fluxo documentado pela plataforma.`,
+    };
+  }
+  if (methods.dragNDrop && !next.dragNDrop) {
+    next.dragNDrop = {
+      description: `Suporte a importação ou ação visual direta na interface.`,
+    };
+  }
+
+  return Object.keys(next).length > 0 ? next : undefined;
+}
+
+export function attachVirtualizationMedia(platforms: Platform[]): Platform[] {
+  return platforms.map((platform) => {
+    const media = VIRTUALIZATION_MEDIA[platform.id];
+    const audiences = platform.audiences && platform.audiences.length > 0
+      ? platform.audiences
+      : deriveAudiences(platform);
+    const supportedStacks = platform.supportedStacks && platform.supportedStacks.length > 0
+      ? platform.supportedStacks
+      : deriveSupportedStacks(platform);
+    const deployDetails = deriveDeployDetails(platform);
+    const deployDescription = platform.deployDescription || platform.implementationGuide;
+
+    return {
+      ...platform,
+      audiences,
+      supportedStacks,
+      deployDetails,
+      deployDescription,
+      ...(media
+        ? {
+            visualCategory: platform.visualCategory ?? media.visualCategory,
+            brandCode: platform.brandCode ?? media.brandCode,
+            accentHex: platform.accentHex ?? media.accentHex,
+            imageCaption: platform.imageCaption ?? media.imageCaption,
+            officialVideoChannelUrl: platform.officialVideoChannelUrl ?? media.officialVideoChannelUrl,
+            videos: platform.videos && platform.videos.length > 0 ? platform.videos : media.videos,
+          }
+        : {}),
+    };
+  });
+}

@@ -1,5 +1,6 @@
 {
   "name": "Chimera Host Hub",
-  "description": "O hub definitivo para infraestrutura self-hosted, virtualização e IA. Inclui Tabela Inteligente, Simulador de Hardware Real-time e Guia de Desenvolvimento No-Code.",
-  "requestFramePermissions": []
+  "description": "O hub definitivo para infraestrutura self-hosted, virtualização, agentes autônomos e LLMs. Inclui Tabela Inteligente, Simulador de Hardware, Catálogo com Downloads e Glossário Técnico Completo de LLMs e Fabricantes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

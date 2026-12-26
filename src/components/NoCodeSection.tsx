@@ -1,28 +1,62 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { NO_CODE_PLATFORMS } from '../noCodeData';
-import { Search, ExternalLink, Sparkles, Zap, Cpu, Info, Github, Terminal, Monitor, RefreshCw, CheckCircle2 } from 'lucide-react';
+import { Search, ExternalLink, Sparkles, Zap, Cpu, Info, Github, Terminal, Monitor, RefreshCw, CheckCircle2, Star, Wifi, WifiOff } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useFavorites } from './FavoritesContext';
+import { offlineCache } from '../lib/offlineCache';
+import { NoCodePlatform } from '../types';
 
 export const NoCodeSection: React.FC = () => {
   const [search, setSearch] = useState('');
-  const [platformsState, setPlatformsState] = useState(NO_CODE_PLATFORMS);
+  const [platformsState, setPlatformsState] = useState<NoCodePlatform[]>(NO_CODE_PLATFORMS);
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncProgress, setSyncProgress] = useState(0);
   const [lastSync, setLastSync] = useState<string | null>(null);
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const [isOnline, setIsOnline] = useState(() => offlineCache.isOnline());
+
+  const cacheKey = 'no_code_platforms';
+
+  useEffect(() => {
+    const unsubscribe = offlineCache.onConnectivityChange((status) => {
+      setIsOnline(status);
+    });
+    return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const loadCache = async () => {
+      const cached = await offlineCache.getCachedPlatformsList<NoCodePlatform>(cacheKey, NO_CODE_PLATFORMS);
+      if (active) {
+        setPlatformsState(cached);
+        const savedSyncTime = offlineCache.getSyncTime(cacheKey);
+        if (savedSyncTime) {
+          setLastSync(savedSyncTime);
+        }
+      }
+    };
+    loadCache();
+    return () => {
+      active = false;
+    };
+  }, [cacheKey]);
 
   const cloudPlatforms = useMemo(() => {
-    return platformsState.filter(p => !p.isLocal && (
-      p.name.toLowerCase().includes(search.toLowerCase()) ||
-      p.description.toLowerCase().includes(search.toLowerCase()) ||
-      p.category.toLowerCase().includes(search.toLowerCase())
+    const list = Array.isArray(platformsState) ? platformsState : [];
+    return list.filter(p => p && typeof p === 'object' && p.name && !p.isLocal && (
+      (p.name || '').toLowerCase().includes(search.toLowerCase()) ||
+      (p.description || '').toLowerCase().includes(search.toLowerCase()) ||
+      (p.category || '').toLowerCase().includes(search.toLowerCase())
     ));
   }, [search, platformsState]);
 
   const localPlatforms = useMemo(() => {
-    return platformsState.filter(p => p.isLocal && (
-      p.name.toLowerCase().includes(search.toLowerCase()) ||
-      p.description.toLowerCase().includes(search.toLowerCase()) ||
-      p.category.toLowerCase().includes(search.toLowerCase())
+    const list = Array.isArray(platformsState) ? platformsState : [];
+    return list.filter(p => p && typeof p === 'object' && p.name && p.isLocal && (
+      (p.name || '').toLowerCase().includes(search.toLowerCase()) ||
+      (p.description || '').toLowerCase().includes(search.toLowerCase()) ||
+      (p.category || '').toLowerCase().includes(search.toLowerCase())
     ));
   }, [search, platformsState]);
 
@@ -46,7 +80,12 @@ export const NoCodeSection: React.FC = () => {
       const data = await response.json();
       setPlatformsState(data.platforms);
       setSyncProgress(100);
-      setLastSync(new Date().toLocaleTimeString());
+      
+      const syncTime = new Date().toLocaleTimeString();
+      setLastSync(syncTime);
+      
+      // Save data to offline cache
+      await offlineCache.cachePlatformsList(cacheKey, data.platforms);
     } catch (error) {
       console.error('Erro na sincronização:', error);
       setSyncProgress(100);
@@ -81,6 +120,13 @@ export const NoCodeSection: React.FC = () => {
           </div>
         </div>
         <div className="flex gap-2">
+          <button
+            onClick={() => toggleFavorite(platform.id, platform.name)}
+            className="p-2 rounded-lg bg-zinc-900 text-zinc-500 hover:text-emerald-500 hover:bg-emerald-500/10 transition-all group/fav relative z-10"
+            title={isFavorite(platform.id) ? 'Remover dos Favoritos' : 'Adicionar aos Favoritos'}
+          >
+            <Star className={`w-4 h-4 transition-all ${isFavorite(platform.id) ? 'text-amber-500 fill-amber-500 scale-110' : 'text-zinc-500 group-hover/fav:text-zinc-400'}`} />
+          </button>
           {platform.repoUrl && (
             <a 
               href={platform.repoUrl} 
@@ -151,7 +197,7 @@ export const NoCodeSection: React.FC = () => {
 
   return (
     <div className="w-full space-y-12">
-      <div className="bg-emerald-500/5 border border-emerald-500/10 p-6 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-emerald-500/5 border border-emerald-500/10 p-6 rounded-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-emerald-500 font-bold text-sm uppercase tracking-widest">
             <Sparkles className="w-4 h-4" /> Desenvolvimento No-Code & IA 2026
@@ -161,9 +207,19 @@ export const NoCodeSection: React.FC = () => {
           </p>
         </div>
         
-        <div className="flex flex-col items-end gap-3 shrink-0">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto">
+          {/* Badge de status offline/online */}
+          <div className={`px-4 py-2.5 rounded-xl border text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-1.5 h-10 ${
+            isOnline 
+              ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' 
+              : 'bg-amber-500/10 text-amber-500 border-amber-500/20 animate-pulse'
+          }`}>
+            {isOnline ? <Wifi className="w-3.5 h-3.5 text-emerald-500" /> : <WifiOff className="w-3.5 h-3.5 text-amber-500" />}
+            <span>{isOnline ? 'Conectado' : 'Modo Offline (Cache)'}</span>
+          </div>
+
           {isSyncing ? (
-            <div className="w-48 h-10 bg-zinc-900 rounded-xl border border-zinc-800 overflow-hidden relative flex items-center px-4">
+            <div className="w-full sm:w-48 h-10 bg-zinc-900 rounded-xl border border-zinc-800 overflow-hidden relative flex items-center px-4">
               <motion.div 
                 className="absolute left-0 top-0 bottom-0 bg-emerald-500/20 border-r border-emerald-500/50"
                 initial={{ width: 0 }}
@@ -176,14 +232,20 @@ export const NoCodeSection: React.FC = () => {
           ) : (
             <button 
               onClick={handleSync}
-              className="px-6 py-3 bg-emerald-500 text-zinc-950 rounded-xl text-xs font-bold hover:bg-emerald-400 transition-all flex items-center gap-2 active:scale-95 shadow-lg shadow-emerald-500/10"
+              disabled={!isOnline}
+              className={`px-6 py-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95 h-10 shadow-lg ${
+                isOnline 
+                  ? 'bg-emerald-500 text-zinc-950 hover:bg-emerald-400 shadow-emerald-500/10 cursor-pointer' 
+                  : 'bg-zinc-850 text-zinc-500 border border-zinc-800 cursor-not-allowed'
+              }`}
+              title={isOnline ? 'Sincronizar métricas em tempo real' : 'Sincronização desabilitada em modo offline'}
             >
               <RefreshCw className="w-4 h-4" /> Atualizar Métricas
             </button>
           )}
           {lastSync && !isSyncing && (
-            <div className="flex items-center gap-2 text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
-              <CheckCircle2 className="w-3 h-3 text-emerald-500" /> Atualizado às {lastSync}
+            <div className="flex items-center justify-center gap-2 text-[10px] font-bold text-zinc-500 uppercase tracking-widest h-10 px-2">
+              <CheckCircle2 className="w-3 h-3 text-emerald-500" /> Cache Sincronizado às {lastSync}
             </div>
           )}
         </div>

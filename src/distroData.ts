@@ -1,6 +1,8 @@
 import { Platform } from './types';
+import { EXTRA_DISTRO_PLATFORMS } from './distroDataExtra';
+import { attachDistroMedia } from './distroMedia';
 
-export const DISTRO_PLATFORMS: Platform[] = [
+const BASE_DISTRO_PLATFORMS: Platform[] = [
   {
     id: 'alpine-linux',
     position: 1,
@@ -68,7 +70,17 @@ export const DISTRO_PLATFORMS: Platform[] = [
     deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
     deployDetails: {
       cli: { description: 'Gerenciamento via API/talosctl.', script: 'talosctl apply-config --file <config.yaml>' }
-    }
+    },
+    implementationGuide: 'Sem SSH nem shell local; provisione e atualize declarativamente via talosctl e arquivos YAML.',
+    commands: [
+      { title: 'Aplicar config', command: 'talosctl apply-config --insecure --nodes <ip> --file controlplane.yaml', description: 'Configura o nó remotamente via API.' },
+      { title: 'Dashboard em tempo real', command: 'talosctl dashboard --nodes <ip>', description: 'Monitora métricas, rede e serviços.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar ISO ou Image Factory', description: 'Acesse talos.dev para gerar ISO com extensões necessárias.' },
+      { title: 'Gerar configs YAML', description: 'Execute talosctl gen config <cluster> https://<ip>:6443.' },
+      { title: 'Bootstrap do cluster', description: 'Aplique o YAML e execute talosctl bootstrap.' }
+    ]
   },
   {
     id: 'flatcar-linux',
@@ -98,7 +110,17 @@ export const DISTRO_PLATFORMS: Platform[] = [
     deployDetails: {
       ftp: { description: 'Acesso SFTP para gestão de arquivos.' },
       cli: { description: 'Acesso SSH padrão.', script: 'ssh core@<flatcar-ip>' }
-    }
+    },
+    implementationGuide: 'Sucessor comunitário do CoreOS com /usr somente-leitura, atualizações A/B e provisionamento via Butane/Ignition.',
+    commands: [
+      { title: 'Checar versão e canal', command: 'cat /etc/os-release && update_engine_client -status', description: 'Verifica canal Stable/Beta/Alpha e status de updates A/B.' },
+      { title: 'Rodar container', command: 'docker run -d --restart=always -p 80:80 nginx', description: 'Executa workloads em container no host imutável.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar release', description: 'Acesse flatcar.org/releases/ (ISO, QEMU, AMI ou bare-metal).' },
+      { title: 'Gerar Ignition', description: 'Converta seu YAML Butane para JSON Ignition com chaves SSH e serviços.' },
+      { title: 'Instalar em disco', description: 'Execute flatcar-install -d /dev/sda -i config.ign.' }
+    ]
   },
   {
     id: 'fedora-coreos',
@@ -127,7 +149,17 @@ export const DISTRO_PLATFORMS: Platform[] = [
     deployMethods: { dragNDrop: false, autoDeploy: true, ftp: true, upload: true, cli: true },
     deployDetails: {
       cli: { description: 'Acesso via SSH.', script: 'ssh core@<fedora-coreos-ip>' }
-    }
+    },
+    implementationGuide: 'Provisionado exclusivamente via Ignition/Butane; suporta rpm-ostree e transições para ecossistema bootc.',
+    commands: [
+      { title: 'Status do ostree', command: 'rpm-ostree status', description: 'Mostra deployment atual e rollback disponível.' },
+      { title: 'Compilar Butane', command: 'butane --pretty --strict config.bu > config.ign', description: 'Gera Ignition válido a partir de YAML.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar imagem', description: 'Acesse getfedora.org/coreos/download/.' },
+      { title: 'Criar Ignition', description: 'Defina chaves SSH, disco e serviços em Butane.' },
+      { title: 'Executar coreos-installer', description: 'Instale a imagem com --ignition-file config.ign.' }
+    ]
   },
   {
     id: 'debian-stable',
@@ -196,7 +228,16 @@ export const DISTRO_PLATFORMS: Platform[] = [
     deployMethods: { dragNDrop: false, autoDeploy: true, ftp: true, upload: true, cli: true },
     deployDetails: {
       cli: { description: 'Acesso SSH padrão.', script: 'ssh user@<ubuntu-ip>' }
-    }
+    },
+    implementationGuide: 'Prefira sempre releases LTS para produção e use HWE quando precisar de kernel mais recente para GPUs/hardware.',
+    commands: [
+      { title: 'Atualizar sistema', command: 'sudo apt update && sudo apt upgrade -y', description: 'Aplica atualizações de segurança.' },
+      { title: 'Instalar Docker/KVM', command: 'sudo apt install qemu-kvm libvirt-daemon-system docker.io', description: 'Prepara host para VMs e containers.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar ISO LTS', description: 'Acesse ubuntu.com/download/server.' },
+      { title: 'Instalar via Subiquity', description: 'Configure rede Netplan, disco e OpenSSH Server.' }
+    ]
   },
   {
     id: 'rocky-alma-linux',
@@ -225,7 +266,16 @@ export const DISTRO_PLATFORMS: Platform[] = [
     deployMethods: { dragNDrop: false, autoDeploy: true, ftp: true, upload: true, cli: true },
     deployDetails: {
       cli: { description: 'Acesso SSH padrão.', script: 'ssh user@<rocky-ip>' }
-    }
+    },
+    implementationGuide: 'Compatibilidade binária empresarial 1:1 com RHEL e ciclo de vida de até 10 anos por major release.',
+    commands: [
+      { title: 'Atualizar sistema', command: 'sudo dnf update -y', description: 'Aplica atualizações via DNF.' },
+      { title: 'Ativar Cockpit', command: 'sudo dnf install cockpit && sudo systemctl enable --now cockpit.socket', description: 'Painel web de administração na porta 9090.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar ISO Minimal/DVD', description: 'Acesse rockylinux.org/download.' },
+      { title: 'Instalar e habilitar SELinux', description: 'Configure particionamento LVM/XFS e firewalld.' }
+    ]
   },
   {
     id: 'clear-linux',
@@ -254,7 +304,16 @@ export const DISTRO_PLATFORMS: Platform[] = [
     deployMethods: { dragNDrop: false, autoDeploy: true, ftp: true, upload: true, cli: true },
     deployDetails: {
       cli: { description: 'Acesso SSH padrão.', script: 'ssh user@<clear-linux-ip>' }
-    }
+    },
+    implementationGuide: 'Utiliza o gerenciador swupd e bundles; destaque em workloads CPU-bound otimizados para instruções Intel.',
+    commands: [
+      { title: 'Atualizar SO', command: 'sudo swupd update', description: 'Atualiza o sistema stateless por delta.' },
+      { title: 'Adicionar bundle', command: 'sudo swupd bundle-add containers-basic', description: 'Instala ferramentas de container.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar ISO Live Server', description: 'Acesse clearlinux.org/downloads.' },
+      { title: 'Instalar via clr-installer', description: 'Siga o assistente de disco e rede.' }
+    ]
   },
   {
     id: 'arch-linux-lts',
@@ -283,7 +342,16 @@ export const DISTRO_PLATFORMS: Platform[] = [
     deployMethods: { dragNDrop: false, autoDeploy: true, ftp: true, upload: true, cli: true },
     deployDetails: {
       cli: { description: 'Acesso SSH padrão.', script: 'ssh user@<arch-ip>' }
-    }
+    },
+    implementationGuide: 'Combine com o pacote linux-lts e utilize a Arch Wiki como referência definitiva para KVM/VFIO.',
+    commands: [
+      { title: 'Atualizar sistema', command: 'sudo pacman -Syu', description: 'Sincroniza repositórios e atualiza pacotes.' },
+      { title: 'Instalar KVM', command: 'sudo pacman -S qemu-full libvirt virt-manager', description: 'Instala stack de virtualização.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar ISO', description: 'Acesse archlinux.org/download/.' },
+      { title: 'Instalar com archinstall', description: 'Use o script guiado archinstall selecionando kernel linux-lts.' }
+    ]
   },
   {
     id: 'dietpi',
@@ -312,36 +380,16 @@ export const DISTRO_PLATFORMS: Platform[] = [
     deployMethods: { dragNDrop: false, autoDeploy: true, ftp: true, upload: true, cli: true },
     deployDetails: {
       cli: { description: 'Acesso SSH padrão.', script: 'ssh root@<dietpi-ip>' }
-    }
-  },
-  {
-    id: 'smartos',
-    position: 11,
-    name: 'SmartOS (Illumos)',
-    focus: 'Hipervisor convergente baseado em Solaris com ZFS nativo.',
-    advantages: [
-      { tag: 'Read-only OS', explanation: 'O SO roda em RAM, garantindo integridade total.' },
-      { tag: 'ZFS Nativo', explanation: 'Instantâneos e replicação de dados em milissegundos.' },
-      { tag: 'Zonas Solaris', explanation: 'Virtualização leve com isolamento superior ao Linux.' }
+    },
+    implementationGuide: 'Configuração inicial automatizada via dietpi.txt antes do primeiro boot.',
+    commands: [
+      { title: 'Loja de software', command: 'dietpi-software', description: 'Instala Docker, VPN, AdGuard e dezenas de apps otimizados.' },
+      { title: 'Configurar sistema', command: 'dietpi-config', description: 'Ajusta rede, CPU, energia e serviços.' }
     ],
-    examples: 'Infraestrutura de missão crítica onde a integridade dos dados é prioridade.',
-    detailedExamples: [
-      { title: 'Storage Server', description: 'Aproveite o poder do ZFS para armazenamento massivo.' },
-      { title: 'Cloud Privada', description: 'Virtualização robusta com herança do Solaris.' }
-    ],
-    hardwareMin: '4 GB RAM / 2 núcleos / 20 GB Disco',
-    hardwareRec: '16 GB RAM / 4 núcleos / 100 GB Disco',
-    difficulty: 'Muito Difícil',
-    targetAudience: 'Engenheiros de Sistemas e Storage',
-    subcategories: ['Unix', 'Solaris', 'ZFS'],
-    repoUrl: 'https://github.com/TritonDataCenter/smartos-live',
-    downloadUrl: 'https://smartos.org/downloads',
-    applicabilityMetrics: { enterpriseReady: 100, researchFocus: 70, personalUse: 20, edgeComputing: 40 },
-    metrics: { tokensPerSec: 'N/A', vramUsage: 'N/A', latency: 'Baixa', efficiency: 'Focada em Integridade' },
-    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: true, upload: true, cli: true },
-    deployDetails: {
-      cli: { description: 'Acesso via SSH.', script: 'ssh root@<smartos-ip>' }
-    }
+    installationSteps: [
+      { title: 'Baixar imagem', description: 'Escolha Raspberry Pi, Orange Pi ou PC x86 em dietpi.com/#download.' },
+      { title: 'Gravar e iniciar', description: 'Conecte via SSH e finalize o assistente DietPi.' }
+    ]
   },
   {
     id: 'freebsd',
@@ -370,7 +418,16 @@ export const DISTRO_PLATFORMS: Platform[] = [
     deployMethods: { dragNDrop: false, autoDeploy: true, ftp: true, upload: true, cli: true },
     deployDetails: {
       cli: { description: 'Acesso via SSH.', script: 'ssh user@<freebsd-ip>' }
-    }
+    },
+    implementationGuide: 'Use o FreeBSD Handbook oficial para configurar ZFS, Jails, firewall PF e virtualização bhyve.',
+    commands: [
+      { title: 'Atualizar pacotes', command: 'sudo pkg upgrade', description: 'Gerencia pacotes binários no FreeBSD.' },
+      { title: 'Listar Jails', command: 'jls', description: 'Mostra containers Jails ativos.' }
+    ],
+    installationSteps: [
+      { title: 'Baixar ISO FreeBSD', description: 'Acesse freebsd.org/where/.' },
+      { title: 'Instalar com Root-on-ZFS', description: 'Use o instalador bsdinstall selecionando ZFS.' }
+    ]
   },
   {
     id: 'sel4',
@@ -399,7 +456,15 @@ export const DISTRO_PLATFORMS: Platform[] = [
     deployMethods: { dragNDrop: false, autoDeploy: false, ftp: false, upload: false, cli: true },
     deployDetails: {
       cli: { description: 'Acesso via console serial ou depuração JTAG.' }
-    }
+    },
+    implementationGuide: 'Utilizado como base para sistemas embarcados críticos, hipervisores seguros e pesquisa formal.',
+    commands: [
+      { title: 'Clonar tutoriais', command: 'git clone https://github.com/seL4/sel4-tutorials.git', description: 'Obtém exemplos oficiais compiláveis.' }
+    ],
+    installationSteps: [
+      { title: 'Preparar toolchain', description: 'Siga sel4.systems/Download/ para ambiente Docker de build.' },
+      { title: 'Testar em QEMU', description: 'Execute imagens seL4 simuladas antes de hardware dedicado.' }
+    ]
   },
   {
     id: 'nixos',
@@ -441,3 +506,10 @@ export const DISTRO_PLATFORMS: Platform[] = [
     ]
   }
 ];
+
+export const DISTRO_PLATFORMS: Platform[] = attachDistroMedia(
+  [...BASE_DISTRO_PLATFORMS, ...EXTRA_DISTRO_PLATFORMS].map((p, index) => ({
+    ...p,
+    position: index + 1,
+  }))
+);

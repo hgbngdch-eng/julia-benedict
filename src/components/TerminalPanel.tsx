@@ -5,6 +5,7 @@ import { io, Socket } from 'socket.io-client';
 import { Terminal as TerminalIcon, X, Maximize2, Minimize2, Power, Shield, Globe, User, Key, HardDrive } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FileExplorer } from './FileExplorer';
+import { useToast } from './Toast';
 import 'xterm/css/xterm.css';
 
 interface TerminalPanelProps {
@@ -22,6 +23,14 @@ export const TerminalPanel: React.FC<TerminalPanelProps> = ({ isOpen, onClose })
   const [isMaximized, setIsMaximized] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'terminal' | 'ftp'>('terminal');
+  const { showToast } = useToast();
+
+  // Toast on open
+  useEffect(() => {
+    if (isOpen) {
+      showToast('Terminal SSH Ativo', 'Insira as credenciais para estabelecer uma conexão segura com seu servidor.', 'info');
+    }
+  }, [isOpen, showToast]);
   
   // SSH Config state
   const [config, setConfig] = useState({
@@ -69,6 +78,7 @@ export const TerminalPanel: React.FC<TerminalPanelProps> = ({ isOpen, onClose })
         setIsConnected(true);
         setIsConnecting(false);
         term.writeln('\n\x1b[1;32mâœ“ ConexÃ£o SSH estabelecida com sucesso.\x1b[0m\n');
+        showToast('SSH Conectado!', `Sessão SSH estabelecida com o host ${config.host || 'remoto'}.`, 'success');
       });
 
       socket.on('ssh:output', (data) => {
@@ -79,11 +89,13 @@ export const TerminalPanel: React.FC<TerminalPanelProps> = ({ isOpen, onClose })
         setError(err);
         setIsConnecting(false);
         term.writeln(`\n\x1b[1;31mâœ˜ Erro de ConexÃ£o: ${err}\x1b[0m\n`);
+        showToast('Erro de Conexão SSH', err || 'Não foi possível conectar ao servidor.', 'error');
       });
 
       socket.on('ssh:closed', () => {
         setIsConnected(false);
         term.writeln('\n\x1b[1;33mâš  SessÃ£o SSH encerrada pelo servidor.\x1b[0m\n');
+        showToast('SSH Desconectado', 'A sessão SSH foi encerrada.', 'info');
       });
 
       const handleResize = () => fitAddon.fit();

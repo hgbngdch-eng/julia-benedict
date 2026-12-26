@@ -1,11 +1,13 @@
 import React from 'react';
 import { Platform } from '../types';
-import { ArrowLeft, Github, Download, Cpu, HardDrive, Database, Terminal, Copy, Check, ExternalLink, Sparkles, Shield, Zap, Layout, Users, List, Command, BookOpen, Layers, ChevronDown, Youtube, MousePointer2, GitBranch, FileUp, Server, Monitor, Gauge, Power, LayoutDashboard, Tag, Code2 } from 'lucide-react';
+import { ArrowLeft, Github, Download, Cpu, HardDrive, Database, Terminal, Copy, Check, ExternalLink, Sparkles, Shield, Zap, Layout, Users, List, Command, BookOpen, Layers, ChevronDown, Youtube, MousePointer2, GitBranch, FileUp, Server, Monitor, Gauge, Power, LayoutDashboard, Tag, Code2, Bot, ShieldAlert } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { HardwareGuide } from './HardwareGuide';
 import { TerminalPanel } from './TerminalPanel';
+import { PromptEngineeringPanel } from './PromptEngineeringPanel';
 
 import { HardwareSimulator } from './HardwareSimulator';
+import { PlatformHeroBanner, PlatformVideoGallery, getPlatformVideos } from './PlatformThumbnail';
 
 interface PlatformDetailProps {
   platform: Platform;
@@ -13,15 +15,40 @@ interface PlatformDetailProps {
 }
 
 import { PLATFORMS, WHITE_LABEL_PLATFORMS, LLM_PLATFORMS, STACK_PLATFORMS } from '../data';
+import { VIRTUALIZATION_PLATFORMS } from '../virtualizationData';
+import { DISTRO_PLATFORMS } from '../distroData';
+import { AI_OS_PLATFORMS, AI_OS_META } from '../aiOsData';
+import { APP_HOSTS_PLATFORMS } from '../appHostsData';
+import { getOsDeliveryTier } from '../osDeliveryTier';
 
 export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack }) => {
   const isLLM = LLM_PLATFORMS.some(p => p.id === platform.id);
   const isWhiteLabel = WHITE_LABEL_PLATFORMS.some(p => p.id === platform.id);
   const isIntelligentTable = PLATFORMS.some(p => p.id === platform.id);
   const isStack = STACK_PLATFORMS.some(p => p.id === platform.id);
+  const isAppHost = APP_HOSTS_PLATFORMS.some(p => p.id === platform.id);
+  const isAiOs = AI_OS_PLATFORMS.some(p => p.id === platform.id);
+  const aiOsMeta = isAiOs ? AI_OS_META[platform.id] : undefined;
+  const isOsEntry = !isAppHost && !isAiOs && Boolean(platform.visualCategory?.startsWith('os-'));
+  const isDistro = !isAppHost && !isAiOs && (isOsEntry || DISTRO_PLATFORMS.some(p => p.id === platform.id));
+  const isVirt = !isAppHost && !isAiOs && !isOsEntry && VIRTUALIZATION_PLATFORMS.some(p => p.id === platform.id);
+  const osTierInfo = !isAppHost && !isVirt ? getOsDeliveryTier(platform.id) : undefined;
 
   const getContextInfo = () => {
     if (isLLM) return { label: 'LLM Guide', icon: Sparkles, color: 'text-emerald-500' };
+    if (isAppHost) return { label: 'Hosts de Aplicação', icon: Layers, color: 'text-teal-400' };
+    if (isAiOs) {
+      if (aiOsMeta?.category === 'agentic') {
+        return { label: 'Sistema Agêntico', icon: Bot, color: 'text-cyan-400' };
+      }
+      if (aiOsMeta?.category === 'infra') {
+        return { label: 'Infraestrutura & Servidor IA', icon: Server, color: 'text-lime-400' };
+      }
+      return { label: 'Workstation IA · Drivers & Attention', icon: Monitor, color: 'text-emerald-400' };
+    }
+    if (isOsEntry) return { label: 'Sistemas OS & Distros', icon: Monitor, color: 'text-cyan-400' };
+    if (isVirt) return { label: 'Virtualização & Hipervisores', icon: Server, color: 'text-emerald-400' };
+    if (isDistro) return { label: 'Sistemas OS & Distros', icon: Monitor, color: 'text-cyan-400' };
     if (isWhiteLabel) return { label: 'White Labels', icon: Tag, color: 'text-blue-500' };
     if (isIntelligentTable) return { label: 'App Cloud\'s', icon: LayoutDashboard, color: 'text-purple-500' };
     if (isStack) return { label: 'Stacks/Desenvolvimento', icon: Code2, color: 'text-zinc-500' };
@@ -113,6 +140,12 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
           }`}>
             {platform.difficulty}
           </span>
+          {osTierInfo && (
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded border text-[10px] font-black uppercase tracking-widest ${osTierInfo.headerBadgeClass}`}>
+              <span className={`w-1.5 h-1.5 rounded-full ${osTierInfo.dotClass}`} />
+              {osTierInfo.label}
+            </span>
+          )}
         </div>
 
         <div className="space-y-4">
@@ -122,6 +155,15 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
           </div>
           <h1 className="text-6xl font-black tracking-tighter text-zinc-100">{platform.name}</h1>
           <p className="text-xl text-zinc-400 font-medium max-w-2xl">{platform.focus}</p>
+          {osTierInfo && (
+            <p className="text-xs text-zinc-400 max-w-3xl flex items-start gap-2">
+              <span className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${osTierInfo.dotClass}`} />
+              <span>
+                <strong className={osTierInfo.textClass}>Nível de Entrega — {osTierInfo.label}:</strong>{' '}
+                {osTierInfo.rationale}
+              </span>
+            </p>
+          )}
           
           {platform.implementationGuide && (
             <div className="p-6 bg-emerald-500/5 border border-emerald-500/10 rounded-2xl max-w-3xl">
@@ -150,9 +192,9 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
               href={platform.downloadUrl} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="px-6 py-3 bg-transparent border border-zinc-700 text-zinc-100 rounded-xl text-sm font-black uppercase tracking-widest hover:bg-zinc-800 transition-all flex items-center gap-2"
+              className="px-6 py-3 bg-emerald-500 text-zinc-950 rounded-xl text-sm font-black uppercase tracking-widest hover:bg-emerald-400 transition-all flex items-center gap-2 shadow-lg shadow-emerald-500/20"
             >
-              <Download className="w-4 h-4" /> Download / Docs
+              <Download className="w-4 h-4" /> Download Direto
             </a>
           )}
           {platform.zipUrl && (
@@ -193,6 +235,14 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
               </p>
             </div>
           )}
+          {getPlatformVideos(platform).length > 0 && (
+            <button
+              onClick={() => document.getElementById('videos-section')?.scrollIntoView({ behavior: 'smooth' })}
+              className="px-6 py-3 bg-red-500/10 border border-red-500/25 text-red-400 rounded-xl text-sm font-black uppercase tracking-widest hover:bg-red-500/20 transition-all flex items-center gap-2"
+            >
+              <Youtube className="w-4 h-4" /> Vídeos & Demos
+            </button>
+          )}
           <button 
             onClick={() => setIsTerminalOpen(true)}
             className="px-6 py-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 rounded-xl text-sm font-black uppercase tracking-widest hover:bg-emerald-500/20 transition-all flex items-center gap-2"
@@ -200,6 +250,44 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
             <Terminal className="w-4 h-4" /> Gerenciar Servidor (SSH/FTP)
           </button>
         </div>
+
+        <PlatformHeroBanner
+          platform={platform}
+          onJumpToVideos={() => document.getElementById('videos-section')?.scrollIntoView({ behavior: 'smooth' })}
+        />
+
+        {aiOsMeta && (
+          <div className="bg-zinc-950/90 border border-zinc-800/80 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800/80 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-zinc-400">
+                <Cpu className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>Stack de Drivers</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{aiOsMeta.driverStack}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-400">
+                <Zap className="w-3.5 h-3.5 shrink-0" />
+                <span>FlashAttention</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{aiOsMeta.flashAttention}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/25 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-amber-300">
+                <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+                <span>SageAttention</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{aiOsMeta.sageAttention}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-cyan-500/5 border border-cyan-500/20 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-cyan-400">
+                <Bot className="w-3.5 h-3.5 shrink-0" />
+                <span>Prontidão Agêntica</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{aiOsMeta.agentReadiness}</p>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Main Grid Content */}
@@ -919,30 +1007,34 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
       {/* Context Specific Sections */}
       <section className="space-y-12 mt-12">
         {isLLM && (
-          <div className="p-8 bg-emerald-500/5 border border-emerald-500/10 rounded-3xl space-y-8">
-            <div className="flex items-center gap-3">
-              <Sparkles className="w-6 h-6 text-emerald-500" />
-              <h2 className="text-2xl font-black text-zinc-100 uppercase tracking-tighter">LLM Guide</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-4">
-                <h3 className="text-sm font-black text-zinc-300 uppercase tracking-widest">Configuração Recomendada</h3>
-                <ul className="space-y-2 text-sm text-zinc-400">
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Use quantização Q4_K_M para melhor equilíbrio entre performance e qualidade.</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Aloque pelo menos 80% da VRAM para o modelo se estiver usando GPU.</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Mantenha o contexto em 4096 tokens para evitar degradação de performance.</li>
-                </ul>
+          <>
+            <div className="p-8 bg-emerald-500/5 border border-emerald-500/10 rounded-3xl space-y-8">
+              <div className="flex items-center gap-3">
+                <Sparkles className="w-6 h-6 text-emerald-500" />
+                <h2 className="text-2xl font-black text-zinc-100 uppercase tracking-tighter">LLM Guide</h2>
               </div>
-              <div className="space-y-4">
-                <h3 className="text-sm font-black text-zinc-300 uppercase tracking-widest">Dicas de Uso</h3>
-                <ul className="space-y-2 text-sm text-zinc-400">
-                  <li className="flex items-center gap-2"><Zap className="w-4 h-4 text-yellow-500" /> Utilize prompts estruturados (System, User, Assistant).</li>
-                  <li className="flex items-center gap-2"><Zap className="w-4 h-4 text-yellow-500" /> Experimente diferentes temperaturas (0.7 para criatividade, 0.2 para lógica).</li>
-                  <li className="flex items-center gap-2"><Zap className="w-4 h-4 text-yellow-500" /> Verifique a compatibilidade do driver CUDA/Metal.</li>
-                </ul>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-4">
+                  <h3 className="text-sm font-black text-zinc-300 uppercase tracking-widest">Configuração Recomendada</h3>
+                  <ul className="space-y-2 text-sm text-zinc-400">
+                    <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Use quantização Q4_K_M para melhor equilíbrio entre performance e qualidade.</li>
+                    <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Aloque pelo menos 80% da VRAM para o modelo se estiver usando GPU.</li>
+                    <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Mantenha o contexto em 4096 tokens para evitar degradação de performance.</li>
+                  </ul>
+                </div>
+                <div className="space-y-4">
+                  <h3 className="text-sm font-black text-zinc-300 uppercase tracking-widest">Dicas de Uso</h3>
+                  <ul className="space-y-2 text-sm text-zinc-400">
+                    <li className="flex items-center gap-2"><Zap className="w-4 h-4 text-yellow-500" /> Utilize prompts estruturados (System, User, Assistant).</li>
+                    <li className="flex items-center gap-2"><Zap className="w-4 h-4 text-yellow-500" /> Experimente diferentes temperaturas (0.7 para criatividade, 0.2 para lógica).</li>
+                    <li className="flex items-center gap-2"><Zap className="w-4 h-4 text-yellow-500" /> Verifique a compatibilidade do driver CUDA/Metal.</li>
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
+            
+            <PromptEngineeringPanel platformId={platform.id} platformName={platform.name} />
+          </>
         )}
 
         {isWhiteLabel && (
@@ -1013,11 +1105,14 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
         )}
       </section>
 
+      {/* Vídeos, Demos & Tutoriais */}
+      <PlatformVideoGallery platform={platform} />
+
       {/* Download Center */}
-      {(platform.downloadUrl || platform.zipUrl) && (
+      {(platform.downloadUrl || platform.zipUrl || platform.repoUrl) && (
         <section className="space-y-6 mt-12">
           <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-zinc-500 flex items-center gap-2">
-            <Download className="w-4 h-4 text-blue-500" /> Centro de Downloads & Documentação
+            <Download className="w-4 h-4 text-emerald-500" /> Centro de Downloads & Documentação
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {platform.downloadUrl && (
@@ -1025,19 +1120,25 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
                 href={platform.downloadUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="p-8 bg-zinc-900/40 border border-zinc-800/50 rounded-3xl hover:border-blue-500/50 transition-all group"
+                className="p-8 bg-zinc-900/40 border border-zinc-800/50 rounded-3xl hover:border-emerald-500/50 transition-all group"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <div className="p-3 bg-blue-500/10 rounded-2xl group-hover:bg-blue-500/20 transition-colors">
-                    <BookOpen className="w-6 h-6 text-blue-500" />
+                  <div className="p-3 bg-emerald-500/10 rounded-2xl group-hover:bg-emerald-500/20 transition-colors">
+                    <Download className="w-6 h-6 text-emerald-500" />
                   </div>
-                  <ExternalLink className="w-5 h-5 text-zinc-700 group-hover:text-blue-500 transition-colors" />
+                  <ExternalLink className="w-5 h-5 text-zinc-700 group-hover:text-emerald-500 transition-colors" />
                 </div>
-                <h4 className="text-xl font-black text-zinc-100 uppercase tracking-tighter mb-2">Documentação Oficial</h4>
-                <p className="text-sm text-zinc-400 font-medium">Acesse o guia completo, APIs e manuais de configuração para {platform.name}.</p>
+                <h4 className="text-xl font-black text-zinc-100 uppercase tracking-tighter mb-2">
+                  {isVirt || isDistro || isAppHost || isAiOs ? 'Download Direto Oficial' : 'Documentação Oficial'}
+                </h4>
+                <p className="text-sm text-zinc-400 font-medium">
+                  {isVirt || isDistro || isAppHost || isAiOs
+                    ? `Acesse a página oficial de download, ISOs, imagens ou pacotes de ${platform.name}.`
+                    : `Acesse o guia completo, APIs e manuais de configuração para ${platform.name}.`}
+                </p>
               </a>
             )}
-            {platform.zipUrl && (
+            {platform.zipUrl ? (
               <a 
                 href={platform.zipUrl} 
                 target="_blank" 
@@ -1053,7 +1154,23 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
                 <h4 className="text-xl font-black text-zinc-100 uppercase tracking-tighter mb-2">Código Fonte (ZIP)</h4>
                 <p className="text-sm text-zinc-400 font-medium">Baixe a versão mais recente do código fonte para instalação manual ou customização.</p>
               </a>
-            )}
+            ) : platform.repoUrl ? (
+              <a 
+                href={platform.repoUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-8 bg-zinc-900/40 border border-zinc-800/50 rounded-3xl hover:border-blue-500/50 transition-all group"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-3 bg-blue-500/10 rounded-2xl group-hover:bg-blue-500/20 transition-colors">
+                    <BookOpen className="w-6 h-6 text-blue-500" />
+                  </div>
+                  <ExternalLink className="w-5 h-5 text-zinc-700 group-hover:text-blue-500 transition-colors" />
+                </div>
+                <h4 className="text-xl font-black text-zinc-100 uppercase tracking-tighter mb-2">Repositório & Documentação</h4>
+                <p className="text-sm text-zinc-400 font-medium">Consulte o repositório oficial, código-fonte ou documentação técnica de {platform.name}.</p>
+              </a>
+            ) : null}
           </div>
         </section>
       )}

@@ -1,11 +1,14 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { CPUS, RAM_TYPES, STORAGE_TYPES } from '../hardwareData';
 import { PLATFORMS, WHITE_LABEL_PLATFORMS, LLM_PLATFORMS, STACK_PLATFORMS } from '../data';
 import { VIRTUALIZATION_PLATFORMS } from '../virtualizationData';
 import { DISTRO_PLATFORMS } from '../distroData';
+import { AI_OS_PLATFORMS } from '../aiOsData';
+import { APP_HOSTS_PLATFORMS } from '../appHostsData';
 import { parseHardwareString, calculateCompatibility } from '../lib/utils';
 import { Cpu, HardDrive, MemoryStick, Gauge, CheckCircle2, AlertTriangle, XCircle, Info, Search, Server, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useToast } from './Toast';
 
 interface HardwareSimulatorProps {
   initialPlatformId?: string | null;
@@ -23,7 +26,9 @@ export function HardwareSimulator({ initialPlatformId, hidePlatformSelector = fa
     ...LLM_PLATFORMS, 
     ...STACK_PLATFORMS,
     ...VIRTUALIZATION_PLATFORMS,
-    ...DISTRO_PLATFORMS
+    ...DISTRO_PLATFORMS,
+    ...AI_OS_PLATFORMS,
+    ...APP_HOSTS_PLATFORMS
   ], []);
   
   const selectedPlatform = useMemo(() => 
@@ -49,21 +54,72 @@ export function HardwareSimulator({ initialPlatformId, hidePlatformSelector = fa
     );
   }, [allPlatforms, isLLM, searchTerm]);
 
-  const [selectedCpuId, setSelectedCpuId] = useState(availableCpus[0].id);
-  const [ramCapacity, setRamCapacity] = useState(8);
-  const [selectedRamTypeId, setSelectedRamTypeId] = useState(RAM_TYPES[2].id);
-  const [storageCapacity, setStorageCapacity] = useState(256);
-  const [selectedStorageTypeId, setSelectedStorageTypeId] = useState(STORAGE_TYPES[2].id);
+  const { showToast } = useToast();
+
+  const [selectedCpuId, setSelectedCpuId] = useState(() => {
+    try {
+      return localStorage.getItem('chimera_hw_cpu') || availableCpus[0].id;
+    } catch {
+      return availableCpus[0].id;
+    }
+  });
+  const [ramCapacity, setRamCapacity] = useState(() => {
+    try {
+      const saved = localStorage.getItem('chimera_hw_ram_cap');
+      return saved ? parseInt(saved) : 8;
+    } catch {
+      return 8;
+    }
+  });
+  const [selectedRamTypeId, setSelectedRamTypeId] = useState(() => {
+    try {
+      return localStorage.getItem('chimera_hw_ram_type') || RAM_TYPES[2].id;
+    } catch {
+      return RAM_TYPES[2].id;
+    }
+  });
+  const [storageCapacity, setStorageCapacity] = useState(() => {
+    try {
+      const saved = localStorage.getItem('chimera_hw_st_cap');
+      return saved ? parseInt(saved) : 256;
+    } catch {
+      return 256;
+    }
+  });
+  const [selectedStorageTypeId, setSelectedStorageTypeId] = useState(() => {
+    try {
+      return localStorage.getItem('chimera_hw_st_type') || STORAGE_TYPES[2].id;
+    } catch {
+      return STORAGE_TYPES[2].id;
+    }
+  });
+
+  const handleSaveHardware = () => {
+    try {
+      localStorage.setItem('chimera_hw_cpu', selectedCpuId);
+      localStorage.setItem('chimera_hw_ram_cap', ramCapacity.toString());
+      localStorage.setItem('chimera_hw_ram_type', selectedRamTypeId);
+      localStorage.setItem('chimera_hw_st_cap', storageCapacity.toString());
+      localStorage.setItem('chimera_hw_st_type', selectedStorageTypeId);
+      showToast(
+        'Configuração de Hardware Salva',
+        'Seu perfil de hardware foi armazenado localmente para simulações futuras.',
+        'success'
+      );
+    } catch (e) {
+      showToast('Erro ao Salvar', 'Não foi possível salvar o perfil de hardware.', 'error');
+    }
+  };
 
   // Update selectedCpuId if availableCpus changes and current selection is no longer available
-  React.useEffect(() => {
+  useEffect(() => {
     if (!availableCpus.find(c => c.id === selectedCpuId)) {
       setSelectedCpuId(availableCpus[0].id);
     }
   }, [availableCpus, selectedCpuId]);
 
   // Update selectedPlatformId if initialPlatformId changes
-  React.useEffect(() => {
+  useEffect(() => {
     if (initialPlatformId) {
       setSelectedPlatformId(initialPlatformId);
     }
@@ -182,6 +238,12 @@ export function HardwareSimulator({ initialPlatformId, hidePlatformSelector = fa
               </select>
             </div>
           </div>
+          <button
+            onClick={handleSaveHardware}
+            className="w-full py-3 mt-4 bg-emerald-500 text-zinc-950 font-bold text-xs rounded-xl hover:bg-emerald-400 transition-all flex items-center justify-center gap-2 active:scale-95 shadow-lg shadow-emerald-500/10"
+          >
+            <ShieldCheck className="w-4 h-4" /> Salvar Configuração de Hardware
+          </button>
         </div>
 
         <div className="mt-8 p-4 bg-emerald-500/5 border border-emerald-500/10 rounded-xl">

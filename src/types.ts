@@ -49,6 +49,30 @@ export interface DistroInfo {
   command: string;
 }
 
+export type VisualCategory =
+  | 'hypervisor'
+  | 'hci'
+  | 'k8s'
+  | 'microvm'
+  | 'unikernel'
+  | 'desktop'
+  | 'os-server'
+  | 'os-immutable'
+  | 'os-minimal'
+  | 'os-storage'
+  | 'os-network'
+  | 'os-bsd'
+  | 'os-ai';
+
+export interface VideoLink {
+  title: string;
+  url: string;
+  kind: 'official' | 'tutorial' | 'deep-dive' | 'comparison';
+  channel?: string;
+  year?: string;
+  thumbnailUrl?: string;
+}
+
 export interface Platform {
   id: string;
   position: number;
@@ -95,6 +119,46 @@ export interface Platform {
   quantization?: string;
   vramRequirement?: string;
   huggingFaceUrl?: string;
+  estimatedCost?: 'Grátis' | 'Freemium' | 'Pago';
+  thumbnailUrl?: string;
+  heroImageUrl?: string;
+  imageCaption?: string;
+  visualCategory?: VisualCategory;
+  accentHex?: string;
+  brandCode?: string;
+  officialVideoChannelUrl?: string;
+  videos?: VideoLink[];
+}
+
+export function getPlatformCost(platform: any): 'Grátis' | 'Freemium' | 'Pago' {
+  if (platform.estimatedCost) return platform.estimatedCost;
+  
+  // No Code has freeTier field
+  if (platform.freeTier) {
+    if (platform.freeTier === 'Sim' || platform.freeTier === 'Open Source') return 'Grátis';
+    if (platform.freeTier === 'Limitado') return 'Freemium';
+    if (platform.freeTier === 'Não') return 'Pago';
+  }
+
+  const name = (platform.name || '').toLowerCase();
+  
+  // Specific known platforms
+  if (name.includes('unraid') || name.includes('vmware') || name.includes('vsphere') || name.includes('esxi') || name.includes('rhel') || name.includes('red hat')) {
+    return 'Pago';
+  }
+  
+  // Closed LLM APIs or proprietary models are usually Pago or Freemium (paid in practice)
+  if (platform.type === 'closed') {
+    if (name.includes('gemini') || name.includes('groq')) return 'Freemium';
+    return 'Pago';
+  }
+
+  if (name.includes('tailscale') || name.includes('cloudflare') || name.includes('portainer') || name.includes('phidata') || name.includes('docker') || name.includes('ngrok')) {
+    return 'Freemium';
+  }
+
+  // Fallback for others
+  return 'Grátis';
 }
 
 export interface NoCodePlatform {

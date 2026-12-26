@@ -1,12 +1,24 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { DevStack, DEV_STACKS, RECOMMENDATIONS, IMPORTANT_TIPS, MODERN_ALTERNATIVES } from '../devStackData';
-import { Search, Code2, Rocket, Briefcase, Lightbulb, Info, ChevronRight, Sparkles, Cpu, CheckCircle2, Terminal, BarChart3, Gauge, Monitor, Server, Zap, Settings, Package, Terminal as TerminalIcon, Github, Download, ExternalLink } from 'lucide-react';
+import { Search, Code2, Rocket, Briefcase, Lightbulb, Info, ChevronRight, Sparkles, Cpu, CheckCircle2, Terminal, BarChart3, Gauge, Monitor, Server, Zap, Settings, Package, Terminal as TerminalIcon, Github, Download, ExternalLink, List } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export const DevStackTable: React.FC = () => {
   const [search, setSearch] = useState('');
   const [selectedStack, setSelectedStack] = useState<DevStack | null>(null);
   const [hardwareTier, setHardwareTier] = useState<'low' | 'mid' | 'high'>('mid');
+  const [density, setDensity] = useState<'compact' | 'comfortable'>(() => {
+    return (localStorage.getItem('chimera_table_density') as 'compact' | 'comfortable') || 'comfortable';
+  });
+
+  useEffect(() => {
+    const handleStorageChange = () => {
+      const stored = localStorage.getItem('chimera_table_density') as 'compact' | 'comfortable';
+      if (stored) setDensity(stored);
+    };
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
 
   const filteredStacks = useMemo(() => {
     return DEV_STACKS.filter(s => 
@@ -37,21 +49,59 @@ export const DevStackTable: React.FC = () => {
               </p>
             </div>
 
-            {/* Search */}
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 w-5 h-5" />
-              <input
-                type="text"
-                placeholder="Buscar por stack, tecnologia ou categoria..."
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-4 pl-12 pr-4 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all text-sm"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
+            {/* Search & Density Control */}
+            <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
+              <div className="relative flex-1 w-full">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 w-5 h-5" />
+                <input
+                  type="text"
+                  placeholder="Buscar por stack, tecnologia ou categoria..."
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-4 pl-12 pr-4 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all text-sm"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+
+              <div className="flex items-center gap-2 bg-zinc-950 p-2.5 rounded-2xl border border-zinc-800 w-full lg:w-auto justify-between lg:justify-end">
+                <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2 flex items-center gap-1.5">
+                  <List className="w-3.5 h-3.5 text-zinc-500" /> Densidade:
+                </span>
+                <div className="flex bg-zinc-900/50 rounded-xl p-1 border border-zinc-800">
+                  <button
+                    onClick={() => {
+                      setDensity('compact');
+                      localStorage.setItem('chimera_table_density', 'compact');
+                      window.dispatchEvent(new Event('storage'));
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${
+                      density === 'compact'
+                        ? 'bg-zinc-100 text-zinc-950'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    Compacto
+                  </button>
+                  <button
+                    onClick={() => {
+                      setDensity('comfortable');
+                      localStorage.setItem('chimera_table_density', 'comfortable');
+                      window.dispatchEvent(new Event('storage'));
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${
+                      density === 'comfortable'
+                        ? 'bg-zinc-100 text-zinc-950'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    Confortável
+                  </button>
+                </div>
+              </div>
             </div>
 
             {/* Main Table */}
             <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
-              <div className="grid grid-cols-[1.2fr_1.5fr_1.5fr_1.5fr_40px] gap-4 p-5 border-b border-zinc-800 bg-zinc-900/50 text-[10px] uppercase tracking-widest font-black text-zinc-500">
+              <div className={`grid grid-cols-[1.2fr_1.5fr_1.5fr_1.5fr_40px] gap-4 ${density === 'compact' ? 'p-3' : 'p-5'} border-b border-zinc-800 bg-zinc-900/50 text-[10px] uppercase tracking-widest font-black text-zinc-500`}>
                 <div>Stack</div>
                 <div>Tecnologias</div>
                 <div>Vantagens</div>
@@ -66,7 +116,7 @@ export const DevStackTable: React.FC = () => {
                     onClick={() => setSelectedStack(stack)}
                     className="group hover:bg-zinc-900/30 transition-all cursor-pointer"
                   >
-                    <div className="grid grid-cols-[1.2fr_1.5fr_1.5fr_1.5fr_40px] gap-4 p-5 items-center">
+                    <div className={`grid grid-cols-[1.2fr_1.5fr_1.5fr_1.5fr_40px] gap-4 ${density === 'compact' ? 'py-2.5 px-3' : 'p-5'} items-center`}>
                       <div className="space-y-1">
                         <div className="font-bold text-zinc-100 text-sm flex items-center gap-2">
                           {stack.name}

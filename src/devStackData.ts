@@ -236,6 +236,246 @@ export const DEV_STACKS: DevStack[] = [
     },
     githubUrl: 'https://github.com/gin-gonic/gin',
     downloadUrl: 'https://go.dev/dl/'
+  },
+  {
+    id: 'laravel-vue',
+    category: 'Enterprise',
+    name: 'Laravel + Vue.js (Inertia.js)',
+    technologies: 'Laravel (PHP), Vue.js (Composition API), Inertia.js, Tailwind, PostgreSQL/MySQL',
+    advantages: 'Extrema velocidade de desenvolvimento, sem necessidade de construir APIs separadas, autenticação robusta nativa',
+    applicabilities: 'SaaS de alta conversão, painéis e portais corporativos, ERPs modulares com auth e filas complexas.',
+    examples: 'Plataforma de assinaturas com cobranças recorrentes Stripe, painel administrativo integrado (Filament PHP) e upload direto de faturas de clientes no Dropbox.',
+    installation: '1. Criar projeto: `composer create-project laravel/laravel my-saas`.\n2. Instalar Breeze para Auth e Inertia: `composer require laravel/breeze --dev`.\n3. Executar o instalador do scaffolding: `php artisan breeze:install vue --inertia`.\n4. Compilar assets e rodar migrações: `npm install && npm run dev` e `php artisan migrate`.',
+    management: 'Fila e background jobs: Usar supervisor para manter o comando `php artisan queue:work` rodando em background. Cache: Redis integrado. Backup: Pacote laravel-backup para automatizar dumps.',
+    terminalInfo: 'SSH: `ssh deploy@vps-ip`. Logs: `tail -f storage/logs/laravel.log`. CLI interativa: `php artisan thinker`. Porta padrão do servidor web local: 8000.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Produtividade', value: 98 },
+      { label: 'Segurança', value: 92 },
+      { label: 'Ecossistema', value: 95 }
+    ],
+    commands: [
+      { title: 'Novo Projeto', cmd: 'composer create-project laravel/laravel' },
+      { title: 'Instalar Breeze', cmd: 'composer require laravel/breeze --dev' },
+      { title: 'Rodar Filas', cmd: 'php artisan queue:work' }
+    ],
+    performance: {
+      low: '120ms latência, 150 req/s',
+      mid: '35ms latência, 1200 req/s (Octane)',
+      high: '8ms latência, 4500 req/s (Octane + Swoole)'
+    },
+    githubUrl: 'https://github.com/laravel/laravel',
+    downloadUrl: 'https://laravel.com/docs/'
+  },
+  {
+    id: 'rails-hotwire',
+    category: 'Enterprise',
+    name: 'Ruby on Rails + Hotwire',
+    technologies: 'Ruby on Rails, Hotwire (Turbo/Stimulus), PostgreSQL, Redis',
+    advantages: 'Baterias inclusas, SPA feel com HTML puro via websockets, tempo de entrega baixíssimo',
+    applicabilities: 'SaaS Bootstrapped, Plataformas Colaborativas em tempo real, MVPs ágeis.',
+    examples: 'Dashboard de suporte ao cliente colaborativo em tempo real, onde as atualizações chegam instantaneamente via Turbo Streams (WebSockets) sem precisar compilar ou gerenciar React.',
+    installation: '1. Instalação: `gem install rails`.\n2. Criar app: `rails new my_app -d postgresql --css tailwind`.\n3. Inicializar DB: `rails db:create && rails db:migrate`.\n4. Rodar servidor local: `bin/rails server`.',
+    management: 'Segundo plano: Sidekiq integrado com Redis para disparo de e-mails e uploads. Deployment: Kamal (Docker via SSH configurado de forma nativa).',
+    terminalInfo: 'SSH: `ssh rails@vps`. Rails Console: `bin/rails console` para interagir com o DB. Logs: `tail -f log/development.log`.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Velocidade Delivery', value: 100 },
+      { label: 'Simplicidade', value: 95 },
+      { label: 'Comunidade', value: 92 }
+    ],
+    commands: [
+      { title: 'Criar App', cmd: 'rails new app_name -d postgresql --css tailwind' },
+      { title: 'Criar Entidade', cmd: 'rails generate scaffold Post title:string' },
+      { title: 'Rodar Migrations', cmd: 'rails db:migrate' }
+    ],
+    performance: {
+      low: '140ms latência, 50 req/s',
+      mid: '40ms latência, 600 req/s',
+      high: '15ms latência, 2000 req/s'
+    },
+    githubUrl: 'https://github.com/rails/rails',
+    downloadUrl: 'https://rubyonrails.org/'
+  },
+  {
+    id: 'springboot-angular',
+    category: 'Enterprise',
+    name: 'Spring Boot + Angular',
+    technologies: 'Java, Spring Boot, Angular, Spring Security, Hibernate/JPA, PostgreSQL',
+    advantages: 'Padrão corporativo imbatível, segurança extrema, tipagem estática robusta, excelente para grandes equipes',
+    applicabilities: 'Sistemas bancários e fintechs, ERPs governamentais, sistemas transacionais complexos de alto tráfego.',
+    examples: 'Plataforma de gestão integrada para redes de varejo nacional, controlando estoque distribuído e faturamento unificado com alto compliance de segurança e auditoria rigorosa.',
+    installation: '1. Backend: Crie o bootstrap no Spring Initializr com dependências JPA, Web, Security.\n2. Frontend: `npm install -g @angular/cli` e `ng new my-frontend`.\n3. DB Setup: `docker run --name spring-pg -e POSTGRES_PASSWORD=senha -p 5432:5432 -d postgres`.\n4. Run Backend: `./mvnw spring-boot:run`.',
+    management: 'Build final: Compilar backend para arquivo `.jar` executável único. Deploy: Container Docker com JRE. Monitoramento: Spring Boot Actuator + Prometheus.',
+    terminalInfo: 'SSH: `ssh admin@corporate-server`. Logs: `tail -f /var/log/springboot/app.log`. Processos Java: `jps` ou `ps -ef | grep java`.',
+    difficulty: 'Difícil',
+    metrics: [
+      { label: 'Segurança', value: 100 },
+      { label: 'Robustez', value: 100 },
+      { label: 'Escalabilidade', value: 95 }
+    ],
+    commands: [
+      { title: 'Rodar Spring Boot', cmd: './mvnw spring-boot:run' },
+      { title: 'Build Maven Jar', cmd: './mvnw clean package' },
+      { title: 'Build Angular Prod', cmd: 'ng build --configuration production' }
+    ],
+    performance: {
+      low: '350ms latência, 120 req/s (JVM Fria)',
+      mid: '60ms latência, 2000 req/s (JVM Quente)',
+      high: '10ms latência, 15000 req/s (Clustered)'
+    },
+    githubUrl: 'https://github.com/spring-projects/spring-boot',
+    downloadUrl: 'https://spring.io/projects/spring-boot'
+  },
+  {
+    id: 'phoenix-liveview',
+    category: 'Enterprise',
+    name: 'Elixir Phoenix + LiveView',
+    technologies: 'Elixir, Phoenix Framework, Phoenix LiveView, PostgreSQL, Redis',
+    advantages: 'Concorrência em tempo real espetacular de forma nativa (Erlang VM), baixíssimo uso de CPU por WebSocket ativo',
+    applicabilities: 'Sistemas de chat corporativos, Jogos online multiplayer, Dashboards de controle IoT, Ferramentas colaborativas.',
+    examples: 'Plataforma de rastreamento de furgões que plota trajetórias GPS em tempo real de 10.000 veículos ao mesmo tempo, com latência zero e consumo irrisório de RAM.',
+    installation: '1. Instalar Phoenix: `mix archive.install hex phx_new`.\n2. Criar app: `mix phx.new my_app --database postgres`.\n3. Inicializar DB: `mix ecto.setup`.\n4. Iniciar Servidor interativo: `iex -S mix phx.server`.',
+    management: 'Release de produção: Utilizar `mix release` para criar um binário nativo auto-contido que não requer ferramentas de compilação ou do próprio Elixir no servidor de destino.',
+    terminalInfo: 'SSH: `ssh phoenix@vps`. Console Elixir ativo: `iex --name console@localhost --cookie meu_cookie`. Logs: `journalctl -u phoenix -f`.',
+    difficulty: 'Difícil',
+    metrics: [
+      { label: 'Concorrência Web', value: 100 },
+      { label: 'Tempo Real', value: 100 },
+      { label: 'DX', value: 90 }
+    ],
+    commands: [
+      { title: 'Instalar Phoenix CLI', cmd: 'mix archive.install hex phx_new' },
+      { title: 'Novo Projeto', cmd: 'mix phx.new realtime_app' },
+      { title: 'Rodar App', cmd: 'mix phx.server' }
+    ],
+    performance: {
+      low: '10ms latência, 1500 req/s',
+      mid: '3ms latência, 9000 req/s',
+      high: '0.8ms latência, 50000+ req/s'
+    },
+    githubUrl: 'https://github.com/phoenixframework/phoenix',
+    downloadUrl: 'https://phoenixframework.org/'
+  },
+  {
+    id: 'rust-axum',
+    category: 'Enterprise',
+    name: 'Rust Axum + React',
+    technologies: 'Rust, Axum, SQLx, PostgreSQL, React, Tailwind CSS',
+    advantages: 'Segurança de memória absoluta em tempo de compilação, latência sub-milissegundo, consumo mínimo (<15MB RAM)',
+    applicabilities: 'Microserviços críticos, Processamento pesado de dados, Gateways de segurança de alto tráfego.',
+    examples: 'Serviço de autenticação e validação de tokens JWT descentralizado que processa 100.000 validações por segundo em um único container de 128MB de RAM.',
+    installation: '1. Criar projeto: `cargo init backend`.\n2. Adicionar dependências no Cargo.toml: `axum`, `tokio`, `sqlx`, `serde`.\n3. Criar frontend: `npm create vite@latest frontend -- --template react-ts`.\n4. Compilar em modo release para máxima velocidade: `cargo build --release`.',
+    management: 'Monitoramento: Prometheus metrics nativas. Deploy: Docker multi-stage gerando imagem minimalista contendo apenas o binário estático compilado.',
+    terminalInfo: 'SSH: `ssh rust@vps`. Verificação de binário: `ls -lh target/release/backend`. Diagnóstico de memória: `htop` mostrando consumo irrisório de RAM.',
+    difficulty: 'Difícil',
+    metrics: [
+      { label: 'Performance Pura', value: 100 },
+      { label: 'Segurança de Tipos', value: 100 },
+      { label: 'Consumo de RAM', value: 100 }
+    ],
+    commands: [
+      { title: 'Iniciar Backend', cmd: 'cargo init backend' },
+      { title: 'Build Release', cmd: 'cargo build --release' },
+      { title: 'Rodar Servidor', cmd: 'cargo run' }
+    ],
+    performance: {
+      low: '4ms latência, 3000 req/s',
+      mid: '1ms latência, 20000 req/s',
+      high: '0.3ms latência, 90000+ req/s'
+    },
+    githubUrl: 'https://github.com/tokio-rs/axum',
+    downloadUrl: 'https://github.com/tokio-rs/axum'
+  },
+  {
+    id: 'aspnet-react',
+    category: 'Enterprise',
+    name: 'ASP.NET Core + React',
+    technologies: 'C# / ASP.NET Core Web API, Entity Framework Core, PostgreSQL, React',
+    advantages: 'Sistemas extremamente ágeis (um dos backends compados mais rápidos), ferramentas empresariais perfeitas, ORM maduro',
+    applicabilities: 'ERPs financeiros multi-tenant, sistemas de logística, portais médicos, integradores de pagamentos.',
+    examples: 'Plataforma SaaS financeira multi-tenant com faturamento automatizado de cartões de crédito e conciliação bancária massiva em tempo real com relatórios em formato PDF e Excel salvos no Drive.',
+    installation: '1. Instalar SDK .NET 8.0.\n2. Criar API: `dotnet new webapi -o MyApi`.\n3. Criar Frontend: `dotnet new react -o MyFrontend`.\n4. Instalar EF Core e rodar migrações: `dotnet tool install --global dotnet-ef` e `dotnet ef database update`.',
+    management: 'Publishing: `dotnet publish -c Release` gera um diretório otimizado. Produção: Executar sob proxy reverso Nginx/Kestrel com suporte a Docker.',
+    terminalInfo: 'SSH: `ssh dotnet@vps`. Update de banco: `dotnet ef database update`. Logs de sistema: `journalctl -u dotnet-api -f`.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Performance de API', value: 95 },
+      { label: 'ORM DX', value: 94 },
+      { label: 'Estruturação', value: 92 }
+    ],
+    commands: [
+      { title: 'Criar WebAPI', cmd: 'dotnet new webapi -o MyApi' },
+      { title: 'Add EF Core', cmd: 'dotnet add package Microsoft.EntityFrameworkCore' },
+      { title: 'Rodar API', cmd: 'dotnet run' }
+    ],
+    performance: {
+      low: '220ms latência, 200 req/s',
+      mid: '35ms latência, 3000 req/s',
+      high: '6ms latência, 15000+ req/s'
+    },
+    githubUrl: 'https://github.com/dotnet/aspnetcore',
+    downloadUrl: 'https://dotnet.microsoft.com/download'
+  },
+  {
+    id: 'django-htmx',
+    category: 'Python',
+    name: 'Django + HTMX + Tailwind',
+    technologies: 'Python, Django ORM, HTMX, Tailwind CSS, PostgreSQL/SQLite',
+    advantages: 'Zero complexidade de SPAs JavaScript compilados, interações ultra dinâmicas em HTML puro e limpo, segurança nativa',
+    applicabilities: 'SaaS Bootstrapped, Dashboards de controle interno de Homelab, Blogs dinâmicos de alta velocidade.',
+    examples: 'Ferramenta de controle de hábitos e logs de atividades semanais com atualizações instantâneas de progresso na tela via requisições HTMX rápidas, sem frontend JS separado.',
+    installation: '1. Instalar pacotes: `pip install django django-tailwind django-htmx`.\n2. Criar projeto: `django-admin startproject core .`.\n3. Adicionar scripts HTMX via arquivo estático local ou CDN em seu layout base.\n4. Rodar servidor local: `python manage.py runserver`.',
+    management: 'Produção: Gunicorn + Nginx. Atualização em tempo real: O HTMX substitui fragmentos específicos do DOM retornados diretamente em HTML limpo pelo Django.',
+    terminalInfo: 'SSH: `ssh django@host`. CLI do banco de dados: `python manage.py shell`. Visualização de logs: `tail -f var/log/django.log`.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Velocidade Entrega', value: 100 },
+      { label: 'Simplicidade', value: 98 },
+      { label: 'Praticidade', value: 98 }
+    ],
+    commands: [
+      { title: 'Novo Projeto', cmd: 'django-admin startproject core' },
+      { title: 'Instalar Tailwind', cmd: 'pip install django-tailwind' },
+      { title: 'Rodar Django', cmd: 'python manage.py runserver' }
+    ],
+    performance: {
+      low: '280ms latência, 50 req/s',
+      mid: '85ms latência, 450 req/s',
+      high: '20ms latência, 1800 req/s'
+    },
+    githubUrl: 'https://github.com/bigskysoftware/htmx',
+    downloadUrl: 'https://htmx.org/'
+  },
+  {
+    id: 'sveltekit-supabase',
+    category: 'Modern Web',
+    name: 'SvelteKit + Supabase',
+    technologies: 'SvelteKit, Tailwind CSS, Supabase (PostgreSQL, Auth, RLS, Storage)',
+    advantages: 'Zero servidores complexos para manter, banco de dados PostgreSQL exposto de forma segura via APIs, autenticação integrada',
+    applicabilities: 'Indie Hackers, MVPs de altíssimo nível, painéis de monitoramento, portfólios dinâmicos.',
+    examples: 'Aplicativo de votação de ideias de novos produtos com login Google Auth, atualização em tempo real do ranking e upload seguro de prints para o Supabase Storage.',
+    installation: '1. SvelteKit: `npm create svelte@latest my-app`.\n2. Instalar client Supabase: `npm install @supabase/supabase-js`.\n3. Inicializar variáveis de ambiente no `.env` do SvelteKit com URL e Anon Key.\n4. Configurar regras RLS no Postgres do Supabase para garantir segurança de dados.',
+    management: 'Gerenciamento: Crie tabelas e regras Row Level Security (RLS) diretamente no painel visual do Supabase. Deploy: Vercel para o SvelteKit frontend.',
+    terminalInfo: 'CLI Local: `supabase init && supabase start` (instancia de Postgres e Auth locais via Docker). Deploy simplificado: `npm run build`.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Custo Operacional', value: 100 },
+      { label: 'Setup Inicial', value: 100 },
+      { label: 'Velocidade Web', value: 95 }
+    ],
+    commands: [
+      { title: 'Instalar Client', cmd: 'npm install @supabase/supabase-js' },
+      { title: 'Iniciar CLI', cmd: 'supabase init' },
+      { title: 'Iniciar Supabase', cmd: 'supabase start' }
+    ],
+    performance: {
+      low: '160ms latência, 120 req/s',
+      mid: '40ms latência, 1500 req/s',
+      high: '8ms latência, 8000 req/s'
+    },
+    githubUrl: 'https://github.com/supabase/supabase',
+    downloadUrl: 'https://supabase.com/'
   }
 ];
 

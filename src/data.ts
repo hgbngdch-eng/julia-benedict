@@ -1,4 +1,5 @@
 import { Platform, SummaryGroup } from './types';
+import { NEW_LLM_PLATFORMS } from './llmData';
 
 export const PLATFORMS: Platform[] = [
   {
@@ -36,7 +37,7 @@ export const PLATFORMS: Platform[] = [
       { title: 'Homelabbers', description: 'Dashboard bonito para gerenciar todos os serviços do homelab com auto-update e monitoramento.' },
       { title: 'Pequenas agências', description: 'Multi-servidor: gerencie VPS de múltiplos clientes de um painel central com controle de acesso por time.' }
     ],
-    subcategories: ['Desenvolvedores Indie', 'Pequenas Agências', 'Homelab Enthusiasts'],
+    subcategories: ['PaaS', 'Docker', 'Self-Hosted'],
     repoUrl: 'https://github.com/coollabsio/coolify',
     downloadUrl: 'https://github.com/coollabsio/coolify/releases',
     zipUrl: 'https://github.com/coollabsio/coolify/archive/refs/heads/main.zip',
@@ -137,7 +138,7 @@ export const PLATFORMS: Platform[] = [
       { title: 'Full Stack Devs', description: 'Deploy rápido de aplicações sem configurar Nginx manualmente.' },
       { title: 'Startups', description: 'Infraestrutura escalável com custo zero de licença.' }
     ],
-    subcategories: ['DevOps Engineers', 'Full Stack Devs', 'Startups'],
+    subcategories: ['PaaS', 'Docker', 'Deployment'],
     repoUrl: 'https://github.com/Dokploy/dokploy',
     downloadUrl: 'https://dokploy.com/docs/introduction',
     zipUrl: 'https://github.com/Dokploy/dokploy/archive/refs/heads/main.zip',
@@ -226,7 +227,7 @@ export const PLATFORMS: Platform[] = [
       { title: 'SysAdmins', description: 'Controle total sobre o servidor com interface amigável.' },
       { title: 'Heroku Refugees', description: 'Experiência similar ao Heroku sem os custos proibitivos.' }
     ],
-    subcategories: ['SysAdmins', 'Webmasters', 'Heroku Refugees'],
+    subcategories: ['PaaS', 'Docker', 'Web Hosting'],
     repoUrl: 'https://github.com/caprover/caprover',
     downloadUrl: 'https://caprover.com/docs/get-started.html',
     zipUrl: 'https://github.com/caprover/caprover/archive/refs/heads/master.zip',
@@ -320,7 +321,7 @@ export const PLATFORMS: Platform[] = [
       { title: 'Homelabers', description: 'Organize todos os seus serviços de casa em um só lugar.' },
       { title: 'Docker Beginners', description: 'Aprenda Docker sem precisar decorar todos os comandos CLI.' }
     ],
-    subcategories: ['Homelabers', 'IT Managers', 'Docker Beginners'],
+    subcategories: ['Containers', 'Docker', 'Management'],
     repoUrl: 'https://github.com/portainer/portainer',
     downloadUrl: 'https://www.portainer.io/install',
     zipUrl: 'https://github.com/portainer/portainer/archive/refs/heads/develop.zip',
@@ -408,7 +409,7 @@ export const PLATFORMS: Platform[] = [
       { title: 'Casual Users', description: 'Interface intuitiva que qualquer um pode usar.' },
       { title: 'Privacy Advocates', description: 'Mantenha seus dados sob seu controle total.' }
     ],
-    subcategories: ['Casual Users', 'Privacy Advocates', 'Media Collectors'],
+    subcategories: ['Home Server', 'Docker', 'Media'],
     repoUrl: 'https://github.com/IceWhaleTech/CasaOS',
     downloadUrl: 'https://casaos.io/',
     zipUrl: 'https://github.com/IceWhaleTech/CasaOS/archive/refs/heads/main.zip',
@@ -501,7 +502,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8 GB+ / 4 núcleos / 40 GB+ SSD',
     difficulty: 'Fácil',
     targetAudience: 'Instalar serviços sem config',
-    subcategories: ['App Store Users', 'Homelab Beginners'],
+    subcategories: ['Home Server', 'Docker', 'App Store'],
     repoUrl: 'https://github.com/runtipi/runtipi',
     downloadUrl: 'https://github.com/runtipi/runtipi/releases',
     zipUrl: 'https://github.com/runtipi/runtipi/archive/refs/heads/master.zip',
@@ -571,7 +572,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '2–4 GB / 2 núcleos / 40 GB SSD',
     difficulty: 'Muito fácil',
     targetAudience: 'VPS barato, projetos minimalistas',
-    subcategories: ['Budget Devs', 'Minimalists'],
+    subcategories: ['PaaS', 'Docker', 'Database'],
     repoUrl: 'https://github.com/easypanel-io/easypanel',
     downloadUrl: 'https://get.easypanel.io',
     installCommand: 'curl -sSL https://get.easypanel.io | sh',
@@ -639,7 +640,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '4–8 GB / 2–4 núcleos / 100 GB+',
     difficulty: 'Fácil',
     targetAudience: 'Não-programador querendo tudo rápido',
-    subcategories: ['Non-Tech Users', 'Self-Hosting Advocates'],
+    subcategories: ['Home Server', 'Debian', 'Self-Hosting'],
     repoUrl: 'https://github.com/YunoHost/yunohost',
     downloadUrl: 'https://yunohost.org/en/install',
     installCommand: 'Follow official ISO installation guide',
@@ -711,7 +712,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '4 GB / 2 núcleos / 40 GB SSD',
     difficulty: 'Fácil',
     targetAudience: 'Dev que quer controle total sem PaaS',
-    subcategories: ['Ruby on Rails Devs', 'Laravel Devs'],
+    subcategories: ['Deployment', 'CLI', 'Docker'],
     repoUrl: 'https://github.com/basecamp/kamal',
     downloadUrl: 'https://rubygems.org/gems/kamal',
     installCommand: 'gem install kamal',
@@ -777,7 +778,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '4–8 GB / 4 núcleos / 50 GB SSD',
     difficulty: 'Médio',
     targetAudience: 'Segurança alta, alternativa Docker',
-    subcategories: ['Security Focused', 'Enterprise Devs'],
+    subcategories: ['Containers', 'Management', 'Security'],
     repoUrl: 'https://github.com/containers/podman',
     downloadUrl: 'https://podman-desktop.io/',
     installCommand: 'sudo apt install podman',
@@ -843,7 +844,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '16 GB+ / 8 núcleos / 100 GB+ SSD',
     difficulty: 'Difícil',
     targetAudience: 'Time DevOps Kubernetes enterprise',
-    subcategories: ['DevOps Teams', 'Enterprise Architects'],
+    subcategories: ['Kubernetes', 'Orchestration', 'Multi-Cluster'],
     repoUrl: 'https://github.com/rancher/rancher',
     downloadUrl: 'https://hub.docker.com/r/rancher/rancher',
     installCommand: 'docker run -d --restart=unless-stopped -p 80:80 -p 443:443 rancher/rancher',
@@ -916,7 +917,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '16–32 GB / 8 núcleos / 100 GB+',
     difficulty: 'Difícil',
     targetAudience: 'Kubernetes completo com painel fácil',
-    subcategories: ['Cloud Native Devs', 'K8s Operators'],
+    subcategories: ['Kubernetes', 'Management', 'Cloud Native'],
     repoUrl: 'https://github.com/kubesphere/kubesphere',
     downloadUrl: 'https://kubesphere.io/docs/quickstart/introduction/',
     installCommand: './kk create cluster --name demo',
@@ -990,7 +991,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8 GB / 4 núcleos / 50 GB SSD',
     difficulty: 'Médio',
     targetAudience: 'Funções pequenas sem cloud pago',
-    subcategories: ['Serverless Devs', 'Automation Engineers'],
+    subcategories: ['Serverless', 'Orchestration', 'Automation'],
     repoUrl: 'https://github.com/openfaas/faas',
     downloadUrl: 'https://www.openfaas.com/',
     installCommand: 'arkade get faas-cli',
@@ -1054,7 +1055,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '4 GB / 2 núcleos / 40 GB SSD',
     difficulty: 'Fácil',
     targetAudience: 'Hardware limitado, alternativa leve',
-    subcategories: ['MVP Builders', 'Resource Conscious'],
+    subcategories: ['PaaS', 'Docker', 'Lightweight'],
     repoUrl: 'https://github.com/swiftwave/swiftwave',
     downloadUrl: 'https://swiftwave.org/',
     installCommand: 'curl -sSL https://swiftwave.org/install.sh | sh',
@@ -1123,7 +1124,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8 GB / 4 núcleos / 100 GB+',
     difficulty: 'Fácil',
     targetAudience: 'Donos de hardware Zima',
-    subcategories: ['ZimaBoard Owners', 'NAS Enthusiasts'],
+    subcategories: ['Home Server', 'NAS', 'Docker'],
     repoUrl: 'https://github.com/IceWhaleTech/ZimaOS',
     downloadUrl: 'https://www.zimaspace.com/zimaos',
     installCommand: 'Flash to ZimaBoard/ZimaBlade',
@@ -1200,7 +1201,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '4 GB / 2 núcleos / 50 GB SSD',
     difficulty: 'Médio',
     targetAudience: 'Git + CI/CD 100% próprio',
-    subcategories: ['Self-Hosted Git Users', 'Privacy Conscious Teams'],
+    subcategories: ['CI/CD', 'Git', 'Self-Hosted'],
     repoUrl: 'https://github.com/go-gitea/gitea',
     downloadUrl: 'https://dl.gitea.com/',
     installCommand: 'docker run -d --name=gitea -p 3000:3000 gitea/gitea:latest',
@@ -1273,7 +1274,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8–16 GB / 4 núcleos / 50 GB SSD',
     difficulty: 'Médio',
     targetAudience: 'Aprendendo/testando Kubernetes local',
-    subcategories: ['K8s Learners', 'Local Devs'],
+    subcategories: ['Kubernetes', 'Docker', 'Containers'],
     repoUrl: 'https://github.com/k3s-io/k3s',
     downloadUrl: 'https://rancherdesktop.io/',
     installCommand: 'curl -sfL https://get.k3s.io | sh -',
@@ -1339,7 +1340,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8–16 GB / 4–8 núcleos / 100 GB+',
     difficulty: 'Difícil',
     targetAudience: 'Stack HashiCorp ou workloads variados',
-    subcategories: ['HashiCorp Users', 'Mixed Workload Operators'],
+    subcategories: ['Orchestration', 'Scheduling', 'Containers'],
     repoUrl: 'https://github.com/hashicorp/nomad',
     downloadUrl: 'https://www.nomadproject.io/downloads',
     installCommand: 'sudo apt install nomad',
@@ -1404,7 +1405,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8–16 GB / 4 núcleos / 80 GB+ SSD',
     difficulty: 'Médio',
     targetAudience: 'Quem quer ZTNA/VPN/PaaS tudo junto open-source',
-    subcategories: ['Security Enthusiasts', 'Remote Workers'],
+    subcategories: ['PaaS', 'VPN', 'Security'],
     repoUrl: 'https://github.com/octelium/octelium',
     downloadUrl: 'https://octelium.com/',
     installCommand: 'curl -sSL https://octelium.com/install | bash',
@@ -1468,7 +1469,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '4 GB / 2 núcleos / 40 GB SSD',
     difficulty: 'Médio',
     targetAudience: 'Devs que preferem CLI leve e eficiente',
-    subcategories: ['CLI Lovers', 'Fast Iterators'],
+    subcategories: ['CLI', 'PaaS', 'Lightweight'],
     repoUrl: 'https://github.com/haloy-io/haloy',
     downloadUrl: 'https://haloy.io/',
     installCommand: 'curl -sSL https://haloy.io/install | sh',
@@ -1537,7 +1538,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '4 GB / 2 núcleos / 40 GB SSD',
     difficulty: 'Fácil',
     targetAudience: 'Push-to-deploy simples em VPS próprio',
-    subcategories: ['GitHub Users', 'Simple Deployers'],
+    subcategories: ['CLI', 'Deployment', 'Git'],
     repoUrl: 'https://github.com/justdeploy/justdeploy',
     downloadUrl: 'https://justdeploy.tech/',
     installCommand: 'curl -sSL https://justdeploy.tech/install | sh',
@@ -1601,7 +1602,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8 GB / 4 núcleos / 60 GB+',
     difficulty: 'Médio-Difícil',
     targetAudience: 'Heroku em Kubernetes próprio',
-    subcategories: ['K8s Devs', 'Heroku Fans'],
+    subcategories: ['PaaS', 'Kubernetes', 'Deployment'],
     repoUrl: 'https://github.com/kubero-dev/kubero',
     downloadUrl: 'https://kubero.dev/',
     installCommand: 'kubectl apply -f https://raw.githubusercontent.com/kubero-dev/kubero/main/install.yaml',
@@ -1665,7 +1666,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '2 GB / 1–2 núcleos / 20 GB',
     difficulty: 'Fácil',
     targetAudience: 'Projetos minimalistas em hardware muito limitado',
-    subcategories: ['Minimalist Devs', 'Legacy Hardware Users'],
+    subcategories: ['PaaS', 'Git', 'CLI'],
     repoUrl: 'https://github.com/piku/piku',
     downloadUrl: 'https://piku.github.io/',
     installCommand: 'curl https://raw.githubusercontent.com/piku/piku/master/piku.py > piku.py',
@@ -1735,7 +1736,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8 GB / 4 núcleos / 80 GB+',
     difficulty: 'Médio',
     targetAudience: 'Empresas BR ou Tsuru antigo',
-    subcategories: ['Corporate Devs', 'Brazilian Tech Teams'],
+    subcategories: ['PaaS', 'Kubernetes', 'Cloud Native'],
     repoUrl: 'https://github.com/tsuru/tsuru',
     downloadUrl: 'https://tsuru.io/',
     installCommand: 'curl -sSL https://tsuru.io/get | bash',
@@ -1800,7 +1801,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8 GB / 4 núcleos / 50 GB+',
     difficulty: 'Médio-Difícil',
     targetAudience: 'Quem mantém Deis-like antigo',
-    subcategories: ['Deis Users', 'Legacy K8s Operators'],
+    subcategories: ['PaaS', 'Kubernetes', 'Deployment'],
     repoUrl: 'https://github.com/teamhephy/workflow',
     downloadUrl: 'https://teamhephy.com/',
     installCommand: 'helm install hephy/workflow',
@@ -1868,7 +1869,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8 GB / 4 núcleos / 60 GB SSD',
     difficulty: 'Médio',
     targetAudience: 'Privacidade alta em homelab',
-    subcategories: ['Security Conscious', 'Modern Homelabers'],
+    subcategories: ['Home Server', 'Security', 'VPN'],
     repoUrl: 'https://github.com/azukaar/Cosmos-Cloud',
     downloadUrl: 'https://cosmos-cloud.io/',
     installCommand: 'docker run -d --name cosmos-server -p 80:80 -p 443:443 azukaar/cosmos-server',
@@ -1937,7 +1938,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '16 GB+ / 8 núcleos / 100 GB+',
     difficulty: 'Difícil',
     targetAudience: 'Empresas híbridas',
-    subcategories: ['Hybrid Cloud Architects', 'Enterprise Ops'],
+    subcategories: ['PaaS', 'Containers', 'Infrastructure'],
     repoUrl: 'https://github.com/cycleplatform/core',
     downloadUrl: 'https://cycle.io/',
     installCommand: 'Contact Cycle.io for self-hosted core setup',
@@ -2006,7 +2007,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8 GB / 4 núcleos / 50 GB SSD',
     difficulty: 'Médio',
     targetAudience: 'CI/CD simples em casa',
-    subcategories: ['CI/CD Enthusiasts', 'Automation Fans'],
+    subcategories: ['CI/CD', 'Docker', 'Deployment'],
     repoUrl: 'https://github.com/dyrector-io/dyrectorio',
     downloadUrl: 'https://dyrector.io/',
     installCommand: 'docker-compose up -d',
@@ -2075,7 +2076,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8 GB / 4 núcleos / 80 GB+',
     difficulty: 'Médio',
     targetAudience: 'Bundles CNAB/portabilidade',
-    subcategories: ['Package Maintainers', 'Cloud Portability Experts'],
+    subcategories: ['PaaS', 'Kubernetes', 'Deployment'],
     repoUrl: 'https://github.com/getporter/porter',
     downloadUrl: 'https://porter.sh/install/',
     installCommand: 'curl -L https://porter.sh/install.sh | bash',
@@ -2140,7 +2141,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '32 GB+ / 8+ núcleos / 200 GB+',
     difficulty: 'Difícil',
     targetAudience: 'Empresas grandes K8s open',
-    subcategories: ['Enterprise DevOps', 'Red Hat Users'],
+    subcategories: ['Kubernetes', 'PaaS', 'Multi-Cluster'],
     repoUrl: 'https://github.com/okd-project/okd',
     downloadUrl: 'https://www.okd.io/download/',
     installCommand: 'Follow OKD installation guide for your infrastructure',
@@ -2213,7 +2214,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '16–32 GB / 8 núcleos / 100 GB+',
     difficulty: 'Difícil',
     targetAudience: 'Stack Cloud Foundry antigo',
-    subcategories: ['Legacy PaaS Operators', 'Java Enterprise Devs'],
+    subcategories: ['PaaS', 'Application Platform', 'Containers'],
     repoUrl: 'https://github.com/cloudfoundry/cf-deployment',
     downloadUrl: 'https://www.cloudfoundry.org/',
     installCommand: 'bosh deploy -d cf cf-deployment.yml',
@@ -2282,7 +2283,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '16 GB+ / 8 núcleos / 100 GB+',
     difficulty: 'Médio-Difícil',
     targetAudience: 'UI moderna + self-hosted parcial',
-    subcategories: ['Modern Full Stack Devs', 'Hybrid Cloud Users'],
+    subcategories: ['PaaS', 'Deployment', 'Containers'],
     repoUrl: 'https://github.com/northflank',
     downloadUrl: 'https://northflank.com/',
     installCommand: 'Connect your infrastructure in Northflank dashboard',
@@ -2354,7 +2355,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '4 GB / 2 núcleos / 40 GB SSD',
     difficulty: 'Fácil',
     targetAudience: 'Projetos muito básicos (verificar atualizações)',
-    subcategories: ['Static Site Owners', 'Minimalist Hosts'],
+    subcategories: ['Web Server', 'Hosting', 'Lightweight'],
     repoUrl: 'https://github.com/turuhost',
     downloadUrl: 'https://turuhost.com/',
     installCommand: 'Check official website for latest info',
@@ -2398,6 +2399,111 @@ export const PLATFORMS: Platform[] = [
     applicabilityMetrics: { enterpriseReady: 10, researchFocus: 5, personalUse: 100, edgeComputing: 20 }
   },
   {
+    id: 'dokku',
+    position: 34,
+    name: 'Dokku',
+    focus: 'PaaS open-source leve e extensível estilo Heroku',
+    advantages: [
+      { tag: 'Deploy Git Push', explanation: 'Faça o deploy do seu aplicativo web simplesmente executando um "git push dokku main". O Dokku se encarrega de construir e iniciar o container.' },
+      { tag: 'Heroku-like Buildpacks', explanation: 'Suporta buildpacks oficiais do Heroku e arquivos Dockerfile para detectar automaticamente a tecnologia e configurar o ambiente.' },
+      { tag: 'Ecossistema de Plugins', explanation: 'Instale bancos de dados como PostgreSQL, Redis, MariaDB e outros serviços auxiliares com apenas um comando de plugin.' },
+      { tag: 'Consumo Mínimo', explanation: 'Roda perfeitamente em servidores extremamente baratos com 1 GB de RAM, ideal para desenvolvedores indie e pequenos protótipos.' }
+    ],
+    examples: 'Deploy ágil de APIs Node.js/Python, Landing pages dinâmicas, Microserviços em Go ou Rust',
+    detailedExamples: [
+      { title: 'Hospedagem Econômica de Múltiplos Apps', description: 'Crie e publique dezenas de pequenos aplicativos e APIs de clientes em um único VPS de baixo custo sem complexidade.' },
+      { title: 'Ambiente de Homelab Dev-focused', description: 'Configure uma pipeline de deploy local extremamente ágil para testar suas aplicações sem lidar com interfaces visuais pesadas.' }
+    ],
+    hardwareMin: '1 GB RAM / 1 núcleo CPU / 10 GB Disco',
+    hardwareRec: '2 GB RAM / 2 núcleos CPU / 20 GB SSD',
+    difficulty: 'Médio',
+    targetAudience: 'Desenvolvedores Indie, DevOps e Sysadmins minimalistas',
+    subcategories: ['PaaS', 'Docker', 'CLI', 'Git-Flow'],
+    repoUrl: 'https://github.com/dokku/dokku',
+    downloadUrl: 'https://dokku.com/',
+    installCommand: 'wget -qO- https://raw.githubusercontent.com/dokku/dokku/v0.34.8/bootstrap.sh | sudo DOKKU_TAG=v0.34.8 bash',
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 75, researchFocus: 20, personalUse: 95, edgeComputing: 50 }
+  },
+  {
+    id: 'waypoint',
+    position: 35,
+    name: 'HashiCorp Waypoint',
+    focus: 'Build, deploy e release consistente em múltiplos ambientes',
+    advantages: [
+      { tag: 'Arquivo waypoint.hcl', explanation: 'Configuração declarativa e padronizada que descreve todo o ciclo de vida da aplicação de forma consistente.' },
+      { tag: 'Abstração de Infra', explanation: 'Publique o mesmo aplicativo em Docker local, Kubernetes ou AWS ECS sem alterar o código-fonte.' },
+      { tag: 'Painel Web Elegante', explanation: 'Interface visual moderna para acompanhar deploys, visualizar logs históricos e obter URLs de acesso rápido.' }
+    ],
+    examples: 'Deployment padronizado em ambientes híbridos, Pipelines de CI/CD simplificadas, Monitoramento de releases',
+    detailedExamples: [
+      { title: 'Padronização de Deploy em Times', description: 'Garanta que todos os desenvolvedores usem o mesmo fluxo de deploy independente da plataforma de destino.' }
+    ],
+    hardwareMin: '2 GB RAM / 2 núcleos CPU / 20 GB Disco',
+    hardwareRec: '4 GB RAM / 4 núcleos CPU / 40 GB SSD',
+    difficulty: 'Médio-Difícil',
+    targetAudience: 'Engenheiros DevOps e Times de Desenvolvimento',
+    subcategories: ['Deployment', 'CLI', 'Multi-Cloud'],
+    repoUrl: 'https://github.com/hashicorp/waypoint',
+    downloadUrl: 'https://www.waypointproject.io/',
+    installCommand: 'curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg && echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list && sudo apt update && sudo apt install waypoint',
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 90, researchFocus: 30, personalUse: 70, edgeComputing: 60 }
+  },
+  {
+    id: 'knative',
+    position: 36,
+    name: 'Knative',
+    focus: 'Plataforma Serverless robusta baseada em Kubernetes',
+    advantages: [
+      { tag: 'Scale-to-Zero', explanation: 'Economize recursos de forma drástica desligando pods de containers quando não houver requisições ativas.' },
+      { tag: 'Roteamento Canário', explanation: 'Divida o tráfego de rede gradualmente entre diferentes versões da aplicação para deploys extremamente seguros.' },
+      { tag: 'Eventos Declarativos', explanation: 'Integre fluxos de eventos complexos baseados em CloudEvents de forma nativa com Kafka, RabbitMQ ou GCP Pub/Sub.' }
+    ],
+    examples: 'APIs Serverless de Alta Escala, Processamento Assíncrono de Imagens, Pipelines de Dados sob demanda',
+    detailedExamples: [
+      { title: 'Arquitetura de Microsserviços Reativos', description: 'Suba funções de processamento pesado que só consomem CPU e RAM no cluster K8s quando são acionadas.' }
+    ],
+    hardwareMin: '8 GB RAM / 4 núcleos CPU / 50 GB SSD',
+    hardwareRec: '16 GB+ RAM / 8 núcleos CPU / 100 GB NVMe',
+    difficulty: 'Difícil',
+    targetAudience: 'Arquitetos Cloud Native e Engenheiros de Plataforma',
+    subcategories: ['Kubernetes', 'Serverless', 'Cloud Native'],
+    repoUrl: 'https://github.com/knative/serving',
+    downloadUrl: 'https://knative.dev/',
+    installCommand: 'kubectl apply -f https://github.com/knative/serving/releases/download/v1.11.0/serving-crds.yaml',
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
+    applicabilityMetrics: { enterpriseReady: 100, researchFocus: 50, personalUse: 40, edgeComputing: 50 }
+  },
+  {
+    id: 'kubevela',
+    position: 37,
+    name: 'KubeVela',
+    focus: 'Entrega contínua e gerenciamento de aplicações multi-cluster',
+    advantages: [
+      { tag: 'Open Application Model', explanation: 'Abstraia YAMLs complexos do Kubernetes com foco puro na declaração das necessidades do aplicativo.' },
+      { tag: 'Fluxos Multi-cluster', explanation: 'Implante e gerencie o ciclo de vida de aplicações distribuídas em múltiplos ambientes de nuvem e borda de forma centralizada.' },
+      { tag: 'Workflow Integrado', explanation: 'Crie passos declarativos de CI/CD para testar, validar, notificar e publicar aplicações usando CUE language.' }
+    ],
+    examples: 'Gestão centralizada de aplicações híbridas, Deploys multi-ambiente consistentes, Abstração do Kubernetes para devs',
+    detailedExamples: [
+      { title: 'Plataforma Interna de Desenvolvimento (IDP)', description: 'Crie uma interface simplificada para seus desenvolvedores implantarem aplicações sem precisar de conhecimentos profundos de Kubernetes.' }
+    ],
+    hardwareMin: '4 GB RAM / 2 núcleos CPU / 30 GB Disco',
+    hardwareRec: '8 GB RAM / 4 núcleos CPU / 60 GB SSD',
+    difficulty: 'Médio-Difícil',
+    targetAudience: 'Times Platform e DevOps em infraestruturas distribuídas',
+    subcategories: ['Kubernetes', 'CI/CD', 'GitOps'],
+    repoUrl: 'https://github.com/kubevela/kubevela',
+    downloadUrl: 'https://kubevela.io/',
+    installCommand: 'curl -fsSL https://kubevela.io/install.sh | bash',
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 95, researchFocus: 45, personalUse: 50, edgeComputing: 70 }
+  }
+];
+
+export const STACK_PLATFORMS: Platform[] = [
+{
     id: 'home-assistant',
     position: 34,
     name: 'Home Assistant',
@@ -2553,7 +2659,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '4GB RAM / 4 núcleos CPU / 40GB SSD',
     difficulty: 'Médio',
     targetAudience: 'Homelabbers e Desenvolvedores Web',
-    subcategories: ['Orquestração', 'Proxy', 'DevOps'],
+    subcategories: ['Orquestração', 'Proxy', 'Infraestrutura'],
     repoUrl: 'https://github.com/traefik/traefik',
     downloadUrl: 'https://portainer.io/install',
     zipUrl: 'https://github.com/traefik/traefik/archive/refs/heads/master.zip',
@@ -2590,7 +2696,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '4GB RAM / 2 núcleos CPU / 20GB SSD',
     difficulty: 'Médio-Difícil',
     targetAudience: 'DevOps e Entusiastas de Cloud-Native',
-    subcategories: ['Kubernetes', 'Orquestração', 'Enterprise'],
+    subcategories: ['Kubernetes', 'Orquestração', 'Edge'],
     repoUrl: 'https://github.com/k3s-io/k3s',
     downloadUrl: 'https://k3s.io/',
     zipUrl: 'https://github.com/k3s-io/k3s/archive/refs/heads/master.zip',
@@ -2806,7 +2912,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '2GB RAM / 2 núcleos CPU / 20GB SSD',
     difficulty: 'Médio',
     targetAudience: 'Escritores, Jornalistas e Criadores de Conteúdo',
-    subcategories: ['CMS', 'Blog', 'Marketing'],
+    subcategories: ['CMS', 'Blog', 'Publishing'],
     repoUrl: 'https://github.com/TryGhost/Ghost',
     downloadUrl: 'https://ghost.org/docs/install/',
     zipUrl: 'https://github.com/TryGhost/Ghost/archive/refs/heads/main.zip',
@@ -2842,7 +2948,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '8GB RAM / 4 núcleos CPU / 100GB SSD (Retenção de dados)',
     difficulty: 'Médio-Difícil',
     targetAudience: 'SREs e Administradores de Sistemas',
-    subcategories: ['Monitoramento', 'DevOps', 'Métricas'],
+    subcategories: ['Monitoramento', 'Observabilidade', 'Métricas'],
     repoUrl: 'https://github.com/prometheus/prometheus',
     downloadUrl: 'https://prometheus.io/download/',
     zipUrl: 'https://github.com/prometheus/prometheus/archive/refs/heads/master.zip',
@@ -2878,7 +2984,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '12GB+ RAM / 4 núcleos CPU / SSD Rápido',
     difficulty: 'Difícil',
     targetAudience: 'Administradores de TI e Empresas',
-    subcategories: ['E-mail', 'Comunicação', 'Enterprise'],
+    subcategories: ['E-mail', 'Comunicação', 'Servidor de E-mail'],
     repoUrl: 'https://github.com/mailcow/mailcow-dockerized',
     downloadUrl: 'https://mailcow.github.io/mailcow-dockerized-docs/i_install/',
     zipUrl: 'https://github.com/mailcow/mailcow-dockerized/archive/refs/heads/master.zip',
@@ -2914,7 +3020,7 @@ export const PLATFORMS: Platform[] = [
     hardwareRec: '1GB RAM / 1 núcleo CPU / 10GB SSD',
     difficulty: 'Muito fácil',
     targetAudience: 'Todos os usuários de Homelab',
-    subcategories: ['Monitoramento', 'Uptime', 'DevOps'],
+    subcategories: ['Monitoramento', 'Uptime', 'Alertas'],
     repoUrl: 'https://github.com/louislam/uptime-kuma',
     downloadUrl: 'https://github.com/louislam/uptime-kuma/releases',
     zipUrl: 'https://github.com/louislam/uptime-kuma/archive/refs/heads/master.zip',
@@ -2963,11 +3069,8 @@ export const PLATFORMS: Platform[] = [
     ],
     deployMethods: { dragNDrop: false, autoDeploy: true, ftp: true, upload: true, cli: true },
     applicabilityMetrics: { enterpriseReady: 85, researchFocus: 40, personalUse: 90, edgeComputing: 30 }
-  }
-];
-
-export const STACK_PLATFORMS: Platform[] = [
-  {
+  },
+{
     id: 'appwrite-stack',
     position: 50,
     name: 'Appwrite Stack',
@@ -3036,29 +3139,129 @@ export const STACK_PLATFORMS: Platform[] = [
     ],
     deployMethods: { dragNDrop: true, autoDeploy: true, ftp: true, upload: true, cli: true },
     applicabilityMetrics: { enterpriseReady: 75, researchFocus: 20, personalUse: 100, edgeComputing: 60 }
+  },
+  {
+    id: 'wireguard-pihole-stack',
+    position: 70,
+    name: 'WireGuard + Pi-hole Stack',
+    focus: 'VPN de alta velocidade com bloqueio de anúncios global',
+    advantages: [
+      { tag: 'Criptografia Moderna', explanation: 'Protocolo WireGuard extremamente rápido, seguro e amigável com a bateria do celular para conexões remotas.' },
+      { tag: 'Bloqueio em nível de DNS', explanation: 'Bloqueie anúncios, rastreadores e sites maliciosos para todos os dispositivos da casa (smart TVs, celulares, consoles) sem instalar extensões.' },
+      { tag: 'Resolução de DNS Local', explanation: 'Crie domínios amigáveis locais (ex: router.home) para acessar seus serviços do Homelab de forma limpa.' }
+    ],
+    examples: 'Rede privada residencial ultra-segura, Bloqueador de anúncios para rede local, Acesso remoto criptografado ao homelab',
+    detailedExamples: [
+      { title: 'Homelab VPN & AdBlock Centralizado', description: 'Navegue na internet de forma segura de qualquer lugar do mundo acessando a rede da sua casa livre de propagandas.' }
+    ],
+    hardwareMin: '512 MB RAM / 1 núcleo CPU / 5 GB Disco',
+    hardwareRec: '1-2 GB RAM / 1-2 núcleos CPU / 10 GB SSD',
+    difficulty: 'Fácil',
+    targetAudience: 'Usuários domésticos e entusiastas de segurança/privacidade',
+    subcategories: ['Segurança', 'VPN', 'Rede', 'DNS'],
+    repoUrl: 'https://github.com/pi-hole/docker-pi-hole',
+    downloadUrl: 'https://docs.pi-hole.io/',
+    installCommand: 'docker compose up -d',
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 60, researchFocus: 30, personalUse: 100, edgeComputing: 90 }
+  },
+  {
+    id: 'rustdesk-stack',
+    position: 71,
+    name: 'RustDesk Stack',
+    focus: 'Alternativa self-hosted ultra-veloz ao TeamViewer e AnyDesk',
+    advantages: [
+      { tag: 'Controle Total de Dados', explanation: 'Seus dados de imagem e controle remoto trafegam puramente pelo seu próprio servidor, garantindo privacidade corporativa absoluta.' },
+      { tag: 'Alta Performance', explanation: 'Escrito em Rust, consome pouquíssima CPU e oferece taxas de quadros extremamente suaves.' },
+      { tag: 'Zero Configuração de Cliente', explanation: 'Baixe o executável oficial, aponte para o IP do seu servidor e comece a prestar suporte remoto instantaneamente.' }
+    ],
+    examples: 'Suporte de TI em redes corporativas privadas, Acesso remoto ao computador de casa, Alternativa sem assinaturas caras',
+    detailedExamples: [
+      { title: 'Infraestrutura de Suporte Corporativo', description: 'Monte sua própria rede de suporte técnico seguro para computadores e servidores de múltiplos escritórios sem limites de uso.' }
+    ],
+    hardwareMin: '1 GB RAM / 1 núcleo CPU / 10 GB Disco',
+    hardwareRec: '2 GB RAM / 2 núcleos CPU / 20 GB SSD',
+    difficulty: 'Fácil',
+    targetAudience: 'Profissionais de Suporte de TI, Helpdesks e Administradores de Sistemas',
+    subcategories: ['Suporte Remoto', 'Rust', 'Produtividade'],
+    repoUrl: 'https://github.com/rustdesk/rustdesk-server',
+    downloadUrl: 'https://rustdesk.com/',
+    installCommand: 'docker-compose up -d',
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 90, researchFocus: 20, personalUse: 100, edgeComputing: 80 }
+  },
+  {
+    id: 'nginx-proxy-manager-stack',
+    position: 72,
+    name: 'Nginx Proxy Manager Stack',
+    focus: 'Interface web amigável para gerenciamento de Proxy Reverso e SSL',
+    advantages: [
+      { tag: 'Painel Web Intuitivo', explanation: 'Gerencie domínios, redirecionamentos e streams TCP/UDP sem precisar editar arquivos de configuração do Nginx manualmente.' },
+      { tag: 'SSL Automático e Grátis', explanation: "Gere e renove certificados de segurança Let's Encrypt automaticamente para todos os seus subdomínios com poucos cliques." },
+      { tag: 'Controles de Acesso', explanation: 'Defina listas de IPs permitidos ou configure autenticação básica com usuário/senha na frente de serviços sensíveis.' }
+    ],
+    examples: 'Exposição segura de serviços do Homelab para a internet, Gerenciamento de múltiplos domínios em um único IP, SSL fácil',
+    detailedExamples: [
+      { title: 'Gateway de Exposição de Homelab', description: 'Aponte subdomínios como nextcloud.meudominio.com ou plex.meudominio.com para servidores locais diferentes com segurança SSL.' }
+    ],
+    hardwareMin: '512 MB RAM / 1 núcleo CPU / 5 GB Disco',
+    hardwareRec: '1 GB RAM / 1-2 núcleos CPU / 10 GB SSD',
+    difficulty: 'Fácil',
+    targetAudience: 'Hospedadores Web e entusiastas do Homelab',
+    subcategories: ['Proxy Reverso', 'Segurança', 'Nginx'],
+    repoUrl: 'https://github.com/NginxProxyManager/nginx-proxy-manager',
+    downloadUrl: 'https://nginxproxymanager.com/',
+    installCommand: 'docker compose up -d',
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: true, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 85, researchFocus: 20, personalUse: 100, edgeComputing: 80 }
+  },
+  {
+    id: 'homarr-stack',
+    position: 73,
+    name: 'Homarr Stack',
+    focus: 'Dashboard elegante e centralizado para seu Homelab e aplicações',
+    advantages: [
+      { tag: 'Widgets Dinâmicos', explanation: 'Mostre estatísticas em tempo real de serviços como Pi-hole, Plex, torrent clients e uso geral de hardware do servidor.' },
+      { tag: 'Gerenciador de Aplicativos', explanation: 'Agrupe e organize seus links de forma limpa, com ícones personalizados integrados via FontAwesome ou imagens locais.' },
+      { tag: 'Totalmente Customizável', explanation: 'Munte cores, layouts, arraste e solte cartões com total liberdade e sem precisar programar nada.' }
+    ],
+    examples: 'Portal de entrada do Homelab, Central de ferramentas internas da empresa, Organização de atalhos e monitoramento',
+    detailedExamples: [
+      { title: 'Página Inicial do Servidor Caseiro', description: 'Crie uma tela de boas-vindas elegante para sua família acessar Plex, Nextcloud e ver se o Pi-hole está funcionando perfeitamente.' }
+    ],
+    hardwareMin: '512 MB RAM / 1 núcleo CPU / 5 GB Disco',
+    hardwareRec: '1 GB RAM / 1 núcleo CPU / 10 GB SSD',
+    difficulty: 'Fácil',
+    targetAudience: 'Usuários Homelabbers e Administradores de rede local',
+    subcategories: ['Dashboard', 'Homelab', 'Visual'],
+    repoUrl: 'https://github.com/ajnart/homarr',
+    downloadUrl: 'https://homarr.dev/',
+    installCommand: 'docker run --name homarr -d -p 7575:7575 -v homarr_configs:/app/data/configs -v homarr_icons:/app/public/icons ghcr.io/ajnart/homarr:latest',
+    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
+    applicabilityMetrics: { enterpriseReady: 60, researchFocus: 15, personalUse: 100, edgeComputing: 70 }
   }
 ];
 
 export const SUMMARY_GROUPS: SummaryGroup[] = [
   {
     category: 'Iniciante / simples em casa',
-    suggestions: ['CasaOS', 'Tipi', 'EasyPanel', 'YunoHost', 'Nextcloud Hub', 'Home Assistant Stack', 'Uptime Kuma Stack', 'Vaultwarden Stack']
+    suggestions: ['CasaOS', 'Tipi', 'EasyPanel', 'YunoHost', 'Nextcloud Hub', 'Home Assistant Stack', 'Uptime Kuma Stack', 'Vaultwarden Stack', 'WireGuard + Pi-hole Stack', 'RustDesk Stack', 'Nginx Proxy Manager Stack', 'Homarr Stack']
   },
   {
     category: 'Hospedar como Vercel/Railway grátis',
-    suggestions: ['Coolify', 'Dokploy', 'CapRover', 'Swiftwave', 'Appwrite Stack']
+    suggestions: ['Coolify', 'Dokploy', 'CapRover', 'Swiftwave', 'Appwrite Stack', 'Dokku']
   },
   {
     category: 'VPS pequeno/barato (≤4 GB RAM)',
-    suggestions: ['EasyPanel', 'Swiftwave', 'Kamal', 'Piku']
+    suggestions: ['EasyPanel', 'Swiftwave', 'Kamal', 'Piku', 'Dokku']
   },
   {
     category: 'Containers organizados',
-    suggestions: ['Portainer', 'Coolify', 'Dokploy', 'Docker + Traefik + Portainer']
+    suggestions: ['Portainer', 'Coolify', 'Dokploy', 'Docker + Traefik + Portainer', 'Nginx Proxy Manager Stack']
   },
   {
     category: 'Kubernetes sem complicar muito',
-    suggestions: ['K3s + Rancher Desktop', 'KubeSphere', 'Rancher', 'K3s (Lightweight Kubernetes)']
+    suggestions: ['K3s + Rancher Desktop', 'KubeSphere', 'Rancher', 'K3s (Lightweight Kubernetes)', 'KubeVela']
   },
   {
     category: 'Monitoramento e Observabilidade',
@@ -3066,7 +3269,7 @@ export const SUMMARY_GROUPS: SummaryGroup[] = [
   },
   {
     category: 'Funções serverless pequenas',
-    suggestions: ['OpenFaaS']
+    suggestions: ['OpenFaaS', 'Knative']
   },
   {
     category: 'Git + CI/CD tudo em casa',
@@ -3074,15 +3277,15 @@ export const SUMMARY_GROUPS: SummaryGroup[] = [
   },
   {
     category: 'Acesso zero trust/VPN/PaaS unificado',
-    suggestions: ['Octelium', 'Cosmos Cloud']
+    suggestions: ['Octelium', 'Cosmos Cloud', 'WireGuard + Pi-hole Stack']
   },
   {
     category: 'Empresa grande / privacidade total',
-    suggestions: ['Rancher', 'KubeSphere', 'OpenShift (OKD)', 'Northflank', 'ELK Stack', 'Prometheus & Grafana', 'Mailcow: dockerized']
+    suggestions: ['Rancher', 'KubeSphere', 'OpenShift (OKD)', 'Northflank', 'ELK Stack', 'Prometheus & Grafana', 'Mailcow: dockerized', 'Knative', 'KubeVela', 'HashiCorp Waypoint']
   },
   {
     category: 'Deploy CLI leve / minimalista',
-    suggestions: ['Haloy', 'Kamal', 'JustDeploy']
+    suggestions: ['Haloy', 'Kamal', 'JustDeploy', 'Dokku', 'HashiCorp Waypoint']
   },
   {
     category: 'Projetos legados/antigos',
@@ -3116,7 +3319,7 @@ export const WHITE_LABEL_PLATFORMS: Platform[] = [
     hardwareRec: '4 GB / 4 núcleos / 40 GB SSD',
     difficulty: 'Fácil',
     targetAudience: 'Agências de marketing e automação',
-    subcategories: ['Chatbots', 'Marketing Automation', 'Lead Gen'],
+    subcategories: ['Chatbots', 'Conversational Flows', 'Lead Gen'],
     repoUrl: 'https://github.com/baptisteArno/typebot.io',
     installCommand: 'docker-compose up -d',
     commands: [
@@ -3180,7 +3383,7 @@ export const WHITE_LABEL_PLATFORMS: Platform[] = [
     hardwareRec: '8 GB / 4 núcleos / 80 GB SSD',
     difficulty: 'Médio',
     targetAudience: 'Empresas e desenvolvedores de IA',
-    subcategories: ['Conversational AI', 'Enterprise', 'LLM Integration'],
+    subcategories: ['Conversational AI', 'Cognitive Agent', 'LLM Integration'],
     repoUrl: 'https://github.com/botpress/botpress',
     installCommand: 'docker run -d -p 3000:3000 botpress/server',
     commands: [
@@ -3303,7 +3506,7 @@ export const WHITE_LABEL_PLATFORMS: Platform[] = [
     hardwareRec: '8 GB / 4 núcleos / 80 GB SSD',
     difficulty: 'Médio-Difícil',
     targetAudience: 'Pequenas e médias empresas',
-    subcategories: ['Customer Support', 'WhatsApp CRM', 'Team Collaboration'],
+    subcategories: ['Customer Support', 'WhatsApp CRM', 'Multi-Agent Support'],
     repoUrl: 'https://github.com/canove/whaticket',
     installCommand: 'git clone && npm install && npm run build',
     commands: [
@@ -3481,7 +3684,7 @@ export const WHITE_LABEL_PLATFORMS: Platform[] = [
     hardwareRec: '4 GB / 4 núcleos / 40 GB SSD',
     difficulty: 'Médio',
     targetAudience: 'Profissionais de Marketing e Agências',
-    subcategories: ['Marketing Automation', 'Email Marketing', 'Lead Scoring'],
+    subcategories: ['Automation Engine', 'Email Marketing', 'Lead Scoring'],
     repoUrl: 'https://github.com/mautic/mautic',
     installCommand: 'docker run -d --name mautic -p 8080:80 mautic/mautic:v4',
     commands: [
@@ -4471,7 +4674,7 @@ export const WHITE_LABEL_PLATFORMS: Platform[] = [
     hardwareRec: '1 GB / 2 núcleos / 10 GB SSD',
     difficulty: 'Muito fácil',
     targetAudience: 'Desenvolvedores e Equipes de TI',
-    subcategories: ['Git', 'DevOps', 'Go'],
+    subcategories: ['Git', 'Version Control', 'Go'],
     repoUrl: 'https://github.com/go-gitea/gitea',
     installCommand: 'docker run -d --name gitea -p 3000:3000 -p 222:22 gitea/gitea:latest',
     commands: [
@@ -4506,7 +4709,7 @@ export const WHITE_LABEL_PLATFORMS: Platform[] = [
   }
 ];
 
-export const LLM_PLATFORMS: Platform[] = [
+const LLM_PLATFORMS_BASE: Platform[] = [
   {
     id: 'ollama',
     position: 1,
@@ -4868,74 +5071,6 @@ export const LLM_PLATFORMS: Platform[] = [
     huggingFaceUrl: 'https://huggingface.co/mistralai/Mistral-7B-v0.1'
   },
   {
-    id: 'flowise',
-    position: 6,
-    name: 'Flowise',
-    focus: 'Interface visual (Drag & Drop) para criar fluxos de IA complexos',
-    advantages: [
-      { tag: 'No-Code Workflow', explanation: 'Crie cadeias de IA (Langchain) conectando blocos visuais sem programar.' },
-      { tag: 'Integrações', explanation: 'Conecte facilmente com bancos de dados, APIs e ferramentas de terceiros.' },
-      { tag: 'Templates', explanation: 'Centenas de fluxos prontos para chat, agentes e automações.' }
-    ],
-    examples: 'Agentes de IA Autônomos, Chatbots com Acesso a APIs, Automação de Processos',
-    detailedExamples: [
-      { 
-        title: 'Agente de Vendas Inteligente', 
-        description: 'Crie um fluxo que consulta o estoque e responde dúvidas de clientes via API. Benefícios: Atendimento 24/7 personalizado.' 
-      },
-      { 
-        title: 'Automação de E-mails', 
-        description: 'Fluxo que lê e-mails, classifica o sentimento e gera uma resposta rascunho. Benefícios: Produtividade extrema para equipes de CS.' 
-      }
-    ],
-    hardwareMin: '2 GB RAM / Node.js / 5 GB Disco',
-    hardwareRec: '4 GB RAM / Docker / 20 GB SSD',
-    difficulty: 'Médio',
-    targetAudience: 'Desenvolvedores e Arquitetos de Soluções',
-    subcategories: ['Workflow', 'No-Code', 'Langchain'],
-    repoUrl: 'https://github.com/FlowiseAI/Flowise',
-    downloadUrl: 'https://docs.flowiseai.com/getting-started',
-    zipUrl: 'https://github.com/FlowiseAI/Flowise/archive/refs/heads/master.zip',
-    installCommand: 'npm install -g flowise && npx flowise start',
-    commands: [
-      { title: 'Instalar CLI', description: 'Instala o Flowise globalmente via NPM', command: 'npm install -g flowise' },
-      { title: 'Iniciar', description: 'Roda o Flowise localmente', command: 'npx flowise start' },
-      { title: 'Docker Compose', description: 'Sobe a stack completa via Docker', command: 'docker-compose up -d' }
-    ],
-    installationSteps: [
-      { title: 'Install', description: 'Instale via NPM ou Docker.', command: 'npm install -g flowise' },
-      { title: 'Start', description: 'Inicie o serviço.', command: 'npx flowise start' },
-      { title: 'Build Flow', description: 'Acesse http://localhost:3000 e comece a arrastar blocos.' }
-    ],
-    supportedDistros: [
-      { name: 'Qualquer OS com Node.js ou Docker', command: 'npx flowise start' }
-    ],
-    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
-    deployDetails: {
-      autoDeploy: {
-        description: 'Deploy via Docker Compose para persistência de fluxos e credenciais.',
-        script: 'docker-compose up -d'
-      },
-      upload: {
-        description: 'Upload de arquivos JSON de fluxos exportados.',
-        script: 'Import via UI Dashboard'
-      },
-      cli: {
-        description: 'Execução via npx para testes rápidos locais.',
-        script: 'npx flowise start'
-      }
-    },
-    metrics: {
-      tokensPerSec: 'Depende do LLM conectado',
-      vramUsage: 'Mínimo',
-      latency: 'Adiciona ~200ms de lógica',
-      efficiency: 'Alta para prototipagem',
-      scores: { 'Facilidade': 8, 'Performance': 6, 'Versatilidade': 10 }
-    },
-    applicabilityMetrics: { enterpriseReady: 90, researchFocus: 50, personalUse: 80, edgeComputing: 30 },
-    implementationGuide: 'Perfeito para criar agentes complexos sem escrever código Langchain manualmente. Use Docker Compose para persistência de dados.'
-  },
-  {
     id: 'text-generation-webui',
     position: 7,
     name: 'Text-generation-webui',
@@ -5245,177 +5380,6 @@ export const LLM_PLATFORMS: Platform[] = [
     implementationGuide: 'Se o seu foco é RAG (Chat com dados), o LlamaIndex é superior ao LangChain em facilidade de indexação.'
   },
   {
-    id: 'crewai',
-    position: 12,
-    name: 'CrewAI',
-    focus: 'Orquestração de múltiplos agentes de IA colaborativos',
-    advantages: [
-      { tag: 'Role-Playing', explanation: 'Defina papéis específicos (Pesquisador, Escritor, Revisor) para cada agente.' },
-      { tag: 'Processos', explanation: 'Defina se os agentes trabalham em sequência ou em paralelo.' },
-      { tag: 'Autonomia', explanation: 'Agentes podem usar ferramentas (busca web, calculadoras) para resolver tarefas.' }
-    ],
-    examples: 'Agência de Marketing Automática, Equipe de Pesquisa de Mercado, Automação de Conteúdo',
-    detailedExamples: [
-      { 
-        title: 'Criação de Newsletter Semanal', 
-        description: 'Um agente pesquisa tendências, outro escreve o texto e um terceiro revisa e formata. Benefícios: Automação completa de fluxos criativos.' 
-      }
-    ],
-    hardwareMin: 'Mínimo (Python)',
-    hardwareRec: 'Recomendado usar LLMs rápidos (Groq/Ollama)',
-    difficulty: 'Médio',
-    targetAudience: 'Desenvolvedores e Empreendedores',
-    subcategories: ['Multi-Agent', 'Automation', 'Orchestration'],
-    repoUrl: 'https://github.com/joaomdmoura/crewAI',
-    installCommand: 'pip install crewai',
-    installationSteps: [
-      { title: 'Install', description: 'Instale o pacote.', command: 'pip install crewai' },
-      { title: 'Define Agents', description: 'Crie seus agentes com Goal e Backstory.' },
-      { title: 'Kickoff', description: 'Inicie a tarefa e veja os agentes colaborarem.' }
-    ],
-    supportedDistros: [
-      { name: 'Qualquer OS com Python', command: 'pip install crewai' }
-    ],
-    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
-    deployDetails: {
-      autoDeploy: {
-        description: 'Deploy via CrewAI Cloud ou como script Python em VPS.',
-        script: 'pip install crewai && python main.py'
-      },
-      upload: {
-        description: 'Deploy de código de agentes via Git.',
-        script: 'git push origin main'
-      },
-      cli: {
-        description: 'Gerenciamento de tarefas e agentes via terminal.',
-        script: 'crewai run'
-      }
-    },
-    metrics: {
-      tokensPerSec: 'N/A',
-      vramUsage: 'N/A',
-      latency: 'Alta (Múltiplas chamadas de LLM)',
-      efficiency: 'Alta para tarefas complexas',
-      scores: { 'Facilidade': 7, 'Performance': 8, 'Versatilidade': 9 }
-    },
-    applicabilityMetrics: { enterpriseReady: 80, researchFocus: 70, personalUse: 90, edgeComputing: 40 },
-    implementationGuide: 'A forma mais simples e poderosa de criar equipes de agentes hoje. Funciona muito bem com Ollama local.'
-  },
-  {
-    id: 'dify',
-    position: 13,
-    name: 'Dify',
-    focus: 'Plataforma completa de desenvolvimento de aplicações LLM (LLMOps)',
-    advantages: [
-      { tag: 'Workflow Visual', explanation: 'Crie fluxos de trabalho complexos com uma interface visual intuitiva.' },
-      { tag: 'BaaS para IA', explanation: 'Oferece APIs prontas para uso, reduzindo o tempo de desenvolvimento de backend.' },
-      { tag: 'Observabilidade', explanation: 'Monitoramento integrado de logs, performance e custos de tokens.' }
-    ],
-    examples: 'SaaS de IA, Chatbots de Atendimento, Automação de Fluxos de Trabalho',
-    detailedExamples: [
-      { 
-        title: 'Plataforma de IA para RH', 
-        description: 'Crie um sistema que tria currículos, agenda entrevistas e responde dúvidas de candidatos. Benefícios: Centralização de toda a lógica de IA em um só lugar.' 
-      }
-    ],
-    hardwareMin: '8 GB RAM / 2 núcleos / 20 GB Disco',
-    hardwareRec: '16 GB RAM / 4 núcleos / 50 GB SSD',
-    difficulty: 'Médio',
-    targetAudience: 'Desenvolvedores e Product Managers',
-    subcategories: ['LLMOps', 'Development', 'Platform'],
-    repoUrl: 'https://github.com/langgenius/dify',
-    installCommand: 'git clone https://github.com/langgenius/dify.git && cd dify/docker && docker-compose up -d',
-    installationSteps: [
-      { title: 'Clone', description: 'Clone o repositório do Dify.', command: 'git clone https://github.com/langgenius/dify.git' },
-      { title: 'Docker Compose', description: 'Suba a infraestrutura completa.', command: 'cd dify/docker && docker-compose up -d' },
-      { title: 'Setup', description: 'Acesse http://localhost e configure sua conta de administrador.' }
-    ],
-    supportedDistros: [
-      { name: 'Qualquer OS com Docker Compose', command: 'docker-compose up -d' }
-    ],
-    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: true, cli: true },
-    deployDetails: {
-      autoDeploy: {
-        description: 'Deploy via Docker Compose para a stack completa (App, DB, Redis).',
-        script: 'docker-compose up -d'
-      },
-      upload: {
-        description: 'Upload de arquivos de configuração .env customizados.',
-        script: 'nano .env && docker-compose restart'
-      },
-      cli: {
-        description: 'Gerenciamento de migrações e usuários via console Docker.',
-        script: 'docker exec -it dify-api flask db upgrade'
-      }
-    },
-    metrics: {
-      tokensPerSec: 'Depende do modelo',
-      vramUsage: 'Baixo (Interface e DB)',
-      latency: 'Baixa',
-      efficiency: 'Alta para times de produto',
-      scores: { 'Facilidade': 8, 'Performance': 8, 'Versatilidade': 10 }
-    },
-    applicabilityMetrics: { enterpriseReady: 100, researchFocus: 60, personalUse: 70, edgeComputing: 20 },
-    implementationGuide: 'A melhor escolha para quem quer construir um produto final (SaaS) baseado em LLM com rapidez.'
-  },
-  {
-    id: 'autogpt',
-    position: 14,
-    name: 'AutoGPT',
-    focus: 'Agente de IA autônomo que busca objetivos complexos sozinho',
-    advantages: [
-      { tag: 'Autonomia Total', explanation: 'Dê um objetivo e a IA planeja, pesquisa e executa as tarefas sem intervenção.' },
-      { tag: 'Acesso à Web', explanation: 'Pode navegar na internet para buscar informações atualizadas.' },
-      { tag: 'Memória de Longo Prazo', explanation: 'Usa bancos vetoriais para lembrar de passos anteriores e aprender com erros.' }
-    ],
-    examples: 'Pesquisa de Mercado Automatizada, Desenvolvimento de Código Autônomo, Gestão de Redes Sociais',
-    detailedExamples: [
-      { 
-        title: 'Analista de Investimentos Autônomo', 
-        description: 'Peça para a IA analisar o mercado de cripto e gerar um relatório diário com recomendações. Benefícios: Trabalho contínuo sem supervisão constante.' 
-      }
-    ],
-    hardwareMin: '4 GB RAM / Python / Conexão Internet',
-    hardwareRec: '8 GB RAM / Docker / API Key de alta performance',
-    difficulty: 'Difícil',
-    targetAudience: 'Entusiastas de IA e Desenvolvedores',
-    subcategories: ['Autonomous Agents', 'Research', 'Automation'],
-    repoUrl: 'https://github.com/Significant-Gravitas/AutoGPT',
-    installCommand: 'git clone https://github.com/Significant-Gravitas/AutoGPT.git && cd AutoGPT && ./run.sh',
-    installationSteps: [
-      { title: 'Clone', description: 'Clone o repositório.', command: 'git clone https://github.com/Significant-Gravitas/AutoGPT.git' },
-      { title: 'Config', description: 'Configure o arquivo .env com suas chaves de API.' },
-      { title: 'Run', description: 'Execute o script de inicialização.', command: './run.sh' }
-    ],
-    supportedDistros: [
-      { name: 'Linux / macOS / Windows (WSL)', command: './run.sh' }
-    ],
-    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
-    deployDetails: {
-      autoDeploy: {
-        description: 'Deploy via Docker para isolamento total do agente.',
-        script: 'docker-compose run --rm auto-gpt'
-      },
-      upload: {
-        description: 'Upload de arquivos de configuração e chaves de API.',
-        script: 'nano .env && docker-compose restart'
-      },
-      cli: {
-        description: 'Execução interativa do agente via terminal.',
-        script: 'python -m autogpt'
-      }
-    },
-    metrics: {
-      tokensPerSec: 'N/A',
-      vramUsage: 'N/A',
-      latency: 'Muito Alta (Loops de pensamento)',
-      efficiency: 'Variável (Pode entrar em loops)',
-      scores: { 'Facilidade': 5, 'Performance': 6, 'Versatilidade': 9 }
-    },
-    applicabilityMetrics: { enterpriseReady: 40, researchFocus: 80, personalUse: 70, edgeComputing: 10 },
-    implementationGuide: 'Cuidado com o consumo de tokens. Use modelos potentes como GPT-4 para melhores resultados em tarefas complexas.'
-  },
-  {
     id: 'transformers',
     position: 15,
     name: 'HF Transformers',
@@ -5585,63 +5549,6 @@ export const LLM_PLATFORMS: Platform[] = [
     },
     applicabilityMetrics: { enterpriseReady: 80, researchFocus: 40, personalUse: 90, edgeComputing: 50 },
     implementationGuide: 'O pioneiro do RAG local. Recentemente atualizado com uma interface web muito melhor.'
-  },
-  {
-    id: 'openhands',
-    position: 18,
-    name: 'OpenHands',
-    focus: 'Agente de IA focado em engenharia de software autônoma',
-    advantages: [
-      { tag: 'Dev Autônomo', explanation: 'Pode escrever código, rodar testes e corrigir bugs sozinho em seu repositório.' },
-      { tag: 'Sandbox Seguro', explanation: 'Executa comandos em um ambiente Docker isolado para sua segurança.' },
-      { tag: 'Open Source', explanation: 'Alternativa aberta ao Devin, permitindo customização total.' }
-    ],
-    examples: 'Correção Automática de Bugs, Refatoração de Código, Criação de Testes Unitários',
-    detailedExamples: [
-      { 
-        title: 'Migração de Versão de Biblioteca', 
-        description: 'Peça para a IA atualizar todas as chamadas de uma API antiga para uma nova em todo o projeto. Benefícios: Economia de dias de trabalho manual.' 
-      }
-    ],
-    hardwareMin: '16 GB RAM / Docker / CPU 8 núcleos',
-    hardwareRec: '32 GB RAM / GPU potente para modelos locais / SSD NVMe',
-    difficulty: 'Difícil',
-    targetAudience: 'Desenvolvedores e Tech Leads',
-    subcategories: ['Software Engineering', 'Autonomous Agents', 'DevTools'],
-    repoUrl: 'https://github.com/All-Hands-AI/OpenHands',
-    installCommand: 'docker run -it --pull=always -e SANDBOX_USER_ID=$UID -v /var/run/docker.sock:/var/run/docker.sock -v ~/.openhands-state:/.openhands-state -p 3000:3000 ghcr.io/all-hands-ai/openhands:main',
-    installationSteps: [
-      { title: 'Docker Run', description: 'Inicie o container mapeando o socket do Docker.', command: 'docker run -p 3000:3000 ghcr.io/all-hands-ai/openhands:main' },
-      { title: 'Workspace', description: 'Aponte para a pasta do seu projeto no navegador.' },
-      { title: 'Task', description: 'Dê um comando como "Corrija o erro de CSS no componente Header".' }
-    ],
-    supportedDistros: [
-      { name: 'Linux / macOS com Docker', command: 'docker run openhands' }
-    ],
-    deployMethods: { dragNDrop: false, autoDeploy: true, ftp: false, upload: false, cli: true },
-    deployDetails: {
-      autoDeploy: {
-        description: 'Deploy via Docker mapeando o socket do host para o sandbox.',
-        script: 'docker run -p 3000:3000 ghcr.io/all-hands-ai/openhands:main'
-      },
-      upload: {
-        description: 'Não possui upload direto; trabalha com montagem de volumes.',
-        script: '-v /path/to/project:/app/workspace'
-      },
-      cli: {
-        description: 'Interação via interface web para comandos de engenharia.',
-        script: 'docker logs -f openhands'
-      }
-    },
-    metrics: {
-      tokensPerSec: 'N/A',
-      vramUsage: 'N/A',
-      latency: 'Alta (Processamento de código)',
-      efficiency: 'Alta para automação dev',
-      scores: { 'Facilidade': 5, 'Performance': 8, 'Versatilidade': 9 }
-    },
-    applicabilityMetrics: { enterpriseReady: 60, researchFocus: 40, personalUse: 90, edgeComputing: 30 },
-    implementationGuide: 'Requer modelos potentes (GPT-4o ou Claude 3.5 Sonnet) para ser realmente útil em tarefas de codificação.'
   },
   {
     id: 'bitnet-cpp',
@@ -5929,3 +5836,6 @@ export const LLM_PLATFORMS: Platform[] = [
     implementationGuide: 'A escolha padrão para quem precisa colocar um LLM em produção real com alta carga.'
   }
 ];
+
+export const LLM_PLATFORMS: Platform[] = [...LLM_PLATFORMS_BASE, ...NEW_LLM_PLATFORMS];
+

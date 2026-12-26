@@ -9,8 +9,11 @@ export interface HardwarePerformance {
   high: string;
 }
 
+export type DevStackDomain = 'dev' | 'ai';
+
 export interface DevStack {
   id: string;
+  stackDomain?: DevStackDomain;
   category: string;
   name: string;
   technologies: string;
@@ -26,6 +29,7 @@ export interface DevStack {
   difficulty: 'Fácil' | 'Médio' | 'Difícil';
   githubUrl?: string;
   downloadUrl?: string;
+  docsUrl?: string;
 }
 
 export const DEV_STACKS: DevStack[] = [
@@ -476,6 +480,225 @@ export const DEV_STACKS: DevStack[] = [
     },
     githubUrl: 'https://github.com/supabase/supabase',
     downloadUrl: 'https://supabase.com/'
+  },
+  // 5. Stacks Modernas de Alta Performance & Edge (2025-2026)
+  {
+    id: 'bun-elysia-drizzle',
+    stackDomain: 'dev',
+    category: 'Edge & Serverless',
+    name: 'Bun + ElysiaJS + Drizzle + PostgreSQL',
+    technologies: 'Bun Runtime, ElysiaJS, Drizzle ORM, TypeBox/Eden Treaty, PostgreSQL',
+    advantages: 'Cold start quase zero, até 10x mais requisições/s que Express, tipagem End-to-End sem geração de código',
+    applicabilities: 'APIs de ultra baixa latência, Backends BFF para SaaS, Microserviços WebSockets em tempo real.',
+    examples: 'API financeira B2B com validação estrita em TypeBox e cliente frontend React consumindo tipos automáticos via Eden Treaty sem precisar de Swagger manual.',
+    installation: '1. Instalar Bun: `curl -fsSL https://bun.sh/install | bash`.\n2. Criar Elysia: `bun create elysia my-api`.\n3. Drizzle + PG: `bun add drizzle-orm postgres && bun add -d drizzle-kit`.\n4. Rodar: `bun run dev`.',
+    management: 'Migrations: `bunx drizzle-kit push`. Compilação para binário executável único: `bun build --compile src/index.ts --outfile server`.',
+    terminalInfo: 'SSH: `ssh app@vps`. Monitorar memória: `ps aux | grep bun`. Studio visual do banco: `bunx drizzle-kit studio`.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Throughput API', value: 99 },
+      { label: 'Type-Safety E2E', value: 98 },
+      { label: 'DX', value: 96 }
+    ],
+    commands: [
+      { title: 'Criar Projeto Elysia', cmd: 'bun create elysia app' },
+      { title: 'Push Schema Drizzle', cmd: 'bunx drizzle-kit push' },
+      { title: 'Compilar Binário Único', cmd: 'bun build --compile src/index.ts --outfile api' }
+    ],
+    performance: {
+      low: '15ms latência, 2.500 req/s',
+      mid: '3ms latência, 18.000 req/s',
+      high: '0.8ms latência, 65.000+ req/s'
+    },
+    githubUrl: 'https://github.com/elysiajs/elysia',
+    downloadUrl: 'https://bun.sh/',
+    docsUrl: 'https://elysiajs.com/at-glance.html'
+  },
+  {
+    id: 'hono-edge-d1',
+    stackDomain: 'dev',
+    category: 'Edge & Serverless',
+    name: 'Hono + Drizzle + Cloudflare D1 / Turso',
+    technologies: 'Hono Web Framework, Drizzle ORM, Cloudflare Workers / Bun / Deno, LibSQL (Turso)',
+    advantages: 'Roda em qualquer runtime JS (Workers, Bun, Node, Deno), bundle minúsculo (<14KB), RPC tipado nativo',
+    applicabilities: 'APIs distribuídas globalmente na Edge, Gateways de autenticação, SaaS multi-região de baixíssimo custo.',
+    examples: 'Sistema de encurtamento de links e analytics em tempo real distribuído em 300+ PoPs globais com latência < 20ms e banco SQLite replicado na borda via Turso.',
+    installation: '1. Scaffold: `npm create hono@latest my-edge-app`.\n2. Escolher template (`cloudflare-workers` ou `bun`).\n3. DB Edge: `npm i drizzle-orm @libsql/client`.\n4. Dev local: `npm run dev`.',
+    management: 'Deploy: `npx wrangler deploy` ou container Docker com Bun/Node. Hono RPC exporta `AppType` diretamente para o frontend com `hc<AppType>()`.',
+    terminalInfo: 'Logs Edge ao vivo: `npx wrangler tail`. Shell Turso: `turso db shell meu-banco`.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Portabilidade Runtime', value: 100 },
+      { label: 'Tamanho do Bundle', value: 100 },
+      { label: 'Latência Global', value: 98 }
+    ],
+    commands: [
+      { title: 'Novo App Hono', cmd: 'npm create hono@latest' },
+      { title: 'Deploy Cloudflare', cmd: 'npx wrangler deploy' }
+    ],
+    performance: {
+      low: '12ms Edge, 5.000 req/s',
+      mid: '5ms Edge, 25.000 req/s',
+      high: '1.5ms Edge, 100.000+ req/s'
+    },
+    githubUrl: 'https://github.com/honojs/hono',
+    downloadUrl: 'https://github.com/honojs/hono/releases',
+    docsUrl: 'https://hono.dev/docs/'
+  },
+  {
+    id: 'astro-islands-turso',
+    stackDomain: 'dev',
+    category: 'Modern Web',
+    name: 'Astro 5 Islands + React/Svelte + Turso',
+    technologies: 'Astro 5, Server Islands, Tailwind CSS, Turso (LibSQL) ou PostgreSQL',
+    advantages: 'Zero JavaScript enviado por padrão, Lighthouse 100/100 garantido, mistura componentes React/Svelte/Vue na mesma página',
+    applicabilities: 'Portais de conteúdo de altíssimo tráfego, E-commerces headless, Documentações, SaaS com marketing + app híbrido.',
+    examples: 'Marketplace de produtos digitais com páginas estáticas cacheadas no CDN e apenas o carrinho/checkout hidratado dinamicamente com Server Islands.',
+    installation: '1. Criar projeto: `npm create astro@latest`.\n2. Adicionar Tailwind & React: `npx astro add tailwind react node`.\n3. Rodar dev: `npm run dev`.',
+    management: 'Content Collections com validação Zod em build time. Deploy SSR via `@astrojs/node` em Docker ou estático em Nginx/Caddy.',
+    terminalInfo: 'Build produção: `npm run build`. Preview: `npm run preview`. Servidor Node SSR: `HOST=0.0.0.0 PORT=4321 node ./dist/server/entry.mjs`.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Core Web Vitals / SEO', value: 100 },
+      { label: 'Velocidade Carregamento', value: 100 },
+      { label: 'Flexibilidade UI', value: 94 }
+    ],
+    commands: [
+      { title: 'Criar Astro App', cmd: 'npm create astro@latest' },
+      { title: 'Adicionar Integrações', cmd: 'npx astro add tailwind react' }
+    ],
+    performance: {
+      low: '25ms TTFB, 400 req/s',
+      mid: '8ms TTFB, 3.000 req/s',
+      high: '2ms TTFB, 15.000+ req/s'
+    },
+    githubUrl: 'https://github.com/withastro/astro',
+    downloadUrl: 'https://github.com/withastro/astro/releases',
+    docsUrl: 'https://docs.astro.build/'
+  },
+  {
+    id: 'go-templ-htmx-sqlite',
+    stackDomain: 'dev',
+    category: 'Enterprise',
+    name: 'Go + Templ + HTMX + SQLite (WAL)',
+    technologies: 'Go, Templ (HTML tipado), HTMX, Alpine.js, SQLite WAL + Litestream',
+    advantages: 'Stack completa compilada em um único binário de ~15MB sem node_modules, zero build de frontend complexo, backup contínuo S3',
+    applicabilities: 'SaaS bootstrappeds enxutos, Dashboards de infraestrutura, Sistemas internos críticos com altíssima estabilidade.',
+    examples: 'Sistema completo de faturamento e CRM rodando em uma VPS de 1 vCPU / 1GB RAM suportando milhares de usuários com SQLite replicado em tempo real via Litestream.',
+    installation: '1. Instalar Templ: `go install github.com/a-h/templ/cmd/templ@latest`.\n2. Criar módulo Go e templates `.templ`.\n3. Gerar Go code: `templ generate && go run .`.',
+    management: 'Backup em tempo real: `litestream replicate app.db s3://meu-bucket/db`. Deploy: copiar único binário via SCP e reiniciar serviço systemd.',
+    terminalInfo: 'Watch dev: `templ generate --watch --proxy="http://localhost:8080"`. SQLite WAL check: `sqlite3 app.db "PRAGMA journal_mode;"`.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Eficiência RAM/CPU', value: 100 },
+      { label: 'Simplicidade Deploy', value: 100 },
+      { label: 'Performance', value: 98 }
+    ],
+    commands: [
+      { title: 'Instalar Templ', cmd: 'go install github.com/a-h/templ/cmd/templ@latest' },
+      { title: 'Gerar Templates', cmd: 'templ generate' }
+    ],
+    performance: {
+      low: '8ms latência, 1.500 req/s (1GB VPS)',
+      mid: '2ms latência, 12.000 req/s',
+      high: '0.5ms latência, 45.000+ req/s'
+    },
+    githubUrl: 'https://github.com/a-h/templ',
+    downloadUrl: 'https://github.com/a-h/templ/releases',
+    docsUrl: 'https://templ.guide/'
+  },
+  {
+    id: 't3-trpc-fullstack',
+    stackDomain: 'dev',
+    category: 'JavaScript/TypeScript',
+    name: 'T3 Stack (Next.js + tRPC + Drizzle + Auth.js)',
+    technologies: 'Next.js, tRPC, Drizzle ORM / Prisma, Auth.js, Zod, Tailwind CSS',
+    advantages: 'Autocomplete e refatoração instantânea entre backend e frontend via tRPC, contratos Zod unificados e ecossistema maduro',
+    applicabilities: 'SaaS B2B colaborativos, Aplicações complexas em TypeScript onde velocidade + segurança de tipos são prioridade.',
+    examples: 'Plataforma multi-tenant de gestão de projetos com permissões granulares, validação Zod compartilhada e queries reativas via TanStack Query.',
+    installation: '1. Scaffold oficial: `npm create t3-app@latest`.\n2. Selecionar Next.js App Router, tRPC, Drizzle, Tailwind e NextAuth.\n3. Configurar `.env` e rodar `npm run db:push && npm run dev`.',
+    management: 'CI/CD com checagem estrita `tsc --noEmit` garantindo que nenhuma mudança de API quebre o frontend antes do deploy.',
+    terminalInfo: 'Drizzle Studio: `npm run db:studio`. Typecheck: `npx tsc --noEmit`.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Produtividade TS', value: 99 },
+      { label: 'Segurança de Contratos', value: 100 },
+      { label: 'Escalabilidade Time', value: 95 }
+    ],
+    commands: [
+      { title: 'Bootstrap T3', cmd: 'npm create t3-app@latest' },
+      { title: 'Sincronizar Banco', cmd: 'npm run db:push' }
+    ],
+    performance: {
+      low: '350ms TTFB, 70 req/s',
+      mid: '100ms TTFB, 700 req/s',
+      high: '30ms TTFB, 3.000+ req/s'
+    },
+    githubUrl: 'https://github.com/t3-oss/create-t3-app',
+    downloadUrl: 'https://github.com/t3-oss/create-t3-app/releases',
+    docsUrl: 'https://create.t3.gg/'
+  },
+  {
+    id: 'nuxt-nitro-fullstack',
+    stackDomain: 'dev',
+    category: 'Modern Web',
+    name: 'Nuxt 3/4 + Nitro + Drizzle',
+    technologies: 'Vue 3, Nuxt, Nitro Server Engine, Drizzle ORM, NuxtHub / Docker',
+    advantages: 'Auto-imports mágicos, server engine Nitro ultra portátil (Node/Bun/Cloudflare), DX de referência no ecossistema Vue',
+    applicabilities: 'Portais SaaS, Aplicações corporativas em Vue, Dashboards analíticos com SSR híbrido (SWR/ISR).',
+    examples: 'Portal imobiliário com renderização híbrida (páginas de imóveis em cache SWR e painel do corretor em CSR reativo).',
+    installation: '1. Criar app: `npx nuxi@latest init my-nuxt-app`.\n2. Instalar módulos UI/DB: `npx nuxi module add @nuxt/ui`.\n3. Dev: `npm run dev`.',
+    management: 'Build gera pasta `.output` autocontida via Nitro: `node .output/server/index.mjs` sem precisar de `node_modules` em produção.',
+    terminalInfo: 'Build: `npm run build`. Start prod: `node .output/server/index.mjs`.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'DX Vue', value: 99 },
+      { label: 'Portabilidade Nitro', value: 96 },
+      { label: 'SEO & SSR', value: 95 }
+    ],
+    commands: [
+      { title: 'Novo Nuxt App', cmd: 'npx nuxi@latest init my-app' },
+      { title: 'Build Produção', cmd: 'npm run build' }
+    ],
+    performance: {
+      low: '280ms TTFB, 90 req/s',
+      mid: '75ms TTFB, 950 req/s',
+      high: '18ms TTFB, 4.500+ req/s'
+    },
+    githubUrl: 'https://github.com/nuxt/nuxt',
+    downloadUrl: 'https://github.com/nuxt/nuxt/releases',
+    docsUrl: 'https://nuxt.com/docs'
+  },
+  {
+    id: 'expo-react-native-supabase',
+    stackDomain: 'dev',
+    category: 'Mobile',
+    name: 'Expo (React Native) + Supabase / PowerSync',
+    technologies: 'React Native, Expo Router, NativeWind, Supabase / SQLite Offline Sync',
+    advantages: 'Um único código TS para iOS, Android e Web, atualizações OTA instantâneas (EAS Update) e sincronização offline-first',
+    applicabilities: 'Apps Mobile de campo offline-first, Redes sociais mobile, Fintechs e Apps de produtividade.',
+    examples: 'Aplicativo de inspeção técnica de campo que funciona 100% sem internet com SQLite local e sincroniza fotos/laudos ao reconectar.',
+    installation: '1. Criar app: `npx create-expo-app@latest`.\n2. Rodar simulador/Expo Go: `npx expo start`.\n3. Build nativo nuvem ou local: `npx eas build --local`.',
+    management: 'OTA updates sem esperar revisão da loja para patches JS via EAS Update ou servidor self-hosted de updates.',
+    terminalInfo: 'Diagnóstico: `npx expo-doctor`. Build Android APK local: `npx eas build -p android --profile preview --local`.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Time-to-Market Mobile', value: 97 },
+      { label: 'Ecossistema JS/TS', value: 98 },
+      { label: 'OTA & Offline', value: 95 }
+    ],
+    commands: [
+      { title: 'Novo App Expo', cmd: 'npx create-expo-app@latest' },
+      { title: 'Iniciar Metro', cmd: 'npx expo start' }
+    ],
+    performance: {
+      low: '60 FPS (Android Entry)',
+      mid: '60–120 FPS (Mid-range)',
+      high: '120 FPS Native Hermes'
+    },
+    githubUrl: 'https://github.com/expo/expo',
+    downloadUrl: 'https://github.com/expo/expo/releases',
+    docsUrl: 'https://docs.expo.dev/'
   }
 ];
 
@@ -565,8 +788,393 @@ export const MODERN_ALTERNATIVES: DevStack[] = [
     },
     difficulty: 'Difícil',
     githubUrl: 'https://github.com/tauri-apps/tauri',
-    downloadUrl: 'https://tauri.app/v1/guides/getting-started/setup'
+    downloadUrl: 'https://tauri.app/v1/guides/getting-started/setup',
+    docsUrl: 'https://v2.tauri.app/start/'
   }
+];
+
+// =========================================================================
+// PILHAS TECNOLÓGICAS VOLTADAS PARA DESENVOLVIMENTO EM IA / COM IA (2026)
+// =========================================================================
+export const AI_DEV_STACKS: DevStack[] = [
+  {
+    id: 'vercel-ai-pgvector',
+    stackDomain: 'ai',
+    category: 'Apps com IA',
+    name: 'Next.js + Vercel AI SDK + PgVector',
+    technologies: 'Next.js App Router, Vercel AI SDK v4+, PostgreSQL + pgvector, Drizzle ORM',
+    advantages: 'Streaming de texto e Generative UI nativos, tool-calling tipado com Zod e banco relacional + vetorial unificado no Postgres',
+    applicabilities: 'SaaS AI-Native, Copilots embarcados em produtos web, Chatbots corporativos com UI interativa e RAG transacional.',
+    examples: 'Copilot financeiro que responde em streaming, renderiza gráficos React interativos on-the-fly e consulta embeddings + saldos SQL na mesma transação Postgres.',
+    installation: '1. App: `npx create-next-app@latest ai-app`.\n2. AI SDK: `npm i ai @ai-sdk/openai @ai-sdk/react zod`.\n3. Banco Vetorial: `docker run -d -p 5432:5432 pgvector/pgvector:pg17`.\n4. Aponte para OpenAI, Gemini ou Ollama local via `createOpenAI({ baseURL })`.',
+    management: 'Use `streamText` e `streamObject` no backend com validação Zod. Indexação HNSW no pgvector para buscas < 10ms em milhões de chunks.',
+    terminalInfo: 'Habilitar extensão no Postgres: `CREATE EXTENSION IF NOT EXISTS vector;`. Criar índice HNSW: `CREATE INDEX ON docs USING hnsw (embedding vector_cosine_ops);`.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Velocidade Produto IA', value: 99 },
+      { label: 'Streaming & UI', value: 100 },
+      { label: 'Simplicidade Ops', value: 94 }
+    ],
+    commands: [
+      { title: 'Instalar Vercel AI SDK', cmd: 'npm i ai @ai-sdk/openai zod' },
+      { title: 'Subir Postgres + PgVector', cmd: 'docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=pass pgvector/pgvector:pg17' }
+    ],
+    performance: {
+      low: '80ms overhead API (conecta LLM externo/local)',
+      mid: '25ms overhead + 12ms pgvector HNSW',
+      high: '8ms overhead + 10.000+ streams concorrentes'
+    },
+    githubUrl: 'https://github.com/vercel/ai',
+    downloadUrl: 'https://github.com/vercel/ai/releases',
+    docsUrl: 'https://ai-sdk.dev/docs/introduction'
+  },
+  {
+    id: 'fastapi-vllm-qdrant',
+    stackDomain: 'ai',
+    category: 'RAG & Vetores',
+    name: 'FastAPI + vLLM + Qdrant + Redis',
+    technologies: 'Python FastAPI, vLLM (PagedAttention), Qdrant (Rust Vector DB), BGE-Reranker, Redis',
+    advantages: 'Vazão máxima em GPU via Continuous Batching, busca híbrida (densa + esparsa BM25) no Qdrant e reranking de alta precisão',
+    applicabilities: 'Plataformas RAG corporativas de alta escala, Motores de busca semântica para milhões de documentos, Backends de IA privados.',
+    examples: 'Sistema jurídico que indexa 5 milhões de acórdãos no Qdrant com filtros por comarca/ano, aplica reranker BGE e gera pareceres via vLLM em GPUs locais.',
+    installation: '1. Qdrant: `docker run -p 6333:6333 qdrant/qdrant`.\n2. vLLM: `vllm serve Qwen/Qwen2.5-14B-Instruct --enable-prefix-caching`.\n3. API FastAPI: `pip install fastapi uvicorn qdrant-client openai`.\n4. Rodar backend assíncrono consumindo vLLM na porta 8000.',
+    management: 'Monitore filas KV-Cache no vLLM via `/metrics` (Prometheus). Faça quantização escalar (int8) dos vetores no Qdrant para economizar até 75% de RAM.',
+    terminalInfo: 'Health Qdrant: `curl localhost:6333/healthz`. Teste vLLM: `curl http://localhost:8000/v1/models`.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Precisão RAG', value: 99 },
+      { label: 'Throughput Inferência', value: 98 },
+      { label: 'Escalabilidade', value: 97 }
+    ],
+    commands: [
+      { title: 'Subir Qdrant Vector DB', cmd: 'docker run -d -p 6333:6333 -v ./qdrant_storage:/qdrant/storage qdrant/qdrant' },
+      { title: 'Servir Modelo com vLLM', cmd: 'vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000' }
+    ],
+    performance: {
+      low: 'Requer GPU ≥ 8GB VRAM (ou API externa)',
+      mid: '45–90 tok/s (RTX 4090 24GB + 14B Q4/FP8)',
+      high: '300+ tok/s batch (H100 / Multi-GPU NVLink)'
+    },
+    githubUrl: 'https://github.com/vllm-project/vllm',
+    downloadUrl: 'https://github.com/qdrant/qdrant/releases',
+    docsUrl: 'https://docs.vllm.ai/'
+  },
+  {
+    id: 'local-rag-ollama-stack',
+    stackDomain: 'ai',
+    category: 'Inferência & Serving',
+    name: 'Ollama / llama.cpp + Open WebUI + SearXNG',
+    technologies: 'Ollama ou llama.cpp server, Open WebUI / AnythingLLM, Chroma/Qdrant, SearXNG',
+    advantages: '100% offline/air-gapped, privacidade absoluta sem telemetria externa, instalação em minutos via Docker Compose',
+    applicabilities: 'Homelabs de IA privada, Escritórios de advocacia/saúde com dados sensíveis, Assistente pessoal com busca web anônima.',
+    examples: 'Servidor local com RTX 3090 rodando Llama/Qwen + embeddings Nomic locais, lendo contratos PDF confidenciais e pesquisando na web via SearXNG sem enviar prompts à nuvem.',
+    installation: '1. Instalar Ollama: `curl -fsSL https://ollama.com/install.sh | sh`.\n2. Baixar modelos: `ollama pull qwen2.5:14b && ollama pull nomic-embed-text`.\n3. Subir Open WebUI: `docker run -d -p 3000:8080 --gpus all -v open-webui:/app/backend/data ghcr.io/open-webui/open-webui:main`.',
+    management: 'Configure `OLLAMA_FLASH_ATTENTION=1` e `OLLAMA_KV_CACHE_TYPE=q8_0` para dobrar o contexto suportado na mesma VRAM.',
+    terminalInfo: 'Ver VRAM ocupada: `nvidia-smi` e `ollama ps`. Logs llama.cpp: `journalctl -u ollama -f`.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Privacidade / Air-Gap', value: 100 },
+      { label: 'Facilidade Setup', value: 99 },
+      { label: 'Custo Zero API', value: 100 }
+    ],
+    commands: [
+      { title: 'Baixar LLM + Embed', cmd: 'ollama pull qwen2.5:14b && ollama pull nomic-embed-text' },
+      { title: 'Subir Open WebUI', cmd: 'docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway ghcr.io/open-webui/open-webui:main' }
+    ],
+    performance: {
+      low: '8–15 tok/s (CPU / 16GB RAM - 7B Q4)',
+      mid: '45–75 tok/s (12–24GB VRAM - 14B/32B Q4)',
+      high: '110+ tok/s (Dual RTX 3090/4090 ou Mac M3/M4 Max)'
+    },
+    githubUrl: 'https://github.com/ollama/ollama',
+    downloadUrl: 'https://ollama.com/download',
+    docsUrl: 'https://docs.openwebui.com/'
+  },
+  {
+    id: 'langgraph-mcp-postgres',
+    stackDomain: 'ai',
+    category: 'Agentes & MCP',
+    name: 'LangGraph + MCP + PostgreSQL Checkpointer',
+    technologies: 'LangGraph (Python/TS), Model Context Protocol (MCP), LangGraph PostgresSaver, FastAPI',
+    advantages: 'Grafos cíclicos com memória persistente, Human-in-the-Loop (pausar e aprovar ações), ferramentas plugáveis via padrão MCP',
+    applicabilities: 'Agentes autônomos de longa duração, Fluxos multi-agente corporativos, Automação de processos com aprovação humana.',
+    examples: 'Agente de triagem de incidentes DevOps que lê logs via MCP, propõe correção, pausa aguardando clique de aprovação no Slack e executa o rollback com auditoria completa.',
+    installation: '1. Pacotes: `pip install langgraph langchain-mcp-adapters langgraph-checkpoint-postgres`.\n2. Configurar servidores MCP (GitHub, Postgres, Filesystem).\n3. Conectar PostgresSaver para persistir `thread_id` entre reinicializações.',
+    management: 'Inspecione o grafo passo a passo no LangGraph Studio e faça "time-travel" para re-executar nós que falharam.',
+    terminalInfo: 'Subir CLI Studio: `langgraph dev`. Inspecionar checkpoints SQL: `SELECT thread_id, checkpoint_id FROM checkpoints;`.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Controle de Estado', value: 100 },
+      { label: 'Interoperabilidade MCP', value: 98 },
+      { label: 'Confiabilidade Produção', value: 96 }
+    ],
+    commands: [
+      { title: 'Instalar LangGraph + MCP', cmd: 'pip install langgraph langchain-mcp-adapters' },
+      { title: 'Iniciar LangGraph Dev', cmd: 'langgraph dev' }
+    ],
+    performance: {
+      low: '20ms overhead por nó do grafo',
+      mid: '10ms overhead + persistência Postgres',
+      high: 'Escala horizontalmente com workers stateless'
+    },
+    githubUrl: 'https://github.com/langchain-ai/langgraph',
+    downloadUrl: 'https://github.com/langchain-ai/langgraph/releases',
+    docsUrl: 'https://langchain-ai.github.io/langgraph/'
+  },
+  {
+    id: 'pydantic-ai-logfire',
+    stackDomain: 'ai',
+    category: 'Agentes & MCP',
+    name: 'Pydantic AI + FastAPI + MCP + OpenTelemetry',
+    technologies: 'Pydantic AI, FastAPI, Pydantic Logfire / Langfuse, MCP Python SDK',
+    advantages: 'Tipagem estrita garantida na saída estruturada do LLM, injeção de dependências limpa e auto-correção de schemas inválidos',
+    applicabilities: 'Backends Python enterprise que exigem saídas JSON 100% confiáveis, Extração de dados estruturados, Agentes determinísticos.',
+    examples: 'Pipeline de extração de notas fiscais que obriga o modelo a retornar exatamente o schema Pydantic tipado, validando CNPJ e valores com retry automático.',
+    installation: '1. Instalar: `pip install pydantic-ai fastapi uvicorn logfire`.\n2. Definir `Agent(model, output_type=MinhaClassePydantic)`.\n3. Conectar ferramentas com `@agent.tool` ou `MCPServerStdio`.',
+    management: 'Exportação nativa OTLP para Grafana Tempo, Jaeger, Langfuse ou Pydantic Logfire com visualização de tokens e latência por tool.',
+    terminalInfo: 'Testes determinísticos sem gastar API: usar `TestModel` do próprio `pydantic_ai.models.test` no Pytest.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Confiabilidade Schema', value: 100 },
+      { label: 'DX Python', value: 99 },
+      { label: 'Observabilidade', value: 96 }
+    ],
+    commands: [
+      { title: 'Instalar Pydantic AI', cmd: 'pip install "pydantic-ai[examples]"' },
+      { title: 'Rodar Testes Unitários', cmd: 'pytest tests/' }
+    ],
+    performance: {
+      low: '5ms validação Pydantic v2 (Rust core)',
+      mid: '2ms validação + streaming assíncrono',
+      high: '10.000+ validações/s com asyncio'
+    },
+    githubUrl: 'https://github.com/pydantic/pydantic-ai',
+    downloadUrl: 'https://github.com/pydantic/pydantic-ai/releases',
+    docsUrl: 'https://ai.pydantic.dev/'
+  },
+  {
+    id: 'mastra-ts-agents',
+    stackDomain: 'ai',
+    category: 'Agentes & MCP',
+    name: 'Mastra + TypeScript + LibSQL / PgVector',
+    technologies: 'Mastra Framework, TypeScript, Vercel AI SDK, LibSQL/PgVector, MCP',
+    advantages: 'Framework agêntico completo em TypeScript com Workflows duráveis, Memória semântica, RAG e Playground visual local integrado',
+    applicabilities: 'Times JS/TS construindo workflows de IA, Aplicações Next.js/Node que precisam de agentes sem migrar para Python.',
+    examples: 'Plataforma de onboarding de clientes onde workflows Mastra pesquisam dados da empresa, consultam RAG interno e enviam resumo estruturado.',
+    installation: '1. Bootstrap: `npx create-mastra@latest`.\n2. Definir agentes e tools em `src/mastra/`.\n3. Subir playground local: `npm run dev`.',
+    management: 'Inclui suíte de Evals integrada para medir alucinação, fidelidade e relevância a cada commit.',
+    terminalInfo: 'Playground local em `http://localhost:4111` com traços de execução em tempo real.',
+    difficulty: 'Fácil',
+    metrics: [
+      { label: 'Ecossistema TypeScript', value: 98 },
+      { label: 'Workflows + Evals', value: 95 },
+      { label: 'Velocidade Entrega', value: 96 }
+    ],
+    commands: [
+      { title: 'Criar Projeto Mastra', cmd: 'npx create-mastra@latest' },
+      { title: 'Abrir Playground', cmd: 'npm run dev' }
+    ],
+    performance: {
+      low: '30ms startup Node/Bun',
+      mid: '10ms overhead por passo de workflow',
+      high: 'Deploy serverless ou container Node/Bun'
+    },
+    githubUrl: 'https://github.com/mastra-ai/mastra',
+    downloadUrl: 'https://github.com/mastra-ai/mastra/releases',
+    docsUrl: 'https://mastra.ai/docs'
+  },
+  {
+    id: 'unsloth-axolotl-finetune',
+    stackDomain: 'ai',
+    category: 'Fine-Tuning & Treino',
+    name: 'Unsloth + Axolotl + llama.cpp (GGUF)',
+    technologies: 'Unsloth, Axolotl, Hugging Face TRL (SFT/DPO/GRPO), PyTorch, llama.cpp',
+    advantages: 'Treino LoRA/QLoRA 2x–5x mais rápido usando até 70% menos VRAM em GPUs domésticas, com exportação em 1 clique para GGUF/Ollama',
+    applicabilities: 'Especialização de modelos open-weights em domínios específicos (jurídico, médico, código interno), RL/GRPO para raciocínio.',
+    examples: 'Fine-tuning do Qwen 2.5 14B em uma única RTX 4090 (24GB) com 50k pares pergunta-resposta técnicos e exportação direta para Q4_K_M rodando no Ollama.',
+    installation: '1. Ambiente: `pip install unsloth` (ou Docker oficial Axolotl).\n2. Preparar dataset JSONL/ShareGPT.\n3. Treinar com `SFTTrainer` ou `GRPOTrainer`.\n4. Exportar: `model.save_pretrained_gguf("modelo", tokenizer, quantization_method="q4_k_m")`.',
+    management: 'Use gradient checkpointing `"unsloth"` para caber contextos longos em 12–24GB VRAM. Monitore loss e grad_norm via Weights & Biases ou TensorBoard local.',
+    terminalInfo: 'Converter/quantizar manual: `./llama-quantize model-f16.gguf model-q4_k_m.gguf Q4_K_M`. Monitorar GPU: `watch -n 1 nvidia-smi`.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Economia de VRAM', value: 99 },
+      { label: 'Velocidade Treino', value: 98 },
+      { label: 'Qualidade Domínio', value: 97 }
+    ],
+    commands: [
+      { title: 'Instalar Unsloth', cmd: 'pip install unsloth' },
+      { title: 'Treinar com Axolotl', cmd: 'accelerate launch -m axolotl.cli.train config.yml' }
+    ],
+    performance: {
+      low: '8GB–12GB VRAM: Fine-tune 3B–8B QLoRA',
+      mid: '24GB VRAM (RTX 3090/4090): 14B–32B QLoRA',
+      high: '80GB+ (A100/H100 / Multi-GPU): 70B Full/LoRA'
+    },
+    githubUrl: 'https://github.com/unslothai/unsloth',
+    downloadUrl: 'https://github.com/axolotl-ai-cloud/axolotl/releases',
+    docsUrl: 'https://docs.unsloth.ai/'
+  },
+  {
+    id: 'haystack-hybrid-rag',
+    stackDomain: 'ai',
+    category: 'RAG & Vetores',
+    name: 'Haystack + Qdrant/OpenSearch + Ragas',
+    technologies: 'deepset Haystack 2.x, Qdrant / OpenSearch, Docling / Unstructured, Ragas Evals',
+    advantages: 'Arquitetura explícita de pipelines RAG com parsing avançado de PDFs/tabelas (Docling), busca híbrida e avaliação contínua no CI',
+    applicabilities: 'Motores de busca empresarial, Portais de documentação técnica, Sistemas de Q&A auditáveis com citação de fontes.',
+    examples: 'Base de conhecimento industrial de engenharia que extrai tabelas complexas de manuais PDF via Docling e garante >92% de fidelidade medida pelo Ragas.',
+    installation: '1. Instalar: `pip install haystack-ai qdrant-haystack docling ragas`.\n2. Construir pipeline de indexação (`DocumentSplitter`, `Embedder`, `DocumentWriter`).\n3. Construir pipeline de query (`HybridRetriever` + `TransformersCrossEncoderReranker`).',
+    management: 'Pipelines são serializáveis em YAML, facilitando versionamento Git e deploy como API REST via Hayhooks.',
+    terminalInfo: 'Servir pipeline YAML via API: `hayhooks run --pipelines-dir ./pipelines`.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Modularidade Pipeline', value: 98 },
+      { label: 'Qualidade Parsing PDF', value: 96 },
+      { label: 'Avaliação Contínua', value: 95 }
+    ],
+    commands: [
+      { title: 'Instalar Haystack + Docling', cmd: 'pip install haystack-ai qdrant-haystack docling' },
+      { title: 'Subir API Hayhooks', cmd: 'hayhooks run' }
+    ],
+    performance: {
+      low: 'Ingestão CPU + Embeddings locais/API',
+      mid: '500 páginas PDF/min com GPU para Docling/Embed',
+      high: 'Milhões de chunks com shards OpenSearch/Qdrant'
+    },
+    githubUrl: 'https://github.com/deepset-ai/haystack',
+    downloadUrl: 'https://github.com/deepset-ai/haystack/releases',
+    docsUrl: 'https://docs.haystack.deepset.ai/'
+  },
+  {
+    id: 'litellm-langfuse-llmops',
+    stackDomain: 'ai',
+    category: 'LLMOps & Voz/Mídia',
+    name: 'LiteLLM Proxy + Langfuse + Presidio Guardrails',
+    technologies: 'LiteLLM Gateway, Langfuse (Self-Hosted), ClickHouse, Postgres, Microsoft Presidio',
+    advantages: 'Gateway único OpenAI-compatible para 100+ LLMs (locais e nuvem), fallback automático, rate limiting por equipe, mascaramento PII e tracing completo',
+    applicabilities: 'Governança de IA corporativa, Controle de orçamento e cotas multi-usuário, Auditoria e evals de prompts em produção.',
+    examples: 'Empresa centraliza acesso de 200 devs ao Ollama interno, vLLM e APIs externas via LiteLLM com mascaramento de CPF/chaves e dashboards de custo no Langfuse.',
+    installation: '1. Langfuse: `git clone https://github.com/langfuse/langfuse.git && docker compose up -d`.\n2. LiteLLM: `pip install "litellm[proxy]"`.\n3. Configurar `config.yaml` com fallbacks e callback `success_callback: ["langfuse"]`.',
+    management: 'Use Redis como cache semântico no LiteLLM para responder prompts repetidos em < 5ms a custo zero.',
+    terminalInfo: 'Rodar gateway: `litellm --config config.yaml --port 4000`. Ver saúde: `curl localhost:4000/health`.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Governança & Segurança', value: 100 },
+      { label: 'Observabilidade LLMOps', value: 100 },
+      { label: 'Resiliência Multi-Model', value: 98 }
+    ],
+    commands: [
+      { title: 'Subir Langfuse Stack', cmd: 'docker compose up -d' },
+      { title: 'Iniciar LiteLLM Proxy', cmd: 'litellm --config config.yaml --port 4000' }
+    ],
+    performance: {
+      low: '4GB RAM (LiteLLM + Postgres)',
+      mid: '8–16GB RAM (Langfuse v3 + ClickHouse + Redis)',
+      high: 'Cluster HA gerenciando dezenas de milhões de reqs/mês'
+    },
+    githubUrl: 'https://github.com/BerriAI/litellm',
+    downloadUrl: 'https://github.com/langfuse/langfuse/releases',
+    docsUrl: 'https://docs.litellm.ai/'
+  },
+  {
+    id: 'ray-sglang-k8s-serving',
+    stackDomain: 'ai',
+    category: 'Inferência & Serving',
+    name: 'SGLang / vLLM + Ray Serve + Kubernetes',
+    technologies: 'SGLang (RadixAttention) ou vLLM, Ray Serve, KubeRay, Prometheus/Grafana',
+    advantages: 'Cache compartilhado de prefixos (RadixAttention) reduz latência em até 5x para agentes multi-turn e JSON estruturado ultra-rápido',
+    applicabilities: 'Clusters de inferência GPU distribuídos (modelos 70B–405B), Plataformas multi-tenant de IA, Serving de alto volume.',
+    examples: 'Cluster com 4x L40S/A100 servindo Qwen 72B com Tensor Parallelism = 4 e autoscaling dinâmico conforme a fila de tokens.',
+    installation: '1. SGLang: `pip install "sglang[all]"`.\n2. Launch single node multi-GPU: `python -m sglang.launch_server --model-path Qwen/Qwen2.5-72B-Instruct --tp 4`.\n3. Em cluster, orquestre réplicas via KubeRay + Ray Serve LLM.',
+    management: 'Use Tensor Parallelism (`--tp`) intra-node via NVLink/PCIe e autoscaling baseado em métricas KV-cache usage.',
+    terminalInfo: 'Dashboard Ray: `http://localhost:8265`. Métricas GPU: `dcgm-exporter` + Grafana.',
+    difficulty: 'Difícil',
+    metrics: [
+      { label: 'Vazão Multi-GPU', value: 100 },
+      { label: 'Prefix Cache Speedup', value: 99 },
+      { label: 'Alta Disponibilidade', value: 97 }
+    ],
+    commands: [
+      { title: 'Subir Servidor SGLang', cmd: 'python -m sglang.launch_server --model-path Qwen/Qwen2.5-7B-Instruct --port 30000' },
+      { title: 'Status Cluster Ray', cmd: 'ray status' }
+    ],
+    performance: {
+      low: 'Não recomendado para GPU < 16GB',
+      mid: '1x A100/4090: 80–140 tok/s com RadixAttention',
+      high: 'Multi-Node H100/B200: 1.000+ tok/s agregados'
+    },
+    githubUrl: 'https://github.com/sgl-project/sglang',
+    downloadUrl: 'https://github.com/sgl-project/sglang/releases',
+    docsUrl: 'https://docs.sglang.ai/'
+  },
+  {
+    id: 'livekit-voice-agents',
+    stackDomain: 'ai',
+    category: 'LLMOps & Voz/Mídia',
+    name: 'LiveKit Agents + Whisper + Kokoro TTS',
+    technologies: 'LiveKit WebRTC Server, LiveKit Agents (Python/Node), Faster-Whisper (STT), Kokoro/Piper (TTS), Silero VAD',
+    advantages: 'Conversa por voz em tempo real (< 450ms ponta a ponta) com detecção de interrupção (barge-in) via WebRTC self-hosted',
+    applicabilities: 'Atendimento telefônico/SIP com IA, Tutores de idiomas por voz, Assistentes hands-free multimodais.',
+    examples: 'Central de suporte por voz self-hosted que transcreve fala em tempo real com Whisper local, consulta CRM via MCP e responde com voz natural Kokoro TTS.',
+    installation: '1. Server WebRTC: `docker run -p 7880:7880 livekit/livekit-server --dev`.\n2. Agent SDK: `pip install livekit-agents livekit-plugins-silero livekit-plugins-openai`.\n3. Rodar worker: `python agent.py dev`.',
+    management: 'Use Silero VAD para cortar silêncio antes de enviar áudio ao STT, economizando até 60% de compute e evitando alucinações no Whisper.',
+    terminalInfo: 'Playground WebRTC LiveKit CLI: `lk room list`. Teste microfone direto no Agents Playground.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Latência Voz (WebRTC)', value: 98 },
+      { label: 'Controle Interrupções', value: 97 },
+      { label: 'Self-Hosted Ready', value: 96 }
+    ],
+    commands: [
+      { title: 'Subir LiveKit Local', cmd: 'docker run --rm -p 7880:7880 livekit/livekit-server --dev' },
+      { title: 'Iniciar Agente Voz', cmd: 'python agent.py dev' }
+    ],
+    performance: {
+      low: '800ms latência usando APIs STT/TTS em nuvem',
+      mid: '450ms latência (Whisper Small + Kokoro local em RTX 3060)',
+      high: '< 300ms latência (GPU dedicada + WebRTC Edge)'
+    },
+    githubUrl: 'https://github.com/livekit/agents',
+    downloadUrl: 'https://github.com/livekit/livekit/releases',
+    docsUrl: 'https://docs.livekit.io/agents/'
+  },
+  {
+    id: 'comfyui-headless-api',
+    stackDomain: 'ai',
+    category: 'LLMOps & Voz/Mídia',
+    name: 'ComfyUI Headless + FastAPI + Redis/MinIO',
+    technologies: 'ComfyUI (API mode), FastAPI, Redis/BullMQ, MinIO (S3 local), Flux / Wan2.1',
+    advantages: 'Transforma workflows visuais de geração de imagem, vídeo e áudio em microsserviços assíncronos reprodutíveis por JSON',
+    applicabilities: 'Estúdios criativos SaaS, Geração automatizada de criativos de e-commerce, Pipelines de vídeo/visão computacional.',
+    examples: 'API interna de marketing onde o time envia foto do produto e um workflow ComfyUI + Flux remove fundo, cria cenário fotorrealista e salva no MinIO.',
+    installation: '1. Clonar ComfyUI e baixar pesos Flux/Wan2.1 em `models/`.\n2. Iniciar headless: `python main.py --listen 0.0.0.0 --port 8188`.\n3. FastAPI envia JSON do workflow para `/prompt` e ouve progresso via WebSocket `/ws`.',
+    management: 'Use fila Redis para serializar jobs por GPU (evita OOM paralelo) e limpe cache VRAM com `--lowvram` ou `--novram` quando necessário.',
+    terminalInfo: 'Fila atual: `curl localhost:8188/queue`. GPU monitor: `nvtop`.',
+    difficulty: 'Médio',
+    metrics: [
+      { label: 'Controle Visual Workflows', value: 100 },
+      { label: 'Qualidade Imagem/Vídeo', value: 99 },
+      { label: 'Reprodutibilidade JSON', value: 97 }
+    ],
+    commands: [
+      { title: 'Iniciar ComfyUI API', cmd: 'python main.py --listen 0.0.0.0 --port 8188' },
+      { title: 'Subir Storage MinIO', cmd: 'docker run -p 9000:9000 -p 9001:9001 quay.io/minio/minio server /data --console-address ":9001"' }
+    ],
+    performance: {
+      low: '8GB VRAM: SDXL / Flux Schnell FP8 (10–20s/img)',
+      mid: '16–24GB VRAM: Flux Dev + ControlNet (4–8s/img)',
+      high: '48–80GB VRAM: Vídeo Wan2.1 + batch paralelo'
+    },
+    githubUrl: 'https://github.com/comfyanonymous/ComfyUI',
+    downloadUrl: 'https://github.com/comfyanonymous/ComfyUI/releases',
+    docsUrl: 'https://docs.comfy.org/'
+  }
+];
+
+export const ALL_DEV_STACKS: DevStack[] = [
+  ...DEV_STACKS.map(s => ({ ...s, stackDomain: (s.stackDomain || 'dev') as DevStackDomain })),
+  ...MODERN_ALTERNATIVES.map(s => ({ ...s, stackDomain: (s.stackDomain || 'dev') as DevStackDomain })),
+  ...AI_DEV_STACKS
 ];
 
 export interface Recommendation {
@@ -589,7 +1197,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
   },
   { 
     type: 'App Mobile com foco em mídias', 
-    stack: 'Flutter',
+    stack: 'Flutter ou Expo',
     example: 'App de edição de vídeo social com filtros em tempo real, upload em background resiliente e sincronização entre dispositivos.',
     metrics: [
       { label: 'FPS', value: '120' },
@@ -599,7 +1207,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
   },
   { 
     type: 'Alta performance e muitos uploads simultâneos', 
-    stack: 'Go ou FastAPI',
+    stack: 'Bun + Elysia / Go / Rust Axum',
     example: 'Sistema de backup corporativo lidando com 10.000+ uploads simultâneos, compressão on-the-fly e deduplicação de dados.',
     metrics: [
       { label: 'Concorrência', value: 'Massiva' },
@@ -609,10 +1217,51 @@ export const RECOMMENDATIONS: Recommendation[] = [
   }
 ];
 
+export const AI_RECOMMENDATIONS: Recommendation[] = [
+  {
+    type: 'RAG Privado 100% Local (Homelab / Empresa)',
+    stack: 'Ollama + Open WebUI + PgVector / Qdrant',
+    example: 'Portal interno de documentos confidenciais rodando em GPU local sem enviar um único byte para APIs externas.',
+    metrics: [
+      { label: 'Privacidade', value: '100% Air-Gap' },
+      { label: 'Custo API', value: 'Zero' },
+      { label: 'Setup', value: '< 15 min' }
+    ]
+  },
+  {
+    type: 'Produto SaaS Web com Streaming & Tools',
+    stack: 'Next.js + Vercel AI SDK + PgVector + Langfuse',
+    example: 'Copilot em produção com Generative UI, busca híbrida no mesmo Postgres relacional e rastreamento de custos por usuário.',
+    metrics: [
+      { label: 'Time-to-Market', value: '98/100' },
+      { label: 'Type-Safety', value: 'Total (Zod)' },
+      { label: 'Observabilidade', value: 'Langfuse' }
+    ]
+  },
+  {
+    type: 'Agentes Autônomos & Ferramentas Padronizadas',
+    stack: 'LangGraph / Pydantic AI + MCP + LiteLLM',
+    example: 'Agentes multi-etapa com aprovação humana (HITL), acesso seguro a bancos/APIs via servidores MCP e fallback automático entre modelos.',
+    metrics: [
+      { label: 'Determinismo', value: 'Alto' },
+      { label: 'Padrão Tools', value: 'MCP Universal' },
+      { label: 'Resiliência', value: 'Checkpoints SQL' }
+    ]
+  }
+];
+
 export const IMPORTANT_TIPS = [
-  'Sempre use um backend intermediário (não exponha tokens OAuth no frontend).',
-  'Armazene refresh tokens com segurança (banco criptografado).',
-  'Combine com um banco real (PostgreSQL + Prisma ou TypeORM) para guardar metadados dos arquivos (ID, usuário, URL temporária, permissões).',
-  'Use bibliotecas oficiais: google-api-python-client / googleapis (JS), dropbox (Python/JS), etc.',
-  'Considere soluções unificadas como Apideck ou Merge.dev se precisar integrar Drive + Dropbox + OneDrive + Box em uma única API.'
+  'Sempre use um backend intermediário (não exponha tokens OAuth ou chaves privadas no frontend).',
+  'Armazene refresh tokens com segurança (banco criptografado) e nunca comite `.env` no repositório.',
+  'Combine bancos relacionais (PostgreSQL + Drizzle/Prisma) com storage S3/MinIO ou Drive para metadados rápidos.',
+  'Para aplicações modernas de alta performance em TypeScript, avalie Bun + Elysia/Hono antes de adotar stacks legadas pesadas.',
+  'Adote healthchecks (`/api/health`), migrations versionadas e backups automáticos antes do primeiro deploy.'
+];
+
+export const AI_IMPORTANT_TIPS = [
+  'Comece com PgVector se você já usa PostgreSQL; só migre para Qdrant/Milvus dedicado quando passar de milhões de vetores ou precisar de busca híbrida pesada.',
+  'Implemente o padrão MCP (Model Context Protocol) para suas ferramentas: você escreve a integração uma única vez e a reutiliza em agentes, IDEs e UIs.',
+  'Nunca coloque um agente em produção sem tracing (Langfuse / OpenTelemetry) e limites estritos de iterações (max_steps) e orçamento.',
+  'Para RAG em produção, busca vetorial pura raramente basta: combine busca lexical (BM25) + vetorial + Cross-Encoder Reranker (BGE-Reranker).',
+  'Em inferência local (Ollama/llama.cpp/vLLM), habilite Flash Attention e KV-Cache Q8_0 para dobrar o contexto suportado sem estourar a VRAM.'
 ];

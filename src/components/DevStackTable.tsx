@@ -1,12 +1,50 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { DevStack, DEV_STACKS, RECOMMENDATIONS, IMPORTANT_TIPS, MODERN_ALTERNATIVES } from '../devStackData';
-import { Search, Code2, Rocket, Briefcase, Lightbulb, Info, ChevronRight, Sparkles, Cpu, CheckCircle2, Terminal, BarChart3, Gauge, Monitor, Server, Zap, Settings, Package, Terminal as TerminalIcon, Github, Download, ExternalLink, List } from 'lucide-react';
+import {
+  DevStack,
+  DevStackDomain,
+  DEV_STACKS,
+  MODERN_ALTERNATIVES,
+  AI_DEV_STACKS,
+  RECOMMENDATIONS,
+  AI_RECOMMENDATIONS,
+  IMPORTANT_TIPS,
+  AI_IMPORTANT_TIPS
+} from '../devStackData';
+import {
+  Search,
+  Code2,
+  Rocket,
+  Briefcase,
+  Lightbulb,
+  Info,
+  ChevronRight,
+  Sparkles,
+  Cpu,
+  CheckCircle2,
+  Terminal,
+  Gauge,
+  Monitor,
+  Server,
+  Zap,
+  Settings,
+  Package,
+  Terminal as TerminalIcon,
+  Github,
+  Download,
+  ExternalLink,
+  List,
+  BookOpen,
+  Bot
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export const DevStackTable: React.FC = () => {
+  const [activeDomain, setActiveDomain] = useState<DevStackDomain>('dev');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [search, setSearch] = useState('');
   const [selectedStack, setSelectedStack] = useState<DevStack | null>(null);
   const [hardwareTier, setHardwareTier] = useState<'low' | 'mid' | 'high'>('mid');
+  const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
   const [density, setDensity] = useState<'compact' | 'comfortable'>(() => {
     return (localStorage.getItem('chimera_table_density') as 'compact' | 'comfortable') || 'comfortable';
   });
@@ -20,16 +58,66 @@ export const DevStackTable: React.FC = () => {
     return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
+  const devStacksCount = DEV_STACKS.length + MODERN_ALTERNATIVES.length;
+  const aiStacksCount = AI_DEV_STACKS.length;
+
+  const domainStacks = useMemo(() => {
+    return activeDomain === 'dev' ? DEV_STACKS : AI_DEV_STACKS;
+  }, [activeDomain]);
+
+  const categories = useMemo(() => {
+    const base = activeDomain === 'dev'
+      ? [...DEV_STACKS, ...MODERN_ALTERNATIVES]
+      : AI_DEV_STACKS;
+    const unique = Array.from(new Set(base.map(s => s.category)));
+    return ['all', ...unique];
+  }, [activeDomain]);
+
   const filteredStacks = useMemo(() => {
-    return DEV_STACKS.filter(s => 
-      s.name.toLowerCase().includes(search.toLowerCase()) ||
-      s.technologies.toLowerCase().includes(search.toLowerCase()) ||
-      s.category.toLowerCase().includes(search.toLowerCase())
-    );
-  }, [search]);
+    const q = search.trim().toLowerCase();
+    return domainStacks.filter(s => {
+      const matchesCat = selectedCategory === 'all' || s.category === selectedCategory;
+      const matchesSearch =
+        !q ||
+        s.name.toLowerCase().includes(q) ||
+        s.technologies.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q) ||
+        s.advantages.toLowerCase().includes(q);
+      return matchesCat && matchesSearch;
+    });
+  }, [domainStacks, selectedCategory, search]);
+
+  const filteredAlternatives = useMemo(() => {
+    if (activeDomain !== 'dev') return [];
+    const q = search.trim().toLowerCase();
+    return MODERN_ALTERNATIVES.filter(s => {
+      const matchesCat = selectedCategory === 'all' || s.category === selectedCategory;
+      const matchesSearch =
+        !q ||
+        s.name.toLowerCase().includes(q) ||
+        s.technologies.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q) ||
+        s.advantages.toLowerCase().includes(q);
+      return matchesCat && matchesSearch;
+    });
+  }, [activeDomain, selectedCategory, search]);
+
+  const activeRecommendations = activeDomain === 'dev' ? RECOMMENDATIONS : AI_RECOMMENDATIONS;
+  const activeTips = activeDomain === 'dev' ? IMPORTANT_TIPS : AI_IMPORTANT_TIPS;
+
+  const handleDomainChange = (domain: DevStackDomain) => {
+    setActiveDomain(domain);
+    setSelectedCategory('all');
+  };
+
+  const handleCopyCmd = (cmd: string) => {
+    navigator.clipboard.writeText(cmd);
+    setCopiedCmd(cmd);
+    setTimeout(() => setCopiedCmd(null), 1800);
+  };
 
   return (
-    <div className="w-full space-y-12">
+    <div className="w-full space-y-10">
       <AnimatePresence mode="wait">
         {!selectedStack ? (
           <motion.div
@@ -37,16 +125,81 @@ export const DevStackTable: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="space-y-12"
+            className="space-y-10"
           >
-            {/* Header Info */}
-            <div className="bg-emerald-500/5 border border-emerald-500/10 p-6 rounded-2xl space-y-4">
-              <div className="flex items-center gap-2 text-emerald-500 font-bold text-sm uppercase tracking-widest">
-                <Sparkles className="w-4 h-4" /> Guia de Stacks 2026
+            {/* Header Info & Domain Switcher */}
+            <div className="bg-zinc-950 border border-zinc-800 p-6 md:p-8 rounded-3xl space-y-6">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2 text-emerald-500 font-bold text-xs uppercase tracking-widest">
+                    <Sparkles className="w-4 h-4" /> Pilhas Tecnológicas 2026
+                  </div>
+                  <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-100">
+                    {activeDomain === 'dev'
+                      ? 'Pilhas para Desenvolvimento de Software'
+                      : 'Pilhas para Desenvolvimento em IA & com IA'}
+                  </h2>
+                  <p className="text-zinc-400 text-sm leading-relaxed">
+                    {activeDomain === 'dev'
+                      ? 'Arquiteturas modernas para Web, SaaS, Edge, Mobile, Desktop e Sistemas Corporativos de alta performance.'
+                      : 'Stacks especializadas para RAG, Inferência Local/Cluster, Agentes MCP, Fine-Tuning QLoRA, LLMOps e Voz/Mídia.'}
+                  </p>
+                </div>
+
+                {/* Domain Switcher */}
+                <div className="grid grid-cols-2 gap-2 p-1.5 bg-zinc-900 border border-zinc-800 rounded-2xl shrink-0">
+                  <button
+                    onClick={() => handleDomainChange('dev')}
+                    className={`px-4 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                      activeDomain === 'dev'
+                        ? 'bg-emerald-500 text-zinc-950 shadow-lg shadow-emerald-500/10'
+                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60'
+                    }`}
+                  >
+                    <Code2 className="w-4 h-4" />
+                    <span>Desenvolvimento</span>
+                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${activeDomain === 'dev' ? 'bg-zinc-950/15 text-zinc-950' : 'bg-zinc-800 text-zinc-400'}`}>
+                      {devStacksCount}
+                    </span>
+                  </button>
+                  <button
+                    onClick={() => handleDomainChange('ai')}
+                    className={`px-4 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                      activeDomain === 'ai'
+                        ? 'bg-purple-500 text-zinc-950 shadow-lg shadow-purple-500/10'
+                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60'
+                    }`}
+                  >
+                    <Bot className="w-4 h-4" />
+                    <span>IA / com IA</span>
+                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${activeDomain === 'ai' ? 'bg-zinc-950/15 text-zinc-950' : 'bg-zinc-800 text-zinc-400'}`}>
+                      {aiStacksCount}
+                    </span>
+                  </button>
+                </div>
               </div>
-              <p className="text-zinc-400 text-sm leading-relaxed max-w-3xl">
-                Lista completa das stacks de desenvolvimento mais aplicáveis para transformar Google Drive ou Dropbox em um backend de armazenamento de arquivos (Supabase Storage personalizado).
-              </p>
+
+              {/* Category Filter Chips */}
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-zinc-900">
+                {categories.map((cat) => {
+                  const isActive = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all border ${
+                        isActive
+                          ? activeDomain === 'ai'
+                            ? 'bg-purple-500/15 border-purple-500/40 text-purple-300'
+                            : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                          : 'bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                      }`}
+                    >
+                      {cat === 'all' ? 'Todas as Categorias' : cat}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Search & Density Control */}
@@ -55,7 +208,11 @@ export const DevStackTable: React.FC = () => {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 w-5 h-5" />
                 <input
                   type="text"
-                  placeholder="Buscar por stack, tecnologia ou categoria..."
+                  placeholder={
+                    activeDomain === 'dev'
+                      ? 'Buscar stack de dev (ex: Bun, Elysia, Next.js, Go, Rust, Tauri, Astro)...'
+                      : 'Buscar stack de IA (ex: vLLM, Qdrant, PgVector, LangGraph, MCP, Unsloth, LiveKit)...'
+                  }
                   className="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-4 pl-12 pr-4 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all text-sm"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -100,94 +257,113 @@ export const DevStackTable: React.FC = () => {
             </div>
 
             {/* Main Table */}
-            <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
-              <div className={`grid grid-cols-[1.2fr_1.5fr_1.5fr_1.5fr_40px] gap-4 ${density === 'compact' ? 'p-3' : 'p-5'} border-b border-zinc-800 bg-zinc-900/50 text-[10px] uppercase tracking-widest font-black text-zinc-500`}>
-                <div>Stack</div>
-                <div>Tecnologias</div>
-                <div>Vantagens</div>
-                <div>Dificuldade</div>
-                <div></div>
-              </div>
+            <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
+              <div className="min-w-[760px]">
+                <div className={`grid grid-cols-[1.3fr_1.5fr_1.6fr_0.8fr_40px] gap-4 ${density === 'compact' ? 'p-3' : 'p-5'} border-b border-zinc-800 bg-zinc-900/50 text-[10px] uppercase tracking-widest font-black text-zinc-500`}>
+                  <div>Stack</div>
+                  <div>Tecnologias</div>
+                  <div>Vantagens</div>
+                  <div>Dificuldade</div>
+                  <div></div>
+                </div>
 
-              <div className="divide-y divide-zinc-800/50">
-                {filteredStacks.map((stack) => (
-                  <div 
-                    key={stack.id} 
-                    onClick={() => setSelectedStack(stack)}
-                    className="group hover:bg-zinc-900/30 transition-all cursor-pointer"
-                  >
-                    <div className={`grid grid-cols-[1.2fr_1.5fr_1.5fr_1.5fr_40px] gap-4 ${density === 'compact' ? 'py-2.5 px-3' : 'p-5'} items-center`}>
-                      <div className="space-y-1">
-                        <div className="font-bold text-zinc-100 text-sm flex items-center gap-2">
-                          {stack.name}
+                <div className="divide-y divide-zinc-800/50">
+                  {filteredStacks.length > 0 ? (
+                    filteredStacks.map((stack) => (
+                      <div
+                        key={stack.id}
+                        onClick={() => setSelectedStack(stack)}
+                        className="group hover:bg-zinc-900/30 transition-all cursor-pointer"
+                      >
+                        <div className={`grid grid-cols-[1.3fr_1.5fr_1.6fr_0.8fr_40px] gap-4 ${density === 'compact' ? 'py-2.5 px-3' : 'p-5'} items-center`}>
+                          <div className="space-y-1">
+                            <div className="font-bold text-zinc-100 text-sm flex items-center gap-2 group-hover:text-emerald-400 transition-colors">
+                              {stack.name}
+                            </div>
+                            <span className={`inline-block px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider ${
+                              activeDomain === 'ai'
+                                ? 'bg-purple-500/10 text-purple-300 border border-purple-500/20'
+                                : 'bg-zinc-800 text-zinc-400'
+                            }`}>
+                              {stack.category}
+                            </span>
+                          </div>
+                          <div className="text-zinc-400 text-xs leading-relaxed line-clamp-2">{stack.technologies}</div>
+                          <div className="text-zinc-400 text-xs leading-relaxed line-clamp-2">{stack.advantages}</div>
+                          <div>
+                            <span className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-tighter ${
+                              stack.difficulty === 'Fácil' ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' :
+                              stack.difficulty === 'Médio' ? 'bg-yellow-500/10 text-yellow-500 border border-yellow-500/20' :
+                              'bg-red-500/10 text-red-500 border border-red-500/20'
+                            }`}>
+                              {stack.difficulty}
+                            </span>
+                          </div>
+                          <div className="flex justify-end">
+                            <ChevronRight className="w-5 h-5 text-zinc-700 group-hover:text-zinc-400 transition-colors" />
+                          </div>
                         </div>
-                        <span className="inline-block px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-500 text-[9px] font-bold uppercase tracking-wider">
-                          {stack.category}
-                        </span>
                       </div>
-                      <div className="text-zinc-400 text-xs leading-relaxed line-clamp-2">{stack.technologies}</div>
-                      <div className="text-zinc-400 text-xs leading-relaxed line-clamp-2">{stack.advantages}</div>
-                      <div>
-                        <span className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-tighter ${
-                          stack.difficulty === 'Fácil' ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' :
-                          stack.difficulty === 'Médio' ? 'bg-yellow-500/10 text-yellow-500 border border-yellow-500/20' :
-                          'bg-red-500/10 text-red-500 border border-red-500/20'
-                        }`}>
-                          {stack.difficulty}
-                        </span>
-                      </div>
-                      <div className="flex justify-end">
-                        <ChevronRight className="w-5 h-5 text-zinc-700 group-hover:text-zinc-400 transition-colors" />
-                      </div>
+                    ))
+                  ) : (
+                    <div className="p-10 text-center text-zinc-500 text-sm">
+                      Nenhuma pilha encontrada com os filtros atuais.
                     </div>
-                  </div>
-                ))}
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* Modern Alternatives */}
-            <section className="space-y-6">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-bold flex items-center gap-2">
-                  <Lightbulb className="w-5 h-5 text-yellow-500" /> Stacks Modernas / Alternativas
-                </h3>
-                <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Clique para detalhes</span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {MODERN_ALTERNATIVES.map((alt) => (
-                  <div 
-                    key={alt.id} 
-                    onClick={() => setSelectedStack(alt)}
-                    className="group p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-emerald-500/50 transition-all cursor-pointer space-y-4"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                        <Sparkles className="w-4 h-4 text-emerald-500" />
+            {/* Modern Alternatives (Dev Domain) */}
+            {activeDomain === 'dev' && filteredAlternatives.length > 0 && (
+              <section className="space-y-6">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xl font-bold flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5 text-yellow-500" /> Stacks Modernas / Desktop & Alternativas
+                  </h3>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Clique para detalhes</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {filteredAlternatives.map((alt) => (
+                    <div
+                      key={alt.id}
+                      onClick={() => setSelectedStack(alt)}
+                      className="group p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-emerald-500/50 transition-all cursor-pointer space-y-4"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                          <Sparkles className="w-4 h-4 text-emerald-500" />
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-zinc-700 group-hover:text-zinc-400 transition-colors" />
                       </div>
-                      <ChevronRight className="w-4 h-4 text-zinc-700 group-hover:text-zinc-400 transition-colors" />
+                      <div className="space-y-1">
+                        <div className="font-bold text-zinc-100 text-sm group-hover:text-emerald-400 transition-colors">{alt.name}</div>
+                        <div className="text-[9px] font-black uppercase tracking-widest text-zinc-500">{alt.category}</div>
+                      </div>
+                      <p className="text-zinc-400 text-xs leading-relaxed line-clamp-2">{alt.advantages}</p>
                     </div>
-                    <div className="space-y-1">
-                      <div className="font-bold text-zinc-100 text-sm group-hover:text-emerald-400 transition-colors">{alt.name}</div>
-                      <div className="text-[9px] font-black uppercase tracking-widest text-zinc-500">{alt.category}</div>
-                    </div>
-                    <p className="text-zinc-400 text-xs leading-relaxed line-clamp-2">{alt.advantages}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Recommendations */}
             <section className="space-y-6">
               <h3 className="text-xl font-bold flex items-center gap-2">
-                <Rocket className="w-5 h-5 text-emerald-500" /> Recomendações por Tipo de Projeto
+                <Rocket className="w-5 h-5 text-emerald-500" />
+                {activeDomain === 'dev'
+                  ? 'Recomendações por Tipo de Projeto (Dev)'
+                  : 'Arquiteturas de Referência para IA'}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {RECOMMENDATIONS.map((rec, i) => (
+                {activeRecommendations.map((rec, i) => (
                   <div key={i} className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-6 relative overflow-hidden group">
                     <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 blur-3xl -mr-12 -mt-12 group-hover:bg-emerald-500/10 transition-all" />
-                    
+
                     <div className="space-y-2 relative">
-                      <div className="text-[10px] font-black uppercase tracking-widest text-emerald-500">{rec.type}</div>
+                      <div className={`text-[10px] font-black uppercase tracking-widest ${activeDomain === 'ai' ? 'text-purple-400' : 'text-emerald-500'}`}>
+                        {rec.type}
+                      </div>
                       <div className="text-lg font-bold text-zinc-100 leading-tight">{rec.stack}</div>
                     </div>
 
@@ -213,12 +389,13 @@ export const DevStackTable: React.FC = () => {
             {/* Important Tips */}
             <section className="space-y-6">
               <h3 className="text-xl font-bold flex items-center gap-2">
-                <Info className="w-5 h-5 text-blue-500" /> Dicas Importantes
+                <Info className="w-5 h-5 text-blue-500" />
+                {activeDomain === 'dev' ? 'Boas Práticas de Engenharia' : 'Diretrizes Críticas de IA em Produção'}
               </h3>
-              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 space-y-6">
-                {IMPORTANT_TIPS.map((tip, i) => (
+              <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 space-y-5">
+                {activeTips.map((tip, i) => (
                   <div key={i} className="flex gap-4 items-start">
-                    <div className="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0 mt-0.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                     </div>
                     <p className="text-zinc-400 text-sm leading-relaxed">{tip}</p>
@@ -237,23 +414,27 @@ export const DevStackTable: React.FC = () => {
           >
             {/* Detail Header */}
             <div className="flex items-center justify-between">
-              <button 
+              <button
                 onClick={() => setSelectedStack(null)}
                 className="flex items-center gap-2 text-zinc-500 hover:text-zinc-100 transition-colors text-sm font-bold"
               >
                 <ChevronRight className="w-4 h-4 rotate-180" /> Voltar para lista
               </button>
               <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[10px] font-bold uppercase tracking-widest">
-                <Code2 className="w-3 h-3" /> Stack Detalhada
+                <Code2 className="w-3 h-3" /> {selectedStack.stackDomain === 'ai' ? 'Stack de IA' : 'Stack de Dev'}
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Left Column: Info & Metrics */}
               <div className="lg:col-span-2 space-y-8">
-                <div className="space-y-4">
-                  <h2 className="text-4xl font-bold tracking-tighter">{selectedStack.name}</h2>
-                  <p className="text-zinc-400 text-lg leading-relaxed">{selectedStack.advantages}</p>
+                <div className="space-y-3">
+                  <div className="text-[11px] font-black uppercase tracking-widest text-emerald-500">{selectedStack.category}</div>
+                  <h2 className="text-3xl md:text-4xl font-bold tracking-tighter">{selectedStack.name}</h2>
+                  <p className="text-zinc-300 text-sm font-mono bg-zinc-900/70 border border-zinc-800 rounded-xl px-4 py-2.5 inline-block">
+                    {selectedStack.technologies}
+                  </p>
+                  <p className="text-zinc-400 text-lg leading-relaxed pt-1">{selectedStack.advantages}</p>
                 </div>
 
                 {/* Metrics Section */}
@@ -265,7 +446,7 @@ export const DevStackTable: React.FC = () => {
                         <span className="text-emerald-500 font-mono font-bold">{metric.value}%</span>
                       </div>
                       <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                        <motion.div 
+                        <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${metric.value}%` }}
                           className="h-full bg-emerald-500"
@@ -287,7 +468,7 @@ export const DevStackTable: React.FC = () => {
                       </div>
                       <div className="space-y-1">
                         <div className="font-bold text-zinc-100">{selectedStack.applicabilities}</div>
-                        <p className="text-zinc-500 text-sm leading-relaxed">{selectedStack.examples}</p>
+                        <p className="text-zinc-400 text-sm leading-relaxed">{selectedStack.examples}</p>
                       </div>
                     </div>
                   </div>
@@ -295,7 +476,7 @@ export const DevStackTable: React.FC = () => {
 
                 {/* Installation & Management */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-6">
+                  <div className="space-y-4">
                     <h3 className="text-xl font-bold flex items-center gap-2">
                       <Package className="w-5 h-5 text-emerald-500" /> Guia de Instalação
                     </h3>
@@ -306,7 +487,7 @@ export const DevStackTable: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-6">
+                  <div className="space-y-4">
                     <h3 className="text-xl font-bold flex items-center gap-2">
                       <Settings className="w-5 h-5 text-emerald-500" /> Manipulação & Gestão
                     </h3>
@@ -328,14 +509,14 @@ export const DevStackTable: React.FC = () => {
                       <div key={i} className="group bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden">
                         <div className="px-4 py-2 border-b border-zinc-800 bg-zinc-800/30 text-[10px] font-bold text-zinc-500 uppercase tracking-widest flex justify-between items-center">
                           {cmd.title}
-                          <button 
-                            onClick={() => navigator.clipboard.writeText(cmd.cmd)}
+                          <button
+                            onClick={() => handleCopyCmd(cmd.cmd)}
                             className="text-emerald-500 hover:text-emerald-400 transition-colors"
                           >
-                            Copiar
+                            {copiedCmd === cmd.cmd ? 'Copiado!' : 'Copiar'}
                           </button>
                         </div>
-                        <div className="p-4 font-mono text-sm text-emerald-500 bg-black/50">
+                        <div className="p-4 font-mono text-sm text-emerald-500 bg-black/50 overflow-x-auto">
                           {cmd.cmd}
                         </div>
                       </div>
@@ -344,41 +525,57 @@ export const DevStackTable: React.FC = () => {
                 </div>
 
                 {/* External Links */}
-                {(selectedStack.githubUrl || selectedStack.downloadUrl) && (
+                {(selectedStack.githubUrl || selectedStack.downloadUrl || selectedStack.docsUrl) && (
                   <div className="space-y-6">
                     <h3 className="text-xl font-bold flex items-center gap-2">
-                      <ExternalLink className="w-5 h-5 text-emerald-500" /> Links Externos
+                      <ExternalLink className="w-5 h-5 text-emerald-500" /> Repositório, Downloads & Docs
                     </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {selectedStack.githubUrl && (
-                        <a 
-                          href={selectedStack.githubUrl} 
-                          target="_blank" 
+                        <a
+                          href={selectedStack.githubUrl}
+                          target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center gap-4 p-4 bg-zinc-900 border border-zinc-800 rounded-2xl hover:bg-zinc-800 transition-all group"
                         >
-                          <div className="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center group-hover:bg-zinc-700 transition-all">
+                          <div className="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center group-hover:bg-zinc-700 transition-all shrink-0">
                             <Github className="w-5 h-5 text-zinc-100" />
                           </div>
                           <div>
-                            <div className="text-sm font-bold text-zinc-100">Repositório GitHub</div>
+                            <div className="text-sm font-bold text-zinc-100">GitHub</div>
                             <div className="text-[10px] text-zinc-500 uppercase tracking-widest">Código Fonte</div>
                           </div>
                         </a>
                       )}
                       {selectedStack.downloadUrl && (
-                        <a 
-                          href={selectedStack.downloadUrl} 
-                          target="_blank" 
+                        <a
+                          href={selectedStack.downloadUrl}
+                          target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center gap-4 p-4 bg-zinc-900 border border-zinc-800 rounded-2xl hover:bg-zinc-800 transition-all group"
                         >
-                          <div className="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center group-hover:bg-zinc-700 transition-all">
+                          <div className="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center group-hover:bg-zinc-700 transition-all shrink-0">
                             <Download className="w-5 h-5 text-emerald-500" />
                           </div>
                           <div>
-                            <div className="text-sm font-bold text-zinc-100">Download / Docs</div>
+                            <div className="text-sm font-bold text-zinc-100">Download / Setup</div>
                             <div className="text-[10px] text-zinc-500 uppercase tracking-widest">Instalação Oficial</div>
+                          </div>
+                        </a>
+                      )}
+                      {selectedStack.docsUrl && (
+                        <a
+                          href={selectedStack.docsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-4 p-4 bg-zinc-900 border border-zinc-800 rounded-2xl hover:bg-zinc-800 transition-all group"
+                        >
+                          <div className="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center group-hover:bg-zinc-700 transition-all shrink-0">
+                            <BookOpen className="w-5 h-5 text-blue-400" />
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold text-zinc-100">Documentação</div>
+                            <div className="text-[10px] text-zinc-500 uppercase tracking-widest">Referência Oficial</div>
                           </div>
                         </a>
                       )}
@@ -393,7 +590,7 @@ export const DevStackTable: React.FC = () => {
                   <div className="flex items-center gap-2 text-emerald-500 font-bold text-sm uppercase tracking-widest">
                     <Gauge className="w-4 h-4" /> Simulador de Hardware
                   </div>
-                  
+
                   <div className="space-y-4">
                     <p className="text-zinc-500 text-xs leading-relaxed">
                       Estimativa de performance da stack baseada no nível do hardware (Local Server ou VPS).
@@ -423,10 +620,10 @@ export const DevStackTable: React.FC = () => {
                         <div>
                           <div className="text-xs font-black uppercase tracking-widest text-zinc-500">
                             {hardwareTier === 'low' ? 'Low-End (Pi 4 / 2GB VPS)' :
-                             hardwareTier === 'mid' ? 'Mid-End (Pi 5 / 8GB VPS)' :
-                             'Hi-End (Xeon / 32GB+ Dedicated)'}
+                             hardwareTier === 'mid' ? 'Mid-End (Pi 5 / 8GB+ / Single GPU)' :
+                             'Hi-End (Xeon / 32GB+ / Multi-GPU)'}
                           </div>
-                          <div className="text-sm font-bold text-zinc-100">
+                          <div className="text-sm font-bold text-zinc-100 mt-1">
                             {selectedStack.performance[hardwareTier]}
                           </div>
                         </div>
@@ -434,13 +631,13 @@ export const DevStackTable: React.FC = () => {
 
                       <div className="space-y-3">
                         <div className="flex justify-between text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
-                          <span>Carga Estimada</span>
+                          <span>Capacidade / Carga</span>
                           <span className="text-emerald-500">
                             {hardwareTier === 'low' ? '30%' : hardwareTier === 'mid' ? '75%' : '100%'}
                           </span>
                         </div>
                         <div className="h-1 bg-zinc-800 rounded-full overflow-hidden">
-                          <motion.div 
+                          <motion.div
                             initial={false}
                             animate={{ width: hardwareTier === 'low' ? '30%' : hardwareTier === 'mid' ? '75%' : '100%' }}
                             className="h-full bg-emerald-500"
@@ -450,6 +647,13 @@ export const DevStackTable: React.FC = () => {
                     </div>
                   </div>
 
+                  {selectedStack.terminalInfo && (
+                    <div className="pt-4 border-t border-zinc-800 space-y-2">
+                      <div className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Diagnóstico Terminal</div>
+                      <p className="text-[11px] text-zinc-400 font-mono leading-relaxed">{selectedStack.terminalInfo}</p>
+                    </div>
+                  )}
+
                   <div className="pt-6 border-t border-zinc-800">
                     <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-4">
                       <TerminalIcon className="w-3 h-3" /> Acesso Remoto
@@ -457,7 +661,7 @@ export const DevStackTable: React.FC = () => {
                     <p className="text-[10px] text-zinc-500 mb-4">
                       Utilize o terminal SSH/FTP integrado para gerenciar sua stack diretamente no servidor.
                     </p>
-                    <button 
+                    <button
                       onClick={() => window.dispatchEvent(new CustomEvent('terminal:open'))}
                       className="w-full py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-2"
                     >

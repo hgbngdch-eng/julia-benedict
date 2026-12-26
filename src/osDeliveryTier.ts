@@ -103,7 +103,7 @@ export const OS_DELIVERY_TIERS: Record<string, OsTierEntry> = {
   ipfire: { tier: 'turnkey', rationale: 'Firewall modular completo por zonas de rede com IPS e proxy integrados.' },
   'talos-linux': { tier: 'turnkey', rationale: 'SO imutável sem SSH que sobe diretamente como nó gerenciado por API Kubernetes (talosctl).' },
 
-  // === WORKSTATIONS IA & AGÊNTICOS (21): 1 pure | 9 enhanced | 11 turnkey ===
+  // === WORKSTATIONS IA & AGÊNTICOS (27): 1 pure | 9 enhanced | 17 turnkey ===
   // Pure / Base (1)
   endeavouros: { tier: 'pure', rationale: 'Base Arch enxuta e próxima do vanilla — ideal para montar CUDA/ROCm/Strix Halo sem bloat.' },
 
@@ -118,7 +118,7 @@ export const OS_DELIVERY_TIERS: Record<string, OsTierEntry> = {
   'aurora-dx': { tier: 'enhanced', rationale: 'Fedora/bootc imutável (KDE) com devcontainers, Distrobox e variante NVIDIA OCI.' },
   'omarchy-linux': { tier: 'enhanced', rationale: 'Arch + Hyprland + Neovim pré-ajustado com Agents Panel para fluxos CLI de código.' },
 
-  // Turnkey / Soluções Completas de IA & Agentes (11)
+  // Turnkey / Soluções Completas de IA & Agentes (17)
   'linux-ai-os': { tier: 'turnkey', rationale: 'Desktop pronto com Ollama e assistentes locais integrados fora da caixa.' },
   'makululinux-ai': { tier: 'turnkey', rationale: 'Desktop completo com Rift Desktop, Electra AI Center e modelos Electra-Micro.' },
   'deepin-uos-ai': { tier: 'turnkey', rationale: 'Desktop refinado com ecossistema UOS AI integrado nativamente aos apps do sistema.' },
@@ -130,6 +130,47 @@ export const OS_DELIVERY_TIERS: Record<string, OsTierEntry> = {
   agentux: { tier: 'turnkey', rationale: 'SO agêntico imutável completo com Agent Cockpit, barramento mediado e agentes integrados.' },
   'aios-agent-os': { tier: 'turnkey', rationale: 'Kernel/runtime completo dedicado a escalonamento multi-agente, memória e sandboxes MCP.' },
   'alibaba-cloud-linux-agentic': { tier: 'turnkey', rationale: 'SO cloud agent-first completo com cosh, AgentSecCore, AgentSight (eBPF) e Token-Less.' },
+  'letta-agent-os': { tier: 'turnkey', rationale: 'Sistema operacional de memória completo para agentes com persistência, RAM virtual e tool calling.' },
+  'vstorm-agentic-os': { tier: 'turnkey', rationale: 'Plataforma enterprise self-hosted completa para gerenciar digital coworkers com MCP e navegador.' },
+  'agentsea-agentdesk': { tier: 'turnkey', rationale: 'Ambiente desktop virtual completo com daemon agentd e DeviceBay para agentes de computer-use.' },
+  'os-copilot-friday': { tier: 'turnkey', rationale: 'Framework geral de SO completo com agente FRIDAY e biblioteca cumulativa auto-sintetizada de skills.' },
+  'openhands-sandbox': { tier: 'turnkey', rationale: 'Sandbox de SO isolada completa em Docker para execução segura de agentes de engenharia de software.' },
+  'open-interpreter-01-os': { tier: 'turnkey', rationale: 'Ecossistema completo de SO conversacional para controle do computador por voz e execução local.' },
+
+  // === HOSTS DE APLICAÇÃO & STORAGE (30): 0 pure | 5 enhanced | 25 turnkey ===
+  // Enhanced / Camadas Modulares com Drivers & Automação (5)
+  openmediavault: { tier: 'enhanced', rationale: 'Base Debian aberta com extensões omv-extras, ZFS modular e gerenciador de plugins de storage.' },
+  'dockge-host': { tier: 'enhanced', rationale: 'Gerenciador moderno e reativo de múltiplos compose.yaml mantendo o sistema Linux base intacto.' },
+  'arc-loader-nas': { tier: 'enhanced', rationale: 'Bootloader inteligente com injeção automática de drivers e patches de hardware bare-metal.' },
+  rockstor: { tier: 'enhanced', rationale: 'Appliance de storage construída sobre openSUSE Leap com kernel afinado e automação Btrfs Rock-ons.' },
+  easynas: { tier: 'enhanced', rationale: 'Distribuição aberta construída em openSUSE com gerenciamento web nativo de subvolumes e RAID Btrfs.' },
+
+  // Turnkey / Soluções Completas Prontas & Appliances (25)
+  'zimaos-host': { tier: 'turnkey', rationale: 'Sistema operacional completo de nuvem pessoal com Docker embutido, RAID facilitado e suporte nativo a apps de IA.' },
+  umbrelos: { tier: 'turnkey', rationale: 'SO turnkey doméstico com app store de 1 clique, nós de Bitcoin/Lightning e gerenciador de containers isolados.' },
+  'casaos-host': { tier: 'turnkey', rationale: 'Painel e ecossistema turnkey para x86/ARM com visual moderno, terminal integrado e catálogo com centenas de apps.' },
+  'unraid-os': { tier: 'turnkey', rationale: 'SO turnkey proprietário que roda em RAM com array de discos heterogêneos, cache SSD e vasta loja Community Apps.' },
+  'truenas-scale-os': { tier: 'turnkey', rationale: 'Appliance empresarial pronta baseada em Debian com OpenZFS, Docker/Compose nativo e catálogo TrueCharts.' },
+  'yunohost-host': { tier: 'turnkey', rationale: 'Appliance Debian completa com SSO web, servidor de e-mail integrado, DNS dinâmico e empacotamento declarativo.' },
+  'easypanel-host': { tier: 'turnkey', rationale: 'PaaS turnkey moderno alimentado por Docker com proxy Traefik integrado, SSL automático e banco de dados gerenciado.' },
+  'sandstorm-host': { tier: 'turnkey', rationale: 'Appliance de produtividade focada em segurança criptográfica com grãos granulares de permissão por documento.' },
+  'runtipi-host': { tier: 'turnkey', rationale: 'Orquestrador turnkey de homelab com app store curada, Traefik reverse proxy e configuração zero-touch.' },
+  'cosmos-host': { tier: 'turnkey', rationale: 'Servidor seguro com Smart Shield, proxy reverso anti-DDoS, autenticação multi-fator e Docker marketplace.' },
+  startos: { tier: 'turnkey', rationale: 'SO turnkey focado em soberania digital com rede Tor nativa, backups criptografados e sandbox de serviços.' },
+  'home-assistant-os': { tier: 'turnkey', rationale: 'Appliance embarcada completa com Home Assistant Core, Supervisor de add-ons Docker e drivers de IoT.' },
+  'synology-dsm-host': { tier: 'turnkey', rationale: 'Sistema operacional proprietário da Synology com interface desktop web, SHR, Btrfs e centro de pacotes.' },
+  'qnap-qts-host': { tier: 'turnkey', rationale: 'Sistema operacional proprietário da QNAP com Qtier, Container Station, Virtualization Station e QTS App Center.' },
+  'asustor-adm-host': { tier: 'turnkey', rationale: 'Sistema proprietário da Asustor com painel estilo tablet, MyArchive, App Central e suporte a containers Docker.' },
+  'terramaster-tos-host': { tier: 'turnkey', rationale: 'Sistema proprietário da TerraMaster com suporte a TRAID+, centro de aplicações e virtualização de containers.' },
+  'nextcloud-aio': { tier: 'turnkey', rationale: 'Suíte completa e orquestrada de colaboração, arquivos, escritório Collabora e backups Borg automatizados.' },
+  cloudron: { tier: 'turnkey', rationale: 'Plataforma empresarial de hospedagem com gerenciamento automatizado de DNS, e-mail, SSL e atualizações de apps.' },
+  'cozy-cloud-host': { tier: 'turnkey', rationale: 'Nuvem pessoal soberana com conectores automáticos de faturas/bancos e armazenamento unificado de dados.' },
+  hexos: { tier: 'turnkey', rationale: 'Appliance de storage simplificada construída em parceria sobre TrueNAS SCALE com assistente guiado de setup.' },
+  xigmanas: { tier: 'turnkey', rationale: 'Appliance completa e robusta baseada em FreeBSD com OpenZFS, iSCSI target, SMB/NFS e baixo consumo de RAM.' },
+  freedombox: { tier: 'turnkey', rationale: 'Servidor pessoal voltado a privacidade com Plinth, Tor, VPN e serviços federados em hardware de baixo custo.' },
+  nethserver: { tier: 'turnkey', rationale: 'Appliance all-in-one corporativa e doméstica modularizada em microsserviços containers sobre Rocky Linux.' },
+  'univention-ucs': { tier: 'turnkey', rationale: 'Servidor corporativo e educacional completo com Active Directory, portal web SSO e App Center auditado.' },
+  'turnkey-linux': { tier: 'turnkey', rationale: 'Biblioteca com mais de 100 appliances prontas para uso imediato com Webmin e backup TKLBAM.' },
 };
 
 export function getOsDeliveryTier(id: string): (OsTierEntry & OsTierDefinition) | undefined {

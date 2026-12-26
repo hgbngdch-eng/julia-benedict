@@ -22,6 +22,9 @@ import { APP_HOSTS_PLATFORMS } from './appHostsData';
 import { AGENT_PLATFORMS } from './agentsData';
 import { DistroCatalogView } from './components/DistroCatalogView';
 import { AiOsCatalogView } from './components/AiOsCatalogView';
+import { AppHostsCatalogView } from './components/AppHostsCatalogView';
+import { WhiteLabelCatalogView } from './components/WhiteLabelCatalogView';
+import { AgentsCatalogView } from './components/AgentsCatalogView';
 import { Platform } from './types';
 import { GlobalSearch } from './components/GlobalSearch';
 import { FavoritesSection } from './components/FavoritesSection';
@@ -31,6 +34,7 @@ import { useComparison } from './components/ComparisonContext';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'table' | 'whitelabel' | 'llm' | 'llmglossary' | 'uncensored' | 'stack' | 'devstacks' | 'nocode' | 'virtualization' | 'distros' | 'aios' | 'apphosts' | 'hardware' | 'summary' | 'favorites' | 'agents' | 'comparison' | 'archadvisor' | 'bestpractices'>('table');
+  const [selectedWhiteLabel, setSelectedWhiteLabel] = useState<Platform | null>(null);
   const [selectedLLM, setSelectedLLM] = useState<Platform | null>(null);
   const [selectedStack, setSelectedStack] = useState<Platform | null>(null);
   const [selectedVirt, setSelectedVirt] = useState<Platform | null>(null);
@@ -68,7 +72,7 @@ export default function App() {
         { id: 'distros', label: 'Sistemas OS', icon: <Monitor className="w-3.5 h-3.5" />, description: `${DISTRO_PLATFORMS.length} sistemas puros: Servidores, Enterprise, Imutáveis, Minimalistas, Rede, SBC e BSD` },
         { id: 'aios', label: 'Workstations IA & Agênticos', icon: <Sparkles className="w-3.5 h-3.5" />, description: `${AI_OS_PLATFORMS.length} sistemas: Workstations (drivers, Flash/SageAttention), Servidores IA e Agênticos` },
         { id: 'apphosts', label: 'Hosts de Aplicação', icon: <Layers className="w-3.5 h-3.5" />, description: `${APP_HOSTS_PLATFORMS.length} sistemas integrados: ZimaOS, umbrelOS, YunoHost, CasaOS, NAS, StartOS e Cloudron` },
-        { id: 'whitelabel', label: 'White Labels', icon: <Tag className="w-3.5 h-3.5" />, description: 'Soluções prontas e re-brandable' },
+        { id: 'whitelabel', label: 'White Labels', icon: <Tag className="w-3.5 h-3.5" />, description: `${WHITE_LABEL_PLATFORMS.length} soluções re-brandable: CMS, CRM, Bots, APIs, Frameworks, Workflows, Chat e DBs` },
       ]
     },
     {
@@ -77,9 +81,9 @@ export default function App() {
       icon: <Sparkles className="w-4 h-4 text-emerald-500" />,
       tabs: [
         { id: 'llm', label: 'Motores LLM', icon: <Sparkles className="w-3.5 h-3.5" />, description: 'Ollama, ExLlamaV3, KTransformers, Aphrodite, Lemonade, RamaLama, Jan' },
-        { id: 'uncensored', label: 'Sem Censura / Sem Recusa', icon: <ShieldOff className="w-3.5 h-3.5" />, description: 'Ornith, GLM, LFM, Kimi, Phi-4, Granite, imagem/vídeo/TTS e motores 2026' },
+        { id: 'uncensored', label: 'Modelos sem censura ou recusa', icon: <ShieldOff className="w-3.5 h-3.5" />, description: 'Ornith, GLM, LFM, Kimi, Phi-4, Granite, imagem/vídeo/TTS e motores 2026' },
         { id: 'llmglossary', label: 'Glossário & Fabricantes', icon: <BookOpen className="w-3.5 h-3.5" />, description: 'Termos técnicos, fabricantes e links de download' },
-        { id: 'agents', label: 'Agentes AI', icon: <Cpu className="w-3.5 h-3.5" />, description: 'CrewAI, LangGraph, MCP, Goose, Cline, Aider, OpenCode, Browser-Use, n8n' },
+        { id: 'agents', label: 'AgentesAI Stack', icon: <Cpu className="w-3.5 h-3.5" />, description: `${AGENT_PLATFORMS.length} interfaces & frameworks: LibreChat, Open WebUI, AnythingLLM, LangGraph, CrewAI, MCP, Roo Code...` },
         { id: 'nocode', label: 'No-Code AI', icon: <Zap className="w-3.5 h-3.5" />, description: 'Desenvolvimento visual de apps e fluxos' },
       ]
     },
@@ -107,6 +111,7 @@ export default function App() {
 
   const handleGlobalSearchNavigate = (tab: typeof activeTab, selectedItem?: Platform | null) => {
     setActiveTab(tab === 'stack' ? 'table' : tab);
+    if (tab === 'whitelabel') setSelectedWhiteLabel(selectedItem || null);
     if (tab === 'llm') setSelectedLLM(selectedItem || null);
     if (tab === 'stack') setSelectedStack(selectedItem || null);
     if (tab === 'virtualization') setSelectedVirt(selectedItem || null);
@@ -277,6 +282,9 @@ export default function App() {
                   } else if (AGENT_PLATFORMS.some(ap => ap.id === platform.id)) {
                     setSelectedAgent(platform);
                     setActiveTab('agents');
+                  } else if (WHITE_LABEL_PLATFORMS.some(wp => wp.id === platform.id)) {
+                    setSelectedWhiteLabel(platform);
+                    setActiveTab('whitelabel');
                   } else {
                     setActiveTab('table');
                   }
@@ -305,7 +313,17 @@ export default function App() {
               exit={{ opacity: 0, x: 20 }}
               transition={{ duration: 0.2 }}
             >
-              <PlatformTable platforms={WHITE_LABEL_PLATFORMS} />
+              {selectedWhiteLabel ? (
+                <PlatformDetail
+                  platform={selectedWhiteLabel}
+                  onBack={() => setSelectedWhiteLabel(null)}
+                />
+              ) : (
+                <WhiteLabelCatalogView
+                  platforms={WHITE_LABEL_PLATFORMS}
+                  onSelect={setSelectedWhiteLabel}
+                />
+              )}
             </motion.div>
           )}
 
@@ -492,7 +510,7 @@ export default function App() {
                   onBack={() => setSelectedAppHost(null)} 
                 />
               ) : (
-                <PlatformTable 
+                <AppHostsCatalogView 
                   platforms={APP_HOSTS_PLATFORMS} 
                   onSelect={setSelectedAppHost}
                 />
@@ -514,7 +532,7 @@ export default function App() {
                   onBack={() => setSelectedAgent(null)} 
                 />
               ) : (
-                <LLMPlatformCards 
+                <AgentsCatalogView 
                   platforms={AGENT_PLATFORMS} 
                   onSelect={setSelectedAgent} 
                 />

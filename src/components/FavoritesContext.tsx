@@ -5,6 +5,7 @@ interface FavoritesContextType {
   favorites: string[];
   isFavorite: (id: string) => boolean;
   toggleFavorite: (id: string, name: string) => void;
+  clearFavorites: () => void;
 }
 
 const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined);
@@ -57,8 +58,14 @@ export const FavoritesProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     });
   }, [showToast]);
 
+  const clearFavorites = useCallback(() => {
+    setFavorites([]);
+    localStorage.setItem('chimera_favorites', JSON.stringify([]));
+    showToast('Favoritos Limpos', 'Todos os itens foram removidos da sua lista.', 'info');
+  }, [showToast]);
+
   return (
-    <FavoritesContext.Provider value={{ favorites, isFavorite, toggleFavorite }}>
+    <FavoritesContext.Provider value={{ favorites, isFavorite, toggleFavorite, clearFavorites }}>
       {children}
     </FavoritesContext.Provider>
   );

@@ -17,7 +17,12 @@ router.post('/update-metrics', async (req, res) => {
   const updatedPlatforms = await Promise.all(platforms.map(async (platform) => {
     // Se for uma plataforma com repoUrl do GitHub, podemos buscar estrelas e última atualização
     if (platform.repoUrl && platform.repoUrl.includes('github.com')) {
-      const repoPath = platform.repoUrl.split('github.com/')[1];
+      const cleanUrl = platform.repoUrl.replace(/\/$/, '');
+      const parts = cleanUrl.split('github.com/')[1]?.split('/').filter(Boolean);
+      if (!parts || parts.length < 2) {
+        return platform;
+      }
+      const repoPath = `${parts[0]}/${parts[1]}`;
       const cacheKey = `github_${repoPath}`;
 
       if (cache[cacheKey] && (Date.now() - cache[cacheKey].timestamp < CACHE_TTL)) {
@@ -28,8 +33,6 @@ router.post('/update-metrics', async (req, res) => {
         const response = await axios.get(`https://api.github.com/repos/${repoPath}`, {
           headers: {
             'Accept': 'application/vnd.github.v3+json',
-            // Opcional: Adicionar token se necessário para evitar rate limit
-            // 'Authorization': `token ${process.env.GITHUB_TOKEN}`
           }
         });
 
@@ -37,12 +40,9 @@ router.post('/update-metrics', async (req, res) => {
         const metricsUpdate = {
           githubStars: data.stargazers_count,
           lastUpdate: data.pushed_at,
-          // Atualizar métricas de performance simuladas baseadas em popularidade/atividade se necessário
         };
 
-        // Se a plataforma tiver um objeto de métricas, podemos injetar valores reais
         if (platform.metrics && typeof platform.metrics === 'object') {
-          // Exemplo: Atualizar um score de popularidade
           if (platform.metrics.scores) {
             platform.metrics.scores['Popularidade'] = Math.min(10, Math.floor(data.stargazers_count / 1000));
           }
@@ -50,8 +50,8 @@ router.post('/update-metrics', async (req, res) => {
 
         cache[cacheKey] = { data: metricsUpdate, timestamp: Date.now() };
         return { ...platform, ...metricsUpdate };
-      } catch (error) {
-        console.error(`Erro ao buscar dados para ${platform.name}:`, error.message);
+      } catch (error: any) {
+        // Silenciosamente ignora 404 ou erros de rede sem poluir logs
         return platform;
       }
     }

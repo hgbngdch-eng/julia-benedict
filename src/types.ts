@@ -77,6 +77,7 @@ export interface Platform {
   id: string;
   position: number;
   name: string;
+  category?: string;
   focus: string;
   advantages: string | (string | AdvantageDetail)[];
   examples: string;
@@ -89,6 +90,7 @@ export interface Platform {
   subcategories: string[];
   repoUrl?: string;
   downloadUrl?: string;
+  docsUrl?: string;
   zipUrl?: string;
   installCommand?: string;
   installGuide?: string;

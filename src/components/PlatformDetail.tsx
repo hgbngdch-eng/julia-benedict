@@ -1,6 +1,6 @@
 import React from 'react';
 import { Platform } from '../types';
-import { ArrowLeft, Github, Download, Cpu, HardDrive, Database, Terminal, Copy, Check, ExternalLink, Sparkles, Shield, Zap, Layout, Users, List, Command, BookOpen, Layers, ChevronDown, Youtube, MousePointer2, GitBranch, FileUp, Server, Monitor, Gauge, Power, LayoutDashboard, Tag, Code2, Bot, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Github, Download, Cpu, HardDrive, Database, Terminal, Copy, Check, ExternalLink, Sparkles, Shield, Zap, Layout, Users, List, Command, BookOpen, Layers, ChevronDown, Youtube, MousePointer2, GitBranch, FileUp, Server, Monitor, Gauge, Power, LayoutDashboard, Tag, Code2, Bot, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { HardwareGuide } from './HardwareGuide';
 import { TerminalPanel } from './TerminalPanel';
@@ -18,21 +18,24 @@ import { PLATFORMS, WHITE_LABEL_PLATFORMS, LLM_PLATFORMS, STACK_PLATFORMS } from
 import { VIRTUALIZATION_PLATFORMS } from '../virtualizationData';
 import { DISTRO_PLATFORMS } from '../distroData';
 import { AI_OS_PLATFORMS, AI_OS_META } from '../aiOsData';
-import { APP_HOSTS_PLATFORMS } from '../appHostsData';
+import { APP_HOSTS_PLATFORMS, APP_HOST_META } from '../appHostsData';
+import { WHITE_LABEL_META } from '../whiteLabelData';
 import { getOsDeliveryTier } from '../osDeliveryTier';
 
 export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack }) => {
   const isLLM = LLM_PLATFORMS.some(p => p.id === platform.id);
   const isWhiteLabel = WHITE_LABEL_PLATFORMS.some(p => p.id === platform.id);
+  const wlMeta = isWhiteLabel ? WHITE_LABEL_META[platform.id] : undefined;
   const isIntelligentTable = PLATFORMS.some(p => p.id === platform.id);
   const isStack = STACK_PLATFORMS.some(p => p.id === platform.id);
   const isAppHost = APP_HOSTS_PLATFORMS.some(p => p.id === platform.id);
+  const appHostMeta = isAppHost ? APP_HOST_META[platform.id] : undefined;
   const isAiOs = AI_OS_PLATFORMS.some(p => p.id === platform.id);
   const aiOsMeta = isAiOs ? AI_OS_META[platform.id] : undefined;
   const isOsEntry = !isAppHost && !isAiOs && Boolean(platform.visualCategory?.startsWith('os-'));
   const isDistro = !isAppHost && !isAiOs && (isOsEntry || DISTRO_PLATFORMS.some(p => p.id === platform.id));
   const isVirt = !isAppHost && !isAiOs && !isOsEntry && VIRTUALIZATION_PLATFORMS.some(p => p.id === platform.id);
-  const osTierInfo = !isAppHost && !isVirt ? getOsDeliveryTier(platform.id) : undefined;
+  const osTierInfo = !isVirt ? getOsDeliveryTier(platform.id) : undefined;
 
   const getContextInfo = () => {
     if (isLLM) return { label: 'LLM Guide', icon: Sparkles, color: 'text-emerald-500' };
@@ -197,6 +200,16 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
               <Download className="w-4 h-4" /> Download Direto
             </a>
           )}
+          {platform.docsUrl && (
+            <a 
+              href={platform.docsUrl} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="px-6 py-3 bg-purple-500/10 border border-purple-500/20 text-purple-400 rounded-xl text-sm font-black uppercase tracking-widest hover:bg-purple-500/20 transition-all flex items-center gap-2 shadow-lg shadow-purple-500/10"
+            >
+              <BookOpen className="w-4 h-4" /> Documentação
+            </a>
+          )}
           {platform.zipUrl && (
             <a 
               href={platform.zipUrl} 
@@ -255,6 +268,72 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
           platform={platform}
           onJumpToVideos={() => document.getElementById('videos-section')?.scrollIntoView({ behavior: 'smooth' })}
         />
+
+        {wlMeta && (
+          <div className="bg-zinc-950/90 border border-zinc-800/80 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-3.5 rounded-xl bg-blue-500/5 border border-blue-500/20 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-blue-400">
+                <Tag className="w-3.5 h-3.5 shrink-0" />
+                <span>Categoria</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed font-bold">{wlMeta.subCategoryLabel}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-400">
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                <span>White Label / Branding</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{wlMeta.whiteLabelFeature}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/25 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-amber-300">
+                <Shield className="w-3.5 h-3.5 shrink-0" />
+                <span>Licença & Código</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{wlMeta.licenseType}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-purple-500/5 border border-purple-500/20 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-purple-400">
+                <Users className="w-3.5 h-3.5 shrink-0" />
+                <span>Multi-Tenancy</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{wlMeta.multiTenancy}</p>
+            </div>
+          </div>
+        )}
+
+        {appHostMeta && (
+          <div className="bg-zinc-950/90 border border-zinc-800/80 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-3.5 rounded-xl bg-teal-500/5 border border-teal-500/20 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-teal-400">
+                <Layers className="w-3.5 h-3.5 shrink-0" />
+                <span>Mecanismo & Runtime</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{appHostMeta.hostEngine}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-400">
+                <HardDrive className="w-3.5 h-3.5 shrink-0" />
+                <span>Storage & Pools</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{appHostMeta.storageArchitecture}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/25 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-amber-300">
+                <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
+                <span>Catálogo de Apps</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{appHostMeta.appCatalog}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-sky-500/5 border border-sky-500/20 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-sky-400">
+                <Shield className="w-3.5 h-3.5 shrink-0" />
+                <span>Acesso & Rede</span>
+              </div>
+              <p className="text-xs text-zinc-200 leading-relaxed">{appHostMeta.accessAndSecurity}</p>
+            </div>
+          </div>
+        )}
 
         {aiOsMeta && (
           <div className="bg-zinc-950/90 border border-zinc-800/80 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1038,43 +1117,133 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
         )}
 
         {isWhiteLabel && (
-          <div className="p-8 bg-blue-500/5 border border-blue-500/10 rounded-3xl space-y-8">
-            <div className="flex items-center gap-3">
-              <Tag className="w-6 h-6 text-blue-500" />
-              <h2 className="text-2xl font-black text-zinc-100 uppercase tracking-tighter">White Labels</h2>
+          <div className="p-8 bg-blue-500/5 border border-blue-500/15 rounded-3xl space-y-8">
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center gap-3">
+                <Tag className="w-6 h-6 text-blue-400" />
+                <div>
+                  <h2 className="text-2xl font-black text-zinc-100 uppercase tracking-tighter">
+                    Recursos White Label & Re-branding
+                  </h2>
+                  <p className="text-xs text-zinc-400 mt-0.5">
+                    Personalização de marca, hospedagem soberana e modelo de entrega para clientes e agências
+                  </p>
+                </div>
+              </div>
+              {wlMeta && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-xl border bg-blue-500/10 text-blue-400 border-blue-500/25">
+                  <span className="w-2 h-2 rounded-full bg-blue-400" />
+                  {wlMeta.subCategoryLabel}
+                </span>
+              )}
             </div>
-            <div className="overflow-x-auto">
+
+            {/* Architecture & Capabilities Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="p-5 bg-zinc-900/60 border border-zinc-800/60 rounded-2xl space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-blue-400 uppercase tracking-wider">
+                  <Sparkles className="w-4 h-4 shrink-0" />
+                  <span>Customização de Marca</span>
+                </div>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  {wlMeta?.whiteLabelFeature || 'Remoção de logos externos, substituição de cores e telas de login sob medida.'}
+                </p>
+              </div>
+
+              <div className="p-5 bg-zinc-900/60 border border-zinc-800/60 rounded-2xl space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>Licenciamento & Governança</span>
+                </div>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  {wlMeta?.licenseType ? `Licença: ${wlMeta.licenseType}. Código aberto para hospedar em infraestrutura própria sem taxas por usuário.` : 'Código aberto e auto-hospedável com controle total.'}
+                </p>
+              </div>
+
+              <div className="p-5 bg-zinc-900/60 border border-zinc-800/60 rounded-2xl space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-purple-400 uppercase tracking-wider">
+                  <Layers className="w-4 h-4 shrink-0" />
+                  <span>Pilha & Integração</span>
+                </div>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  {wlMeta?.integrationStack || 'Integração via APIs REST, Webhooks e deploy simplificado via Docker.'}
+                </p>
+              </div>
+            </div>
+
+            {/* Table of Rebranding Features */}
+            <div className="overflow-x-auto rounded-2xl border border-zinc-800/60 bg-zinc-900/40">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-zinc-800">
-                    <th className="py-4 px-4 text-[10px] font-black uppercase tracking-widest text-zinc-500">Recurso</th>
-                    <th className="py-4 px-4 text-[10px] font-black uppercase tracking-widest text-zinc-500">Disponibilidade</th>
-                    <th className="py-4 px-4 text-[10px] font-black uppercase tracking-widest text-zinc-500">Personalização</th>
+                  <tr className="border-b border-zinc-800 bg-zinc-900/80">
+                    <th className="py-3.5 px-4 text-[10px] font-black uppercase tracking-widest text-zinc-400">Recurso de Marca</th>
+                    <th className="py-3.5 px-4 text-[10px] font-black uppercase tracking-widest text-zinc-400">Disponibilidade</th>
+                    <th className="py-3.5 px-4 text-[10px] font-black uppercase tracking-widest text-zinc-400">Método de Aplicação</th>
                   </tr>
                 </thead>
-                <tbody className="text-sm text-zinc-300">
-                  <tr className="border-b border-zinc-800/50">
-                    <td className="py-4 px-4 font-bold">Logo Customizada</td>
-                    <td className="py-4 px-4 text-emerald-500 font-black">SIM</td>
-                    <td className="py-4 px-4 text-zinc-500">Upload via Painel Admin</td>
-                  </tr>
-                  <tr className="border-b border-zinc-800/50">
-                    <td className="py-4 px-4 font-bold">Domínio Próprio</td>
-                    <td className="py-4 px-4 text-emerald-500 font-black">SIM</td>
-                    <td className="py-4 px-4 text-zinc-500">Configuração de DNS (CNAME)</td>
-                  </tr>
-                  <tr className="border-b border-zinc-800/50">
-                    <td className="py-4 px-4 font-bold">Cores da Marca</td>
-                    <td className="py-4 px-4 text-emerald-500 font-black">SIM</td>
-                    <td className="py-4 px-4 text-zinc-500">Paleta Hexadecimal Customizável</td>
+                <tbody className="text-sm text-zinc-300 divide-y divide-zinc-800/50">
+                  <tr>
+                    <td className="py-3.5 px-4 font-bold flex items-center gap-2">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                      Logo & Favicon Customizados
+                    </td>
+                    <td className="py-3.5 px-4 text-emerald-400 font-bold text-xs">Suportado</td>
+                    <td className="py-3.5 px-4 text-zinc-400 text-xs">Upload via Painel Administrativo ou montagem de volume no container</td>
                   </tr>
                   <tr>
-                    <td className="py-4 px-4 font-bold">Remoção de Créditos</td>
-                    <td className="py-4 px-4 text-emerald-500 font-black">SIM</td>
-                    <td className="py-4 px-4 text-zinc-500">Totalmente oculta</td>
+                    <td className="py-3.5 px-4 font-bold flex items-center gap-2">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                      Domínio Próprio & Subdomínio CNAME
+                    </td>
+                    <td className="py-3.5 px-4 text-emerald-400 font-bold text-xs">Suportado</td>
+                    <td className="py-3.5 px-4 text-zinc-400 text-xs">Apontamento de DNS CNAME via NGINX/Traefik com SSL Let's Encrypt automático</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3.5 px-4 font-bold flex items-center gap-2">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                      Paleta de Cores & Injeção de CSS
+                    </td>
+                    <td className="py-3.5 px-4 text-emerald-400 font-bold text-xs">Suportado</td>
+                    <td className="py-3.5 px-4 text-zinc-400 text-xs">Configuração hexadecimal de temas e injeção de classes CSS customizadas</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3.5 px-4 font-bold flex items-center gap-2">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                      Remoção de Créditos & Menções
+                    </td>
+                    <td className="py-3.5 px-4 text-emerald-400 font-bold text-xs">Suportado</td>
+                    <td className="py-3.5 px-4 text-zinc-400 text-xs">Totalmente oculta nas telas do cliente, rodapés e e-mails transacionais</td>
                   </tr>
                 </tbody>
               </table>
+            </div>
+
+            {/* Agency Deployment Strategy Guide */}
+            <div className="p-5 bg-zinc-900/40 border border-zinc-800/40 rounded-2xl space-y-3">
+              <span className="text-[11px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                Guia de Entrega Comercial para Agências & Consultorias
+              </span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-zinc-300">
+                <div className="p-3.5 rounded-xl bg-black/30 border border-zinc-800/50 space-y-1">
+                  <span className="font-bold text-blue-300">1. Modelo SaaS Próprio</span>
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    Hospede a plataforma em sua VPS e cobre mensalidades recorrentes dos clientes por assentos, canais ou planos de uso.
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-black/30 border border-zinc-800/50 space-y-1">
+                  <span className="font-bold text-emerald-300">2. Implantação Dedicada</span>
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    Instale a stack na nuvem do próprio cliente cobrando taxa de setup de engenharia e contrato de suporte e manutenção mensal.
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-black/30 border border-zinc-800/50 space-y-1">
+                  <span className="font-bold text-purple-300">3. Domínio e Certificados</span>
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    Use Nginx Proxy Manager ou Traefik com wildcard SSL para emitir certificados HTTPS automáticos para cada cliente novo.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         )}
@@ -1103,18 +1272,122 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
             </div>
           </div>
         )}
+
+        {isAppHost && (
+          <div className="p-8 bg-teal-500/5 border border-teal-500/15 rounded-3xl space-y-8">
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center gap-3">
+                <Layers className="w-6 h-6 text-teal-400" />
+                <div>
+                  <h2 className="text-2xl font-black text-zinc-100 uppercase tracking-tighter">
+                    Painel do Host de Aplicação & Containers
+                  </h2>
+                  <p className="text-xs text-zinc-400 mt-0.5">
+                    Visão operacional de orquestração, pools de dados, catálogo de auto-hospedagem e políticas de segurança
+                  </p>
+                </div>
+              </div>
+              {osTierInfo && (
+                <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-xl border ${osTierInfo.headerBadgeClass}`}>
+                  <span className={`w-2 h-2 rounded-full ${osTierInfo.dotClass}`} />
+                  {osTierInfo.label}
+                </span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="p-5 bg-zinc-900/60 border border-zinc-800/60 rounded-2xl space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-teal-400 uppercase tracking-wider">
+                  <Cpu className="w-4 h-4 shrink-0" />
+                  <span>Motor de Containers</span>
+                </div>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  {appHostMeta?.hostEngine || 'Gerenciamento via Docker Engine, Podman ou runtime nativo de aplicações.'}
+                </p>
+              </div>
+
+              <div className="p-5 bg-zinc-900/60 border border-zinc-800/60 rounded-2xl space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                  <HardDrive className="w-4 h-4 shrink-0" />
+                  <span>Arquitetura de Storage</span>
+                </div>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  {appHostMeta?.storageArchitecture || 'Armazenamento de volumes persistentes, pools e snapshots.'}
+                </p>
+              </div>
+
+              <div className="p-5 bg-zinc-900/60 border border-zinc-800/60 rounded-2xl space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
+                  <LayoutDashboard className="w-4 h-4 shrink-0" />
+                  <span>Loja & Catálogo de Apps</span>
+                </div>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  {appHostMeta?.appCatalog || 'Repositório de templates e aplicações prontas para deploy em 1 clique.'}
+                </p>
+              </div>
+
+              <div className="p-5 bg-zinc-900/60 border border-zinc-800/60 rounded-2xl space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-sky-400 uppercase tracking-wider">
+                  <Shield className="w-4 h-4 shrink-0" />
+                  <span>Rede & Segurança</span>
+                </div>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  {appHostMeta?.accessAndSecurity || 'Proxy reverso, certificados SSL automáticos e controle de acesso.'}
+                </p>
+              </div>
+
+              <div className="p-5 bg-zinc-900/60 border border-zinc-800/60 rounded-2xl space-y-2.5 md:col-span-2 lg:col-span-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-indigo-400 uppercase tracking-wider">
+                  <Database className="w-4 h-4 shrink-0" />
+                  <span>Backup & Disaster Recovery</span>
+                </div>
+                <p className="text-xs text-zinc-300 leading-relaxed">
+                  {appHostMeta?.backupAndRestore || 'Snapshots agendados, replicação off-site e restauração com validação de integridade.'}
+                </p>
+              </div>
+            </div>
+
+            {/* Homelab Best Practices Guide */}
+            <div className="p-5 bg-zinc-900/40 border border-zinc-800/40 rounded-2xl space-y-3">
+              <span className="text-[11px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-teal-400" />
+                Boas Práticas Operacionais para este Host
+              </span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-zinc-300">
+                <div className="p-3 rounded-xl bg-black/30 border border-zinc-800/50 space-y-1">
+                  <span className="font-bold text-teal-300">1. Persistência de Dados</span>
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    Mantenha configurações e bancos de dados em volumes mapeados em SSD/NVMe dedicados, separando os pools de massa de arquivos.
+                  </p>
+                </div>
+                <div className="p-3 rounded-xl bg-black/30 border border-zinc-800/50 space-y-1">
+                  <span className="font-bold text-sky-300">2. Exposição Segura</span>
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    Evite abrir portas diretamente no roteador. Dê preferência a redes overlay (Tailscale, WireGuard) ou Cloudflare Tunnels com 2FA.
+                  </p>
+                </div>
+                <div className="p-3 rounded-xl bg-black/30 border border-zinc-800/50 space-y-1">
+                  <span className="font-bold text-amber-300">3. Rotina 3-2-1</span>
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    Configure snapshots periódicos (Btrfs/ZFS) e replicação remota criptografada para storage S3/Borg dos seus dados críticos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Vídeos, Demos & Tutoriais */}
       <PlatformVideoGallery platform={platform} />
 
       {/* Download Center */}
-      {(platform.downloadUrl || platform.zipUrl || platform.repoUrl) && (
+      {(platform.downloadUrl || platform.docsUrl || platform.zipUrl || platform.repoUrl) && (
         <section className="space-y-6 mt-12">
           <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-zinc-500 flex items-center gap-2">
             <Download className="w-4 h-4 text-emerald-500" /> Centro de Downloads & Documentação
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className={`grid grid-cols-1 ${platform.docsUrl ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-6`}>
             {platform.downloadUrl && (
               <a 
                 href={platform.downloadUrl} 
@@ -1129,13 +1402,30 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
                   <ExternalLink className="w-5 h-5 text-zinc-700 group-hover:text-emerald-500 transition-colors" />
                 </div>
                 <h4 className="text-xl font-black text-zinc-100 uppercase tracking-tighter mb-2">
-                  {isVirt || isDistro || isAppHost || isAiOs ? 'Download Direto Oficial' : 'Documentação Oficial'}
+                  {platform.docsUrl || isVirt || isDistro || isAppHost || isAiOs ? 'Download Direto / Releases' : 'Documentação Oficial'}
                 </h4>
                 <p className="text-sm text-zinc-400 font-medium">
-                  {isVirt || isDistro || isAppHost || isAiOs
-                    ? `Acesse a página oficial de download, ISOs, imagens ou pacotes de ${platform.name}.`
+                  {platform.docsUrl || isVirt || isDistro || isAppHost || isAiOs
+                    ? `Acesse a página oficial de download, instaladores, releases ou pacotes de ${platform.name}.`
                     : `Acesse o guia completo, APIs e manuais de configuração para ${platform.name}.`}
                 </p>
+              </a>
+            )}
+            {platform.docsUrl && (
+              <a 
+                href={platform.docsUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-8 bg-zinc-900/40 border border-zinc-800/50 rounded-3xl hover:border-purple-500/50 transition-all group"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-3 bg-purple-500/10 rounded-2xl group-hover:bg-purple-500/20 transition-colors">
+                    <BookOpen className="w-6 h-6 text-purple-400" />
+                  </div>
+                  <ExternalLink className="w-5 h-5 text-zinc-700 group-hover:text-purple-400 transition-colors" />
+                </div>
+                <h4 className="text-xl font-black text-zinc-100 uppercase tracking-tighter mb-2">Documentação Oficial</h4>
+                <p className="text-sm text-zinc-400 font-medium">Consulte guias de arquitetura, referências de API, exemplos e configuração de {platform.name}.</p>
               </a>
             )}
             {platform.zipUrl ? (
@@ -1163,12 +1453,12 @@ export const PlatformDetail: React.FC<PlatformDetailProps> = ({ platform, onBack
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="p-3 bg-blue-500/10 rounded-2xl group-hover:bg-blue-500/20 transition-colors">
-                    <BookOpen className="w-6 h-6 text-blue-500" />
+                    <Github className="w-6 h-6 text-blue-500" />
                   </div>
                   <ExternalLink className="w-5 h-5 text-zinc-700 group-hover:text-blue-500 transition-colors" />
                 </div>
-                <h4 className="text-xl font-black text-zinc-100 uppercase tracking-tighter mb-2">Repositório & Documentação</h4>
-                <p className="text-sm text-zinc-400 font-medium">Consulte o repositório oficial, código-fonte ou documentação técnica de {platform.name}.</p>
+                <h4 className="text-xl font-black text-zinc-100 uppercase tracking-tighter mb-2">Repositório GitHub</h4>
+                <p className="text-sm text-zinc-400 font-medium">Explore o código-fonte, releases, issues e README técnico de {platform.name}.</p>
               </a>
             ) : null}
           </div>

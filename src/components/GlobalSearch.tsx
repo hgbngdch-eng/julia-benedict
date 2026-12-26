@@ -11,6 +11,7 @@ import { AGENT_PLATFORMS } from '../agentsData';
 import { LLM_MODELS_LIST } from '../llmData';
 import { LLM_GLOSSARY_TERMS, LLM_MANUFACTURERS } from '../llmGlossaryData';
 import { UNCENSORED_MODELS } from '../uncensoredModelsData';
+import { ALL_DEV_STACKS } from '../devStackData';
 import { useFavorites } from './FavoritesContext';
 
 interface GlobalSearchProps {
@@ -36,6 +37,7 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ onNavigate }) => {
       ...APP_HOSTS_PLATFORMS.map(p => ({ ...p, tab: 'apphosts' as const, type: 'Host Integrado' })),
       ...NO_CODE_PLATFORMS.map(p => ({ ...p, tab: 'nocode' as const, type: 'No-Code' })),
       ...AGENT_PLATFORMS.map(p => ({ ...p, tab: 'agents' as const, type: 'Agente AI' })),
+      ...ALL_DEV_STACKS.map(s => ({ id: s.id, name: s.name, focus: `${s.category} • ${s.technologies}`, tab: 'devstacks' as const, type: s.stackDomain === 'ai' ? 'Stack IA' : 'Stack Dev' })),
       ...LLM_MODELS_LIST.map(m => ({ id: m.id, name: m.name, focus: `${m.creator} • ${m.size} • ${m.focus}`, tab: 'llmglossary' as const, type: 'Modelo LLM' })),
       ...UNCENSORED_MODELS.map(u => ({ id: u.id, name: u.name, focus: `${u.publisher} • ${u.category} • ${u.vramQ4} • ${u.description}`, tab: 'uncensored' as const, type: 'Sem Censura' })),
       ...LLM_GLOSSARY_TERMS.map(g => ({ id: g.id, name: `${g.term} (${g.acronym || g.category})`, focus: g.definition, tab: 'llmglossary' as const, type: 'Glossário LLM' })),
